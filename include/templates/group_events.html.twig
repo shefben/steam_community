@@ -1,0 +1,108 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_events.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/group_events.js?v=1"></script>
+<script type="text/javascript">
+var getEventURL = '{{ BasePath }}/actions/GroupEvents';
+var calCurrentFocus = { month: {{ CalendarMonth }}, year: {{ CalendarYear }} };
+var groupID = {{ GroupID }};
+var groupUrl = '{{ GroupUrl|e('js') }}';
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+		<div id="calendarSidebar">
+			<div class="calendarBox" id="calendarBox">
+				<div class="monthRow" id="monthRow">
+					<a href="javascript:void(0)" onclick="calChangeMonth('cal', {{ PrevMonth }}, {{ PrevYear }})" class="monthNav monthBack" onmouseover="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOn.gif'" onmouseout="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOff.gif'"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOff.gif" width="11" height="11" border="0" /></a>
+					<span class="monthName" id="calMonthName">{{ CalendarMonthName }} {{ CalendarYear }}</span>
+					<a href="javascript:void(0)" onclick="calChangeMonth('cal', {{ NextMonth }}, {{ NextYear }})" class="monthNav monthForward" onmouseover="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthForwardOn.gif'" onmouseout="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthForwardOff.gif'"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthForwardOff.gif" width="11" height="11" border="0" /></a>
+				</div>
+				<table class="calendarTable" id="calendarTable" cellspacing="0" cellpadding="0">
+					<tr class="weekHead">
+						<td>S</td><td>M</td><td>T</td><td>W</td><td>T</td><td>F</td><td>S</td>
+					</tr>
+{% set dayIndex = 0 %}
+{% for day in CalendarDays %}
+{% if dayIndex % 7 == 0 %}
+					<tr class="days">
+{% endif %}
+{% if day.date != '' %}
+						<td class="{{ day.class }}"><a href="javascript:void(0)" onclick="getDayEvents('{{ day.date }}')">{{ day.day }}</a></td>
+{% else %}
+						<td class="{{ day.class }}">{{ day.day }}</td>
+{% endif %}
+{% set dayIndex = dayIndex + 1 %}
+{% if dayIndex % 7 == 0 %}
+					</tr>
+{% endif %}
+{% endfor %}
+				</table>
+			</div>
+		</div>
+
+		<h2>Steam Group</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div class="eventsPageHeader">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/">&lt; Back to Group Profile</a>
+		</div>
+
+		<div class="mainSectionHeader">Events <span class="underscoreColor">_</span></div>
+
+		<div class="eventsPageContent">
+			<div class="eventCountSummary" id="eventCountSummary">
+{% if EventCount == 0 %}
+				There are no events scheduled for {{ CalendarMonthName }} {{ CalendarYear }}.
+{% elseif EventCount == 1 %}
+				There is 1 event scheduled for {{ CalendarMonthName }} {{ CalendarYear }}.
+{% else %}
+				There are {{ EventCount }} events scheduled for {{ CalendarMonthName }} {{ CalendarYear }}.
+{% endif %}
+			</div>
+
+{% if IsGroupAdmin %}
+			<div class="createEventLink">
+				<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/eventEdit">Create a new event</a>
+			</div>
+{% endif %}
+
+			<div id="eventListing">
+{% if Events|length > 0 %}
+{% for event in Events %}
+				<div class="eventBlock">
+					<div class="eventLeftBlock">&nbsp;</div>
+					<div class="eventBlockIcon">
+						<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/eventIcon_{{ event.EventType }}.jpg" width="32" height="32" border="0" />
+					</div>
+					<p><a class="linkTitle" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/{{ event.UniqueID }}">{{ event.EventName }}</a><br />
+						<span class="eventSmallText">{{ event.dateText }}</span></p>
+				</div>
+{% endfor %}
+{% else %}
+				<div class="noEventsMessage">
+					No events found.
+				</div>
+{% endif %}
+			</div>
+		</div>
+
+		<br clear="all" />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.
+	</div>
+{% endblock %}

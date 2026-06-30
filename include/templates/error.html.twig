@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/fatalerror.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block main %}
+
+
+<!-- primary centered gray background content container -->
+
+<!-- content subcontainer with rounded header corners -->
+	<div id="BG_top">
+		<div id="mainContents">
+			<h2>Error</h2>
+		</div>
+	</div>
+	<div id="BG_bottom">
+		<div id="message">
+			<h1>Sorry!</h1>
+			<p class="sectionText">
+				An error was encountered while processing your request:<br><br>
+			</p>
+			<h3>{{ error_reason }}</h3><br><br>
+			<p class="returnLink">Here's a link to the Steam Community <a class="linkStandard" href="{{ BasePath }}/">home page</a>.</p>
+		</div>
+		<br clear="all" />
+	</div>
+	<!-- footer -->
+		<div id="footer">
+		<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+		<div id="footerText">
+			<form style="margin-bottom:4px;" action="">
+			<select class="language_select" onchange="submit();" name="language">
+			<option value="" selected="selected">- choose language -</option>
+			<option value="danish">Danish</option>
+			<option value="dutch">Dutch</option>
+			<option value="english" selected="selected">English</option>
+			<option value="finnish">Finnish</option>
+			<option value="french">French</option>
+			<option value="german">German</option>
+			<option value="italian">Italian</option>
+			<option value="japanese">Japanese</option>
+			<option value="korean">Korean</option>
+			<option value="norwegian">Norwegian</option>
+			<option value="polish">Polish</option>
+			<option value="portuguese">Portuguese</option>
+			<option value="russian">Russian</option>
+			<option value="schinese">Simplified Chinese</option>
+			<option value="tchinese">Traditional Chinese</option>
+			<option value="spanish">Spanish</option>
+			<option value="swedish">Swedish</option>
+			<option value="thai">Thai</option>
+			</select>
+			</form>
+		&copy; 2008 Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.</div>
+	</div>
+{%- endblock %}
+{% block footer %}{{ "\n" }}{% endblock %}

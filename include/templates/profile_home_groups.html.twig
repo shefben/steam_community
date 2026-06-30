@@ -1,0 +1,158 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_home.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_home_functions.js?v=3"></script>
+<script type="text/javascript" language="javascript">
+var processURL = '{{ BasePath }}/profiles/{{ ProfileSteamID }}/home_process';
+var cgroupinvites = 0;
+var cplayerinvites = 0;
+var ckicks = 0;
+</script>
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status -->
+			<div id="profileStatus">Profile Status: <a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/settings">Public</a></div>
+<!-- actions section -->
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+
+<!-- stats section -->
+{% include '/profile/sidebar_stats.html.twig' %}
+<!-- /stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Control Panel</h2>
+		<h1>{{ profile_username }}</h1>
+
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+
+<!-- my groups section -->
+		<div class="mainSectionHeader">Groups</div>
+
+		<br />
+		<div class="sectionDesc">
+		<a class="linkAction" href="{{ BasePath }}/actions/GroupCreate">Make a new group</a>
+		<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit/groups">Change primary group</a>
+		<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/actions/GroupList">Browse groups</a>
+		</div>
+		<p class="sectionText">
+			You belong to {{ TotalGroups }} group{{ TotalGroups != 1 ? 's' : '' }}
+		</p>
+{% if PrimaryGroup %}
+		<div class="groupBlock" id="invite__{{ PrimaryGroup.groupID }}_">
+{% if PrimaryGroup.is_admin %}
+			<div class="groupLeftBlockDouble">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}/edit">Visit admin page</a>
+			<br />
+			<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ PrimaryGroup.groupID }}','{{ PrimaryGroup.name }}')">Leave group</a>
+			</div>
+{% else %}
+			<div class="groupLeftBlock">
+				<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ PrimaryGroup.groupID }}','{{ PrimaryGroup.name }}')">Leave group</a>
+			</div>
+{% endif %}
+
+<p>
+<div class="groupBlockMedium">
+<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ PrimaryGroup.avatar }}_medium.jpg" /></a></div></div>
+</div>
+<a class="linkTitle" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}">{{ PrimaryGroup.name }}</a>{% if not PrimaryGroup.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}	<div class="memberRow">
+ <a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}/members">{{ PrimaryGroup.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ PrimaryGroup.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ PrimaryGroup.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ PrimaryGroup.associated_chatid|default(PrimaryGroup.groupID) }}">{{ PrimaryGroup.chatting_count }} Chatting</a>
+</div>
+</p>		</div>
+		<div id="primaryGroupBreak">
+			<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/primaryGroupBreak.gif" width="660" height="10" border="0" />
+		</div>
+{% endif %}
+{% for group in NonOfficialGroups %}
+		<div class="groupBlock" id="invite__{{ group.groupID }}_">
+{% if group.is_admin %}
+			<div class="groupLeftBlockDouble">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/edit">Visit admin page</a>
+			<br />
+			<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ group.groupID }}','{{ group.name }}')">Leave group</a>
+			</div>
+{% else %}
+			<div class="groupLeftBlock">
+				<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ group.groupID }}','{{ group.name }}')">Leave group</a>
+			</div>
+{% endif %}
+
+<p>
+<div class="groupBlockMedium">
+<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}_medium.jpg" /></a></div></div>
+</div>
+<a class="linkTitle" href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>{% if not group.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}	<div class="memberRow">
+ <a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/members">{{ group.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ group.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ group.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ group.associated_chatid|default(group.groupID) }}">{{ group.chatting_count }} Chatting</a>
+</div>
+</p>		</div>
+{% endfor %}
+		<br />
+		<div class="mainSectionHeader">Official Groups</div>
+		<br />
+		<div class="sectionDesc">
+		<a class="linkAction" href="{{ BasePath }}/actions/GroupList?sortby=SortByName&filter=ogg">Browse official groups</a>
+		</div>
+		<p class="sectionText">
+			You belong to {{ TotalOfficialGroups }} official group{{ TotalOfficialGroups != 1 ? 's' : '' }}
+		</p>
+{% for group in OfficialGroups %}
+		<div class="groupBlock" id="invite__{{ group.groupID }}_">
+{% if group.is_admin %}
+			<div class="groupLeftBlockDouble">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/edit">Visit admin page</a>
+			<br />
+			<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ group.groupID }}','{{ group.name }}')">Leave group</a>
+			</div>
+{% else %}
+			<div class="groupLeftBlock">
+				<a class="linkStandard" href="javascript:leaveGroupPrompt('{{ group.groupID }}','{{ group.name }}')">Leave group</a>
+			</div>
+{% endif %}
+
+<p>
+<div class="groupBlockMedium">
+<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}_medium.jpg" /></a></div></div>
+</div>
+<a class="linkTitle" href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>{% if not group.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}	<div class="memberRow">
+ <a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/members">{{ group.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ group.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ group.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ group.associated_chatid|default(group.groupID) }}">{{ group.chatting_count }} Chatting</a>
+</div>
+</p>		</div>
+{% endfor %}
+</div>
+
+<!-- /my groups section -->
+
+	<br clear="all" />
+
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

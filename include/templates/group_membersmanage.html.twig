@@ -1,0 +1,138 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_members_list.css?v=1" rel="stylesheet" type="text/css" />
+<style type="text/css">
+#mainContents { position: relative; }
+#rightOverlayBox{
+	position: absolute;
+	top: 140px;
+	right: 0;
+	width: 220px;
+	padding: 10px 12px;
+	background: #2a2a2a;
+	border: 1px solid #555;
+	z-index: 9999;
+}
+#rightOverlayBox h3{ margin: 0 0 8px 0; font-size: 12px; color: #fff; }
+#rightOverlayBox a{ color: #b0d8ff; text-decoration: none; }
+#rightOverlayBox a:hover{ text-decoration: underline; }
+.memberActions { font-size: 10px; margin-top: 2px; }
+.memberActions a { color: #8bb9e0; margin-right: 5px; }
+</style>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+<div id="rightOverlayBox" style="margin-right: 16px;">
+  <h3>Actions</h3>
+<div id="rightActionBlock">
+	<div class="actionItem">
+		<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}">View Group Profile</a>
+	</div>
+	<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Edit group profile</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAnnouncement.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconTrophy.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdminOptions.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAddtoGroup.gif" width="16" height="16" border="0" /></div>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a>
+	</div>
+</div>
+</div>
+
+		<h2>Group Admin</h2>
+		<h1 id="headerPersonaName">{{ GroupName }}</h1>
+		<div class="vbreak" style="height: 55px;margin-top: -8px;"><br /><a href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a><br /><br /></div>
+
+		<div class="greyHR" style="margin-top: 13px;"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="mainSectionHeader" style="margin-top: 25px;">Manage Members <span class="underscoreColor">_</span></div>
+
+	<div class="infoBar">
+		<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}		</div>
+		<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalMembers }} Members</p>
+	</div>
+	<br clear="all" />
+<div id="memberList">
+{% for member in MemberList %}
+		<div class="friendBlock_{{ member.status_class }}{% if member.isOfficer %} officerBlock{% endif %}">
+{% if member.isOfficer %}
+			<img class="officerIcon" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rankIconOfficer.gif" width="21" height="21" border="0" />
+{% endif %}
+			<div class="friendBlockIcon">
+				<div class="iconHolder_{{ member.status_class }}"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ member.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ member.avatar }}.jpg" /></a></div></div>
+			</div>
+			<p><a class="linkFriend_{{ member.status_class }}" href="{{ BasePath }}/profiles/{{ member.steamid }}">{{ member.nickname }}</a><br />
+			<span class="friendSmallTextO">{{ member.status_text }}</span></p>
+			<div class="memberActions">
+{% if not member.isOwner %}
+{% if member.isOfficer %}
+				<form method="POST" style="display:inline;"><input type="hidden" name="manage_action" value="demote" /><input type="hidden" name="target_id" value="{{ member.accountID }}" /><a href="javascript:void(0)" onclick="this.parentNode.submit();">Demote</a></form>
+{% else %}
+				<form method="POST" style="display:inline;"><input type="hidden" name="manage_action" value="promote" /><input type="hidden" name="target_id" value="{{ member.accountID }}" /><a href="javascript:void(0)" onclick="this.parentNode.submit();">Promote</a></form>
+{% endif %}
+				<form method="POST" style="display:inline;"><input type="hidden" name="manage_action" value="kick" /><input type="hidden" name="target_id" value="{{ member.accountID }}" /><a href="javascript:void(0)" onclick="if(confirm('Kick {{ member.nickname|e('js') }}?'))this.parentNode.submit();">Kick</a></form>
+{% endif %}
+			</div>
+		</div>
+{% if member.needsClear %}
+		<br clear="all" />
+{% endif %}
+{% endfor %}
+
+		<br clear="all" />
+		<br clear="all" />
+	</div>
+
+	<div class="infoBar">
+		<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}		</div>
+		<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalMembers }} Members</p>
+	</div>
+
+<br clear="all" />
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

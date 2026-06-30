@@ -1,0 +1,17 @@
+{% if ProfileStatus > 0 %}
+			<div id="OnlineStatus">
+			<div id="inCommon">
+				<div id="statusOnlineText"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/status_online.gif" width="102" height="14" border="0" /></div><br />
+
+
+</div>
+</div>
+{% else %}
+			<div id="OnlineStatus">
+			<div id="inCommon">
+				<div id="statusOfflineText">{{ ProfileLastOnline }}</div><br />
+
+
+</div>
+</div>
+{% endif %}

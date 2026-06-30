@@ -1,0 +1,257 @@
+/* Game Avatars: index, list and preview pages.
+   Replicates the historical 2008-2010 layout (oggAvatar/avatarBucket/avatarBlock). */
+
+#mainBodySingle {
+	width:936px;
+	margin:0;
+	padding:0;
+}
+
+.formRow {
+	width:936px;
+	margin:0;
+	padding:0;
+	margin-bottom:10px;
+	color:#dcdcdc;
+	font-size:11px;
+}
+
+.formRow a {
+	color:#8bc53f;
+}
+
+.formRowBorder {
+	width:936px;
+	margin-bottom:10px;
+	border-top:1px solid #4d4d4e;
+}
+
+.returnLink {
+	margin:0;
+	padding:0;
+	margin-bottom:20px;
+	margin-left:3px;
+	color:#898989;
+	font-size:11px;
+}
+
+.returnLink>a, .returnLink a {
+	font-size:11px;
+	color:#8bc53f;
+	text-decoration:none;
+}
+
+.returnLink>a:hover, .returnLink a:hover {
+	color:#fff;
+}
+
+/* ===== Index of all games ===== */
+
+/* The index page lays out 4 oggAvatar cells per row inside an avatarBlock. */
+
+.avatarBlock {
+	margin:0;
+	padding:0;
+	padding-left:204px;
+	padding-bottom:15px;
+	color:#939393;
+	font-size:11px;
+}
+
+.avatarRow {
+	margin:0;
+	padding:0;
+}
+
+.oggAvatar {
+	float:left;
+	padding:4px 8px 8px 4px;
+}
+
+.oggAvatar a {
+	text-decoration:none;
+	border:0;
+}
+
+#avatarViewAll, .avatarViewAll {
+	padding-left:204px;
+	padding-bottom:8px;
+	font-size:11px;
+}
+
+#avatarViewAll a, .avatarViewAll a {
+	color:#8bc53f;
+	text-decoration:none;
+}
+
+#avatarViewAll a:hover, .avatarViewAll a:hover {
+	color:#fff;
+	text-decoration:underline;
+}
+
+/* ===== Per-game avatar list ===== */
+
+.avatarBucket {
+	float:left;
+	margin-left:100px;
+	margin-top:20px;
+	padding:5px;
+}
+
+.avatarBucket #avatarBlockFull,
+.avatarBucket #avatarBlockMedium,
+.avatarBucket #avatarBlockIcon {
+	float:left;
+	padding-right:6px;
+}
+
+.avatarBucket #avatarBlockMedium {
+	padding-top:120px;
+}
+
+.avatarBucket #avatarBlockIcon {
+	padding-top:152px;
+}
+
+.avatarBucket .avatarSizeDesc,
+.avatarBucket p.avatarSizeDesc {
+	margin:0;
+	padding:0;
+	font-size:10px;
+	color:#898989;
+	text-align:center;
+}
+
+.avatarBucket img {
+	border:0;
+	display:block;
+}
+
+/* ===== Preview page ===== */
+
+#avatarPreviewWrap {
+	width:936px;
+	padding:20px 0 30px 0;
+}
+
+.avatarPreviewBlock {
+	float:left;
+	width:230px;
+	margin-left:30px;
+	padding:10px;
+}
+
+.avatarPreviewBlock h3 {
+	color:#bebebe;
+	font-size:12px;
+	font-weight:normal;
+	margin:0 0 8px 0;
+	padding:0;
+}
+
+.avatarPreviewProfile {
+	float:left;
+	width:600px;
+	background:#3a3a3a;
+	border:1px solid #4d4d4e;
+	padding:12px;
+	color:#e1e1e1;
+	font-size:12px;
+}
+
+.avatarPreviewProfile .pAvatar {
+	float:left;
+	width:184px;
+	margin-right:14px;
+}
+
+.avatarPreviewProfile .pAvatar img {
+	border:1px solid #4d4d4e;
+	display:block;
+}
+
+.avatarPreviewProfile .pInfo {
+	float:left;
+	width:380px;
+}
+
+.avatarPreviewProfile .pInfo h2 {
+	font-size:18px;
+	color:#e1e1e1;
+	margin:0 0 4px 0;
+	padding:0;
+	font-weight:normal;
+}
+
+.avatarPreviewProfile .pInfo .pNick {
+	color:#898989;
+	font-size:11px;
+	margin-bottom:10px;
+}
+
+.avatarPreviewProfile .pInfo .pSummary {
+	color:#bebebe;
+	font-size:11px;
+	line-height:14px;
+}
+
+.avatarPreviewActions {
+	clear:both;
+	padding:18px 0 10px 0;
+	text-align:center;
+}
+
+.avatarPreviewActions .saveButton,
+.avatarPreviewActions .cancelButton {
+	display:inline-block;
+	font-size:12px;
+	padding:6px 18px;
+	margin:0 6px;
+	border:1px solid #2a4710;
+	background:#3d6018;
+	color:#fff;
+	cursor:pointer;
+	text-decoration:none;
+}
+
+.avatarPreviewActions .saveButton:hover {
+	background:#4f7d20;
+}
+
+.avatarPreviewActions .cancelButton {
+	background:#444;
+	border:1px solid #2a2a2a;
+}
+
+.avatarPreviewActions .cancelButton:hover {
+	background:#555;
+}
+
+.avatarPreviewNav {
+	clear:both;
+	text-align:center;
+	padding:10px 0;
+	font-size:11px;
+}
+
+.avatarPreviewNav a {
+	color:#8bc53f;
+	margin:0 12px;
+	text-decoration:none;
+}
+
+.avatarPreviewNav a:hover {
+	color:#fff;
+}
+
+.avatarSavedNotice {
+	clear:both;
+	margin:10px auto;
+	padding:8px 14px;
+	width:300px;
+	background:#2d4118;
+	color:#cfe7a8;
+	border:1px solid #4f7d20;
+	font-size:12px;
+	text-align:center;
+}

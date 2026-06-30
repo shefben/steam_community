@@ -1,0 +1,61 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<div id="mainBody">
+	<div id="mainContents" class="clearfix">
+		<h2>Edit Announcement</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div id="bottomLinks">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">Back to Announcements</a>
+		</div>
+
+{% if Errors|length > 0 %}
+<div style="color: #ff6666; padding: 5px 0;">
+{% for error in Errors %}
+	{{ error }}<br />
+{% endfor %}
+</div>
+{% endif %}
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+<form class="smallForm" id="editForm" method="POST" style="margin-top: 10px;">
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="title" id="title" size="50" value="{{ Announcement.Title }}" style="width: 400px;" /></div>
+			<div class="formRowTitle">Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><textarea cols="50" rows="10" name="description" id="description" class="dynInput" style="width: 400px;">{{ Announcement.Description }}</textarea></div>
+			<div class="formRowTitle">Body:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onmouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')"><img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" /></button>
+				&nbsp;&nbsp;&nbsp;
+				<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/detail/{{ Announcement.UniqueID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCancel.gif" width="104" height="25" border="0" /></a>
+			</div>
+			<div class="formRowTitle">&nbsp;</div>
+		</div>
+</form>
+
+		<br clear="both" />
+	</div>
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+<style type="text/css">
+#mainContents { position: relative; }
+#rightOverlayBox{
+	position: absolute; top: 140px; right: 0; width: 220px; padding: 10px 12px;
+	background: #2a2a2a; border: 1px solid #555; z-index: 9999;
+}
+#rightOverlayBox h3{ margin: 0 0 8px 0; font-size: 12px; color: #fff; }
+#rightOverlayBox a{ color: #b0d8ff; text-decoration: none; }
+#rightOverlayBox a:hover{ text-decoration: underline; }
+#memberList { margin-top: 10px; width: 500px; margin-left: auto; margin-right: auto; }
+.friendBlock { width: 240px; float: left; margin: 0 5px 5px 0; cursor: pointer; position: relative; }
+.friendBlock .potwToggle { position: absolute; top: 2px; right: 2px; z-index: 2; }
+.friendBlock .potwToggle img { cursor: pointer; }
+.friendBlock p { margin: 0; padding: 0; }
+.group_content_bodytext { padding: 5px 0; color: #8f8b83; font-size: 11px; line-height: 18px; }
+.group_content_bodytext div { margin-bottom: 2px; }
+.search_controls { padding: 8px 0; }
+.search_controls input[type="text"] { background-color: #3b3b3b; border: 1px solid #4a4a4a; color: #e1e1e1; padding: 3px 5px; font-size: 11px; }
+.search_controls button { background-color: #4a4a4a; border: 1px solid #5a5a5a; color: #e1e1e1; padding: 3px 10px; font-size: 11px; cursor: pointer; }
+.group_paging { color: #8f8b83; font-size: 11px; padding: 5px 0; border-bottom: 1px solid #4a4a4a; margin-bottom: 8px; }
+.group_paging .pageLinks { float: right; }
+.group_paging .pageLinks a { color: #8bb9e0; margin: 0 3px; }
+</style>
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript">
+function filterMembers() {
+	var input = document.getElementById('searchKey');
+	var filter = input.value.toLowerCase();
+	var memberList = document.getElementById('memberList');
+	var blocks = memberList.getElementsByClassName('friendBlock');
+	for (var i = 0; i < blocks.length; i++) {
+		var nameLink = blocks[i].querySelector('.linkFriend_offline, .linkFriend_online, [class*="linkFriend_in-game"]');
+		if (nameLink) {
+			var name = nameLink.textContent || nameLink.innerText;
+			blocks[i].style.display = (name.toLowerCase().indexOf(filter) > -1) ? '' : 'none';
+		}
+	}
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+<div id="rightOverlayBox" style="margin-right: 16px;">
+  <h3>Actions</h3>
+<div id="rightActionBlock">
+	<div class="actionItem">
+		<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}">View Group Profile</a></div>
+	</div>
+	<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Edit group profile</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAnnouncement.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconTrophy.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdminOptions.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAddtoGroup.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a></div>
+	</div>
+</div>
+</div>
+
+		<h2>Group Admin</h2>
+		<h1 id="headerPersonaName">{{ GroupName }}</h1>
+		<div class="vbreak" style="height: 55px;margin-top: -8px;"><br /><a href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a><br /><br /></div>
+
+		<div id="tabs" style="margin-top: -37px; position: absolute;">
+			<div class="tab" id="profileTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Profile</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="chatbansTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Chat bans</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="settingsTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Settings</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="playerOfTheWeekTabOn">
+				<div class="tabOnL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeft.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOn">Player of the Week</div>
+				<div class="tabOnR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRight.gif" width="2" height="2" border="0" /></div>
+			</div>
+		</div>
+
+		<div class="greyHR" style="margin-top: 13px;"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="group_content_bodytext" style="margin-top: 25px;">
+			<div>Click the <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/blotter_potw.gif" width="21" height="12" border="0" /> icon on a member to set them as the group Player of the Week</div>
+			<div>Click the <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/icon_block.png" width="21" height="12" border="0" /> icon on a member to remove them as group Player of the Week</div>
+			<div>Your group can have only one Player of the Week. Choosing a new Player of the Week will remove any existing Player of the Week.</div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="search_controls">
+			<form class="smallForm" id="searchEditForm" name="searchEditForm" method="GET" onsubmit="return false;" action="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">
+				<input size="45" type="text" name="searchKey" id="searchKey" placeholder="Enter a name to search..." value="" oninput="filterMembers()" />
+				<button type="button" onclick="filterMembers()">Search</button>
+				&nbsp;&nbsp;&nbsp;&nbsp;
+				<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Show All</a>
+			</form>
+		</div>
+
+		<div class="group_paging" style="width: 71%;">
+			<div class="pageLinks"></div>
+			1 - {{ TotalMembers }} of {{ TotalMembers }} Members
+		</div>
+
+		<div id="memberList" style="position: relative; margin-left: 84px;">
+{% for member in MemberList %}
+			<div class="friendBlock friendBlock_{{ member.status_class }}">
+				<div class="potwToggle">
+					<form method="POST" style="display:inline;">
+						<input type="hidden" name="potw_id" value="{{ member.accountID }}" />
+{% if member.isPOTW %}
+						<input type="hidden" name="potw_action" value="remove" />
+						<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onclick="return confirm('Remove {{ member.nickname|e('js') }} as Player of the Week?');">
+							<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/icon_block.png" width="21" height="21" />
+						</button>
+{% else %}
+						<input type="hidden" name="potw_action" value="set" />
+						<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onclick="return confirm('Set {{ member.nickname|e('js') }} as Player of the Week?');">
+							<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/blotter_potw.gif" width="21" height="21" />
+						</button>
+{% endif %}
+					</form>
+				</div>
+				<div class="friendBlockIcon">
+					<div class="iconHolder_{{ member.status_class }}"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ member.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ member.avatar }}.jpg" /></a></div></div>
+				</div>
+				<p><nobr><a style="overflow:hidden;" class="linkFriend_{{ member.status_class }}" href="{{ BasePath }}/profiles/{{ member.steamid }}">{{ member.nickname }}</a></nobr><br />
+					<span class="friendSmallText">
+{% if member.status_class == 'in-game' %}
+						<span class="linkFriend_in-game">{{ member.status_text }}</span>
+{% else %}
+						{{ member.status_text }}
+{% endif %}
+					</span>
+				</p>
+			</div>
+{% endfor %}
+
+			<br clear="all" />
+		</div>
+
+		<div class="group_paging" style="width: 71%;">
+			<div class="pageLinks"></div>
+			1 - {{ TotalMembers }} of {{ TotalMembers }} Members
+		</div>
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

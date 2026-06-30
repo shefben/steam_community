@@ -1,0 +1,70 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Add Administrator</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/admins">&laquo; Back to Administrators</a></div>
+
+{% if Error is defined %}
+<div id="adminNotification" class="notifError">{{ Error }}</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Search for User</div>
+	<form method="GET" action="{{ BasePath }}/admin/admin_add" class="adminSearchBar">
+		<input type="text" name="search" value="{{ SearchQuery }}" placeholder="Search by username or nickname..." class="adminInput adminInputWide" />
+		<button type="submit" class="adminBtn">Search</button>
+	</form>
+
+	{% if SearchResults|length > 0 %}
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Username</th>
+			<th>Nickname</th>
+			<th>Action</th>
+		</tr>
+		{% for user in SearchResults %}
+		<tr>
+			<td>{{ user.UniqueID }}</td>
+			<td>{{ user.UniqueUserName }}</td>
+			<td>{{ user.nickname|default('') }}</td>
+			<td>
+				<form method="POST" action="{{ BasePath }}/admin/admin_add" style="display:inline;">
+					<input type="hidden" name="user_id" value="{{ user.UniqueID }}" />
+					<select name="role" class="adminSelect">
+						<option value="3">Moderator</option>
+						<option value="2">Admin</option>
+						<option value="1">Super Admin</option>
+					</select>
+					<button type="submit" class="adminBtn btnSmall btnGreen">Grant Access</button>
+				</form>
+			</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% elseif SearchQuery != '' %}
+	<p style="color:#888;font-size:11px;">No users found matching "{{ SearchQuery }}".</p>
+	{% endif %}
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Add by User ID</div>
+	<form method="POST" action="{{ BasePath }}/admin/admin_add" class="adminForm">
+		<div class="adminFormRow">
+			<label>User ID (Account ID)</label>
+			<input type="number" name="user_id" class="adminInput adminInputMedium" required />
+		</div>
+		<div class="adminFormRow">
+			<label>Role</label>
+			<select name="role" class="adminSelect">
+				<option value="3">Moderator</option>
+				<option value="2">Admin</option>
+				<option value="1">Super Admin</option>
+			</select>
+		</div>
+		<div class="adminFormRow">
+			<button type="submit" class="adminBtn btnGreen">Grant Access</button>
+		</div>
+	</form>
+</div>
+{% endblock %}

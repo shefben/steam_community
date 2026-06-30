@@ -1,0 +1,53 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Feature Toggles</div>
+<div class="adminPageSubtitle">Enable/disable features in global.php</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess">Features updated successfully.</div>
+{% endif %}
+
+<form method="POST" action="{{ BasePath }}/admin/settings_features" class="adminForm">
+	<input type="hidden" name="save_features" value="1" />
+
+	<div class="adminSection">
+		<div class="adminSectionTitle">Authentication</div>
+
+		<div class="adminFormRow">
+			<label>$DisableAutoLogin</label>
+			<select name="DisableAutoLogin" class="adminSelect">
+				<option value="0"{% if not Features.DisableAutoLogin %} selected{% endif %}>false (Auto-login enabled)</option>
+				<option value="1"{% if Features.DisableAutoLogin %} selected{% endif %}>true (Auto-login disabled, show login page)</option>
+			</select>
+			<div class="adminFormHint">When true, clients see a login page instead of seamless login</div>
+		</div>
+
+		<div class="adminFormRow">
+			<label>$UseOneTime</label>
+			<select name="UseOneTime" class="adminSelect">
+				<option value="1"{% if Features.UseOneTime %} selected{% endif %}>true (Require one-time password)</option>
+				<option value="0"{% if not Features.UseOneTime %} selected{% endif %}>false (Accept any client)</option>
+			</select>
+			<div class="adminFormHint">When true, validates one-time password from Steam client</div>
+		</div>
+	</div>
+
+	<div class="adminSection">
+		<div class="adminSectionTitle">Site-wide</div>
+
+		<div class="adminFormRow">
+			<label>$MaintenanceMode</label>
+			<select name="MaintenanceMode" class="adminSelect">
+				<option value="0"{% if not Features.MaintenanceMode %} selected{% endif %}>false (Site open to all)</option>
+				<option value="1"{% if Features.MaintenanceMode %} selected{% endif %}>true (Only admins can access)</option>
+			</select>
+			<div class="adminFormHint">Block all non-admin access when enabled</div>
+		</div>
+	</div>
+
+	<div class="adminFormRow">
+		<button type="submit" class="adminBtn btnGreen">Save Features</button>
+	</div>
+</form>
+{% endblock %}

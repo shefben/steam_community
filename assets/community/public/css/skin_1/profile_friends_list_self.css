@@ -1,0 +1,191 @@
+  
+
+#BG_top {
+	position:relative;
+	background-image:url('../../../public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:958px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('../../../public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	width:958px;
+	text-align:left;
+}
+#BG_top h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #898989;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:5px;
+}
+
+#mainContents {
+	width:936px;
+	min-width:936px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:17px;
+	padding-top:21px;
+}
+
+h2 {
+	color:#89ADBA;
+	font-size:11px;
+	font-weight:bolder;
+}
+
+.pageLinks {
+	float:right;
+	margin-right:8px;
+	padding-top:2px;
+	font-size:10px;
+	color:#959595;
+}
+
+.pageLinks>a,.pageLinks>a:hover,.pageLinks>a:visisted,.pageLinks>a:active {
+	font-size:10px;
+}
+
+#memberList {
+	margin:0;
+	padding:0;
+	margin-left:26px;
+}
+
+#bottomLinks {
+	position:relative;
+	width:766px;
+	margin:0;
+	padding:0;
+	margin-bottom:6px;
+	margin-left:23px;
+	border:solid #252525 4px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+}
+
+.listOptions {
+	width:886px;
+	margin-left:27px;
+	font-size:11px;
+	color:#898989;
+	margin-bottom:4px;
+}
+
+.listOptionsRight {
+	float:right;
+}
+
+.listOptionsRightInvite {
+	float:right;
+	margin-top:-12px;
+}
+
+.blockedText {
+	color:#f26c4f;
+	font-size:11px;
+	font-weight:bold;
+}
+
+.friendHolder {
+	float:left;
+	position:relative;
+	width:290px;
+	height:48px;
+	padding:0;
+	margin:0;
+	margin-bottom:4px;
+	margin-right:8px;
+}
+	
+.friendBlock_offline,.friendBlock_online,.friendBlock_in-game {
+	background-image:url('../../../public/images/skin_1/memberManageBlock1opt.gif');
+	width:286px;
+	height:40px;
+	padding:0;
+	margin:0;
+	padding-left:4px;
+	padding-top:4px;
+	padding-bottom:4px;
+	font-size:10px;
+}
+
+.friendCheckbox {
+	position:absolute;
+	border:0;
+	padding:0;
+	background-color:auto;
+	left:266px;
+	top:16px;
+}
+
+input {
+	border:0;
+	padding:0;
+	background-color:auto;
+}
+
+.friendBlock_offline:hover,.friendBlock_online:hover,.friendBlock_in-game:hover {
+	background-image:url('../../../public/images/skin_1/memberManageBlock1opt_over.gif');
+	cursor:pointer;
+}
+
+.smallForm {
+	margin:0;
+	padding:0;
+}
+
+#game_logo {
+	position:absolute;
+	width:192px;
+	left:748px;
+	top:7px;
+}
+
+
+.friendBlockText {
+	color: #898989;
+}
+
+.friendListSectionHeader {
+	margin-bottom: 8px;
+	height:17px;
+	width:669px;
+	font-family:arial, Helvetica, tahoma, sans-serif;		
+	font-size:11px;
+	padding-top:2px;
+}
+
+#groupInviteListPopup {
+	position:absolute;
+	padding:15px;
+	background-color:#000000;
+	border:solid #6a97be 1px;
+}
+
+.groupInviteLink, .groupInviteLink:hover, .groupInviteLink:visited {
+	display:block;
+	padding:0px 10px 0px 10px;
+	text-decoration:none;
+	color:#6a97be;
+}
+
+.groupInviteLink:hover {
+	color:#000000;
+	background-color:#6a97be;
+}
+

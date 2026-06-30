@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# security
+RewriteRule .* - [R=404,L]

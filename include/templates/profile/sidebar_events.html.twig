@@ -1,0 +1,28 @@
+<!-- events section -->
+			<div class="rightSectionHeader">Upcoming Events</div>
+			<div class="rightStatsBlock">
+{% if UpcomingEventCount == 0 %}
+				<div class="eventSubLinks">You have no events in the next 30 days</div>
+{% else %}
+{% for event in UpcomingEvents %}
+		<div class="eventBlock">
+			<div class="eventLeftBlock">
+				<a class="linkStandard" href="{{ BasePath }}/groups/{{ event.groupUrl }}/events/{{ event.uniqueID }}">View event</a>
+			</div>
+			<div class="eventDateBox">
+				<span class="eventDateNum">{{ event.dateDay }}</span><br />
+				<span class="eventDateMon">{{ event.dateMonth }}</span>
+			</div>
+			<p><a class="eventTitleLink" href="{{ BasePath }}/groups/{{ event.groupUrl }}/events/{{ event.uniqueID }}">{{ event.eventName }}</a><br />
+			<span class="eventSmallText">{{ event.dateFormatted }} - <a href="{{ BasePath }}/groups/{{ event.groupUrl }}">{{ event.groupName }}</a></span></p>
+		</div>
+{% endfor %}
+{% endif %}
+				<div class="eventSubLinks">
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/rss?type=events"><img id="eventRSSIcon" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconRSS_pad_top.gif" width="16" height="17" border="0" /></a> <a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/rss?type=events">Events RSS feed</a>
+					<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/events">View all events</a>
+				</div>
+			</div>
+			<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon2.gif" width="254" height="2" border="0" /></div>
+<!-- /events section -->

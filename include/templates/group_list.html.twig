@@ -1,0 +1,77 @@
+{% extends "base3.html.twig" %}
+
+{% block css %}
+{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_list.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Browse groups</h2>
+{% endblock %}
+
+{% block main %}
+
+	<div id="sortform">
+		<form method="get" action="{{ BasePath }}/actions/GroupList">
+		<input type="hidden" name="onlyPublic" value="0">
+		<input type="hidden" name="ogg" value="0">
+		Sort groups by:
+		<select name="sortby">
+			<option value="sortbymembers"{% if SortBy == 'sortbymembers' %} selected{% endif %}>Member Count</option>
+			<option value="sortbyname"{% if SortBy == 'sortbyname' %} selected{% endif %}>Group Name</option>
+			<option value="sortbychatting"{% if SortBy == 'sortbychatting' %} selected{% endif %}>Chatting Count</option>
+			<option value="sortbyingame"{% if SortBy == 'sortbyingame' %} selected{% endif %}>In-Game Count</option>
+			<option value="sortbyonline"{% if SortBy == 'sortbyonline' %} selected{% endif %}>Online Count</option>
+		</select>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		Show only public groups? <input type="checkbox" name="onlyPublic" value="1"{% if OnlyPublic == 1 %} checked{% endif %}>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		Show only official groups? <input type="checkbox" name="ogg" value="1"{% if OnlyOfficial == 1 %} checked{% endif %}>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		<input type="submit" value="Browse">
+		</form>
+	</div>
+
+	<div class="infoBar">
+		<div class="pageLinks">
+{{ Paginator|raw }}		</div>
+		<p>{{ RangeStart }} - {{ RangeEnd }} of {{ TotalGroups }} Groups</p>
+	</div>
+
+{% for group in GroupList %}
+	<div class="resultItem{% if loop.index is even %} darkBG{% endif %}">
+		<div class="resultIcon">
+			<div class="iconHolder_default"><div class="avatarIcon"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ group.avatar }}"></a></div></div>
+		</div>
+		<a href="{% if group.is_official == 1 %}{{ BasePath }}/games/{{ group.url }}{% else %}{{ BasePath }}/groups/{{ group.url }}{% endif %}">{{ group.name }}{% if group.abbreviation %} ({{ group.abbreviation }}){% endif %}</a>
+{% if group.is_official == 1 %}
+		<span style="color:#8bc53f;font-size:10px;font-weight:bold;"> [Official]</span>
+{% endif %}
+{% if group.is_public == 1 %}
+		<span class="pubGroup"> - Public</span>
+{% endif %}<br>
+		{{ group.member_count }} Members -
+{% if group.chat_id %}
+		<a class="chatLink steamLink" href="steam://friends/joinchat/{{ group.chat_id }}">{{ group.chatting_count }} Chatting</a> ,
+{% else %}
+		{{ group.chatting_count }} Chatting ,
+{% endif %}
+		<span class="hiliteTextGreen">{{ group.ingame_count }} In-Game</span> ,
+		{{ group.online_count }} Online	</div>
+{% endfor %}
+
+	<div class="infoBar">
+		<div class="pageLinks">
+{{ Paginator|raw }}		</div>
+		<p>{{ RangeStart }} - {{ RangeEnd }} of {{ TotalGroups }} Groups</p>
+	</div>
+
+<br clear="all">
+<br>
+
+{% endblock %}
+
+{% block footer %}
+		<div id="footerLogo"><img src="{{ BasePath }}/public/images/footerLogo.gif" width="94" height="26" border="0"></div>
+		<div id="footerText">&copy; 2007 Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.</div>
+{% endblock %}

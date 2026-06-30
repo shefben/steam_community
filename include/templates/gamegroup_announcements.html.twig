@@ -1,0 +1,80 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<style type="text/css">
+	.BG_top { background:#1a1a2e; border:1px solid #2a2a3a; padding:15px; margin:10px 0; }
+	.announcementItem { padding:12px 0; border-bottom:1px solid #2a2a3a; }
+	.announcementItem:last-child { border-bottom:none; }
+	.eventItem { padding:8px 0; border-bottom:1px solid #2a2a3a; }
+	.eventItem:last-child { border-bottom:none; }
+	</style>
+{% endblock %}
+
+{% block main %}
+<div id="mainContents" style="padding:10px 20px;">
+	<div class="BG_top">
+		<h2 style="color:#666;font-size:12px;margin:0;">Official Game Group</h2>
+		<h1 style="color:#fff;font-size:24px;margin:0 0 5px;">{{ GroupName }}</h1>
+		<a href="{{ BasePath }}/games/{{ GroupUrl }}/" style="color:#8bc53f;font-size:11px;">&laquo; Return to {{ GroupName }}</a>
+
+		{% if IsEventsPage is defined and IsEventsPage %}
+			<h3 style="color:#c7d5e0;font-size:14px;margin:15px 0 10px;">Events</h3>
+
+			{% if UpcomingEvents|length > 0 %}
+			<h4 style="color:#8bc53f;font-size:12px;margin:10px 0 5px;">Upcoming Events</h4>
+			{% for evt in UpcomingEvents %}
+			<div class="eventItem">
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/events/{{ evt.UniqueID }}" style="color:#8bc53f;font-size:12px;">{{ evt.EventName }}</a>
+				<span style="color:#666;font-size:10px;"> — {{ evt.dateText }}</span>
+				{% if evt.Description %}
+					<div style="color:#aaa;font-size:11px;margin-top:4px;">{{ evt.Description|slice(0, 150) }}{% if evt.Description|length > 150 %}...{% endif %}</div>
+				{% endif %}
+			</div>
+			{% endfor %}
+			{% endif %}
+
+			{% if PastEvents|length > 0 %}
+			<h4 style="color:#8f98a0;font-size:12px;margin:15px 0 5px;">Past Events</h4>
+			{% for evt in PastEvents %}
+			<div class="eventItem">
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/events/{{ evt.UniqueID }}" style="color:#8f98a0;font-size:11px;">{{ evt.EventName }}</a>
+				<span style="color:#666;font-size:10px;"> — {{ evt.dateText }}</span>
+			</div>
+			{% endfor %}
+			{% endif %}
+
+			{% if UpcomingEvents|length == 0 and PastEvents|length == 0 %}
+				<p style="color:#8f98a0;font-size:12px;margin-top:15px;">No events yet.</p>
+			{% endif %}
+		{% else %}
+			<h3 style="color:#c7d5e0;font-size:14px;margin:15px 0 10px;">Announcements ({{ TotalAnnouncements }})</h3>
+
+			{% if Announcements|length == 0 %}
+				<p style="color:#8f98a0;font-size:12px;">No announcements yet.</p>
+			{% else %}
+				{% for ann in Announcements %}
+				<div class="announcementItem">
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}" style="color:#8bc53f;font-size:13px;">{{ ann.Title }}</a>
+					<div style="color:#666;font-size:10px;margin-top:2px;">{{ ann.dateText }} - {{ ann.AuthorName }}</div>
+					<div style="color:#aaa;font-size:11px;margin-top:6px;line-height:1.4;">{{ ann.Body|striptags|slice(0, 300) }}{% if ann.Body|length > 300 %}...{% endif %}</div>
+				</div>
+				{% endfor %}
+			{% endif %}
+
+			{% if TotalPages > 1 %}
+			<div style="margin-top:15px;text-align:center;">
+				{% if CurrentPage > 1 %}
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements?p={{ CurrentPage - 1 }}" style="color:#8bc53f;">&laquo; Previous</a>
+				{% endif %}
+				<span style="color:#8f98a0;font-size:11px;"> Page {{ CurrentPage }} of {{ TotalPages }} </span>
+				{% if CurrentPage < TotalPages %}
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements?p={{ CurrentPage + 1 }}" style="color:#8bc53f;">Next &raquo;</a>
+				{% endif %}
+			</div>
+			{% endif %}
+		{% endif %}
+	</div>
+</div>
+{% endblock %}

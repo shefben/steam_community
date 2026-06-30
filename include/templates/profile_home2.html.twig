@@ -1,0 +1,292 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('{{ ActiveTheme|default('skin_1') }}') }}/profile_home.css?v=1384827241" rel="stylesheet" type="text/css" />
+<style type="text/css">
+.cpQuickLinks {
+	font-size: 11px;
+	margin: 0;
+	padding: 0;
+	padding-bottom: 12px;
+}
+.cpQuickLinks a {
+	color: #62a7e3;
+	text-decoration: none;
+}
+.cpQuickLinks a:hover {
+	text-decoration: underline;
+}
+.sectionSubText {
+	color: #8c8c8c;
+	font-size: 11px;
+	margin: 0;
+	padding: 0;
+	margin-top: 9px;
+	margin-left: 8px;
+	margin-bottom: 12px;
+}
+.sectionSubText a {
+	color: #62a7e3;
+	text-decoration: none;
+}
+.sectionSubText a:hover {
+	text-decoration: underline;
+}
+.groupEntry {
+	width: 661px;
+	margin: 0;
+	padding: 8px 0 8px 8px;
+	clear: left;
+	overflow: hidden;
+}
+.groupEntry:hover {
+	background-color: #3a3a3a;
+}
+.groupEntryIcon {
+	float: left;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	margin-right: 10px;
+}
+.groupEntryIcon img {
+	width: 32px;
+	height: 32px;
+}
+.groupEntryInfo {
+	float: left;
+	width: 580px;
+	font-size: 11px;
+	color: #939393;
+	line-height: 16px;
+}
+.groupEntryInfo a {
+	color: #62a7e3;
+	text-decoration: none;
+	font-weight: bold;
+}
+.groupEntryInfo a:hover {
+	text-decoration: underline;
+}
+.groupMemberCount {
+	color: #707070;
+	font-size: 11px;
+}
+.gameGrid {
+	margin: 0;
+	padding: 4px 0 4px 8px;
+	overflow: hidden;
+}
+.gameGridIcon {
+	float: left;
+	width: 32px;
+	height: 32px;
+	margin: 2px;
+	border: 1px solid #3a3a3a;
+}
+.gameGridIcon:hover {
+	border-color: #62a7e3;
+}
+.gameGridIcon img {
+	width: 32px;
+	height: 32px;
+	display: block;
+}
+.sectionHR {
+	background-color: #4d4d4e;
+	width: 661px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	margin-left: 8px;
+}
+.recentGameBlock {
+	position: relative;
+	width: 241px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	padding-left: 8px;
+	font-size: 11px;
+	color: #939393;
+	font-weight: normal;
+	padding-right: 4px;
+	white-space: nowrap;
+}
+.recentGameBlockIcon {
+	float: left;
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	margin-right: 6px;
+}
+.recentGameBlockIcon img {
+	width: 32px;
+	height: 32px;
+}
+.recentGameSmallText {
+	font-size: 11px;
+	color: #9a9b9a;
+	font-weight: normal;
+}
+</style>
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status -->
+			<div id="profileStatus">Profile Status: <a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/settings">Public</a></div>
+<!-- actions section -->
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+
+<!-- stats section -->
+			<div class="rightSectionHeader">Gameplay Stats</div>
+			<div class="rightStatsBlock">
+				<div class="statsItem">
+					<div class="statsItemName">Member since:</div>
+					{{ profile_creationdate }}</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+
+				<div class="statsItem">
+					<div class="statsItemName">Steam Rating:</div>
+					{{ profile_steamrating }}</div>
+{% if IsVacBanned %}
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+				<div class="statsItem">
+					<div class="statsItemName">VAC status:</div>
+					<span class="vacText">banned</span>
+					<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+					<a class="linkStandard" href="{{ BasePath }}/actions/WhatIsVAC">what's this?</a>
+				</div>
+{% endif %}
+{% if RecentGames|length > 0 %}
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+				<div class="statsItem">
+					<div class="statsItemName">Playing time:</div>
+					{% set totalHours = 0 %}
+					{% for game in RecentGames %}
+						{% set totalHours = totalHours + game.hours %}
+					{% endfor %}
+					{{ totalHours }} hrs past 2 weeks</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+{% for game in RecentGames %}
+				<div class="recentGameBlock">
+					<div class="recentGameBlockIcon">
+						<a href="steam://store/{{ game.appid }}"><img src="{{ game.icon }}" /></a>
+					</div>
+					<div class="nowrap">{{ game.name }}</div>
+					<span class="recentGameSmallText">{{ game.hours }} hrs</span>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+{% endfor %}
+{% endif %}
+{% if TotalOwnedGames > 0 %}
+				<div id="moreGamesLink"><p><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/games">View all {{ TotalOwnedGames }} games</a></p></div>
+{% endif %}
+			</div>
+			<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon2.gif" width="254" height="2" border="0" /></div>
+<!-- /stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Control Panel</h2>
+		<h1>{{ profile_username }}</h1>
+
+		<div class="cpQuickLinks">
+			<a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/">View my profile</a>
+			<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+			<a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit">Edit my profile</a>
+		</div>
+
+<!-- My Groups section -->
+		<div class="mainSectionHeader">My Groups</div>
+		<div class="sectionSubText">
+{% set allGroups = [] %}
+{% if PrimaryGroup is not null %}
+	{% set allGroups = allGroups|merge([PrimaryGroup]) %}
+{% endif %}
+{% for group in NonOfficialGroups %}
+	{% set allGroups = allGroups|merge([group]) %}
+{% endfor %}
+{% for group in OfficialGroups %}
+	{% set allGroups = allGroups|merge([group]) %}
+{% endfor %}
+			{{ allGroups|length }} group{{ allGroups|length != 1 ? 's' : '' }} in this account
+			<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+			<a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/groups">Edit profile groups</a>
+		</div>
+
+{% if allGroups|length > 0 %}
+{% for group in allGroups %}
+		<div class="groupEntry">
+			<div class="groupEntryIcon">
+				<a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}.jpg" /></a>
+			</div>
+			<div class="groupEntryInfo">
+				<a href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>
+				{% if group.abbreviated_name %}<span style="color:#707070;"> ({{ group.abbreviated_name }})</span>{% endif %}
+				<br />
+				<span class="groupMemberCount">{{ group.member_count }} member{{ group.member_count != 1 ? 's' : '' }}</span>
+				<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+				<span style="color:#57a651;">{{ group.ingame_count }} in-game</span>
+				<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+				<span style="color:#57a651;">{{ group.online_count }} online</span>
+				<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+				<a class="steamLink" href="steam://friends/joinchat/{{ group.associated_chatid|default(group.groupID) }}">{{ group.chatting_count }} chatting</a>
+			</div>
+		</div>
+{% endfor %}
+{% else %}
+		<div class="sectionSubText">You are not a member of any groups.</div>
+{% endif %}
+		<div class="sectionHR"></div>
+<!-- /My Groups section -->
+
+<!-- My Games section -->
+		<div class="mainSectionHeader">My Games</div>
+		<div class="sectionSubText">
+			{{ TotalOwnedGames }} game{{ TotalOwnedGames != 1 ? 's' : '' }} in this account
+			<span style="color:#545454;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+			<a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/games">View Games List</a>
+		</div>
+
+{% if OwnedGames|length > 0 %}
+		<div class="gameGrid">
+{% for game in OwnedGames %}
+			<div class="gameGridIcon" title="{{ game.name }}">
+				<a href="steam://store/{{ game.appid }}"><img src="{{ game.icon }}" alt="{{ game.name }}" /></a>
+			</div>
+{% endfor %}
+		</div>
+{% else %}
+		<div class="sectionSubText">No games found in this account.</div>
+{% endif %}
+<!-- /My Games section -->
+
+	<br clear="all" />
+
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="../../../www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_list.css" />
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Create a Group</h2>
+{% endblock %}
+
+{% block main %}
+	<div style="margin-right: 136px; margin-left: 136px; color: #959595; font-size: 12px; margin-bottom: 8px;">
+		Please confirm your group creation selections below. You are about to create the following group:
+		<br /><br /><br />
+		<div class="form" style="margin-left: 100px;">
+			<div class="formRow" style="margin-left: 25px;">
+				Group Name&nbsp;<b style="color: #bdbdbd;">{{ groupName }}</b>
+			</div>
+			<div class="formRow" style="margin-left: 25px;">
+				Abbreviation&nbsp;<b style="color: #bdbdbd;">{{ abbreviation }}</b>
+			</div>
+			<div class="formRow" style="margin-left: 25px;">
+				Group Link&nbsp;<b style="color: #bdbdbd;">http://steamcommunity.com/groups/{{ groupLink }}</b>
+			</div>
+			<br />
+
+			<form method="POST" action="{{ BasePath }}/actions/GroupCreate?step=1">
+				<input type="hidden" name="groupName" value="{{ groupName }}" />
+				<input type="hidden" name="abbreviation" value="{{ abbreviation }}" />
+				<input type="hidden" name="groupLink" value="{{ groupLink }}" />
+{% if bIsPublic == '1' %}
+				<input type="hidden" name="bIsPublic" value="1" />
+{% endif %}
+
+				<div class="formRow" style="margin-left: -6px;">
+					<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+					<div class="formRowFields">
+						<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onmouseover="iSwap('createImage','{{ ActiveTheme|default('skin_1') }}/buttonCreateOver.gif')" onmouseout="iSwap('createImage','{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif')">
+							<img border="0" height="25" width="104" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif" id="createImage" />
+						</button>
+					</div>
+				</div>
+				<div class="formRow" style="margin-left: -6px; margin-top: 8px;">
+					<div class="formRowFields">
+						<a href="{{ BasePath }}/actions/GroupCreate" style="color: #62a7e3; font-size: 11px; font-weight: bold;">Cancel</a>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<br clear="all" />
+	<br />
+{% endblock %}
+
+{% block footer %}{{ "\n" }}{% endblock %}

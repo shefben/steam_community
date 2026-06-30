@@ -1,0 +1,390 @@
+
+body {
+	font-family:Helvetica, Verdana, sans-serif;
+	font-size:0.75em;
+	background-color:#38434c;
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/background.gif');
+	background-repeat: repeat-x;
+	color:#ffffff;
+	text-align:center;
+	margin:0;
+	padding:0;
+
+	scrollbar-track-color:#2c2c2c;
+}
+
+a, a:hover, a:visited {
+	color:#6f9fc8;
+	text-decoration:underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-weight:bold;
+	margin:0px 0px 0px 0px;
+}
+
+h1 {	font-size:2.5em;	}
+h2	{	font-size:1.5em;	}
+h3	{	font-size:1.0em;	}
+
+h1.huge {
+	font-size:72px;
+	letter-spacing:-0.03em;
+}
+select.language_select {
+	margin-top: 3px; 
+	background-color:#9C9EA0;
+	border:1px solid #000000;
+	color:#000000;
+	font-family:Verdana,Arial,Helvetica,sans-serif;
+	font-size:10px;
+	margin:0px;
+	padding:2px;
+	text-align:left;
+	text-decoration:none;
+	width:200px;
+}
+
+#mainBG {
+	/* background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/contentBG.gif'); */
+	background-color:#292829;
+	background-repeat:no-repeat;
+	background-position:0px 7px;
+	background-attachment:scroll;
+	width:800px;
+	padding:0;
+	padding-bottom:15px;
+	margin:0;
+}
+
+#contentBG {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/contentBG.gif');
+	background-repeat:no-repeat;
+	background-position:0px 0px;
+	background-attachment:scroll;
+	min-height:7px;
+	height:auto;
+	width:770px;
+	margin:0;
+	padding:0px 15px 0px 15px;
+	text-align:left;
+}
+
+form {
+	margin:0;
+	padding:0;
+}
+
+input {
+	background-color:#1a1a1a;
+	color:#909090;
+	border:solid 1px #707070;
+	position:relative;
+	top:3px;
+}
+
+input[type='checkbox'] {
+	background-color:#1a1a1a;
+	color:#909090;
+	border:solid 1px #707070;
+}	
+
+select {
+	font-family:Verdana, Helvetica, sans-serif;
+	font-size:11px;
+	background-color:#1a1a1a;
+	color:#B4DA45;
+}
+
+.hrBreak {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/breaker.gif');
+	background-repeat:repeat-x;
+	background-attachment:scroll;
+	height:5px;
+	padding:0;
+	line-height:0;
+	font-size:0px;
+	min-height:5px;
+	min-width:480px;
+	margin-top:20px;
+	margin-bottom:10px;
+}
+
+#footer {
+	position:relative;
+	text-align:left;
+	width:820px;
+	height:44px;
+	font-size:10px;
+	color:#777777;
+	border:0;
+	margin:0;
+	padding:0;
+	padding-top:6px;
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/footerBG.gif');
+}
+
+#footerText {
+	position:absolute;
+	top:16px;
+	left:120px;
+	margin:0;
+	padding:0;
+	
+}
+
+#footerLogo {
+	position:absolute;
+	top:12px;
+	left:16px;
+	width:94px;
+	margin:0;
+	padding:0;
+}
+
+#fullAvatarPop {
+	position:absolute;
+	width:216px;
+	height:145px;
+	background-color:#000000;
+	padding:5px;
+	border:solid #b4da45 1px;
+}
+
+#fullGamePop {
+	position:absolute;
+	width:280px;
+	height:105px;
+	background-color:#000000;
+	padding:5px;
+	border:solid #b4da45 1px;
+}
+
+.gameLogoHolder_default {
+	position:relative;
+	width:192px;
+	height:77px;
+	border:0;
+	padding:0;
+	margin:0;
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/gamelogoholder_default.jpg');
+}
+
+.gameLogo {
+	position:absolute;
+	width:184px;
+	height:69px;
+	border:0;
+	padding:0;
+	margin:0;
+	top:4px;
+	left:4px;
+}
+
+.gameLogo img {
+	border:0;
+	padding:0;
+	margin:0;
+	width:184px;
+	height:69px;
+}
+
+.avatarHolder_default {
+	position:relative;
+	width:192px;
+	height:192px;
+	border:0;
+	padding:0;
+	margin:0;
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/avatarholder_default.jpg');
+}
+
+.avatarFull {
+	position:absolute;
+	width:184px;
+	height:184px;
+	border:0;
+	padding:0;
+	margin:0;
+	top:4px;
+	left:4px;
+}
+
+.avatarFull img {
+	border:0;
+	padding:0;
+	margin:0;
+	width:184px;
+	height:184px;
+}
+
+.iconHolder_default,.iconHolder_online,.iconHolder_in-game,.iconHolder_offline {
+	position:relative;
+	width:40px;
+	height:40px;
+	border:0;
+	padding:0;
+	margin:0;
+}
+.iconHolder_default {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/iconholder_default.jpg');
+}
+.iconHolder_offline {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/iconholder_offline.jpg');
+}
+.iconHolder_online {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/iconholder_online.jpg');
+}
+.iconHolder_in-game {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/iconholder_ingame.jpg');
+}
+.avatarIcon {
+	position:absolute;
+	width:32px;
+	height:32px;
+	border:0;
+	padding:0;
+	margin:0;
+	top:4px;
+	left:4px;
+}
+.avatarIcon img {
+	border:0;
+	padding:0;
+	margin:0;
+	width:32px;
+	height:32px;
+}
+
+.hiliteTextGreen {
+	color:#8bc53f;
+}
+
+.hiliteTextRed {
+	color:#f26c4f;
+}
+
+.hiliteTextBlue {
+	color:#6f9fc8;
+}
+
+/* --[ links ]------------------- */
+a.linkBlue,a.linkBlue:hover,a.linkBlue:active,a.linkBlue:visited {
+	font-size: 10px;
+	color: #6f9fc8;
+}
+
+a.linkGreen,a.linkGreen:hover,a.linkGreen:active,a.linkGreen:visited {
+	color: #8bc53f;
+}
+
+a.linkGrey,a.linkGrey:hover,a.linkGrey:active,a.linkGrey:visited {
+	font-size: 13px;
+	color: #e1e1e1;
+}
+
+a.linkRed,a.linkRed:hover,a.linkRed:active,a.linkRed:visited {
+	font-size: 13px;
+	color: #f26c4f;
+}
+
+/* --[ /links ]------------------- */
+
+/* --[ friend blocks ]------------------- */
+.friendBlock_offline,.friendBlock_online,.friendBlock_in-game {
+	width:250px;
+	height:40px;
+	padding:0;
+	margin:0;
+	padding-left:4px;
+	padding-top:4px;
+	padding-bottom:4px;
+	margin-bottom:4px;
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/friendBlockBG.gif');
+	font-size:10px;
+}
+
+.friendBlock_offline:hover,.friendBlock_online:hover,.friendBlock_in-game:hover {
+	background-image:url('https://web.archive.org/web/20070812093214im_/http://steamcommunity.com/public/images/skin_1/friendBlockOverBG.gif');
+	cursor:pointer;
+}
+
+.friendBlock_offline {
+	color:#898989;
+}
+
+.friendBlock_online {
+	color:#6f9fc8;
+}
+
+.friendBlock_in-game {
+	color:#8bc53f;
+}
+
+.friendBlock_offline p,.friendBlock_online p,.friendBlock_in-game p {
+	margin:0;
+	padding:0;
+	padding-top:1px;
+}
+
+.friendBlockIcon {
+	float:left;
+	width:40px;
+	height:40px;
+	margin:0;
+	padding:0;
+	margin-right:7px;
+}
+
+a.linkFriend_online,a.linkFriend_online:hover,a.linkFriend_online:active,a.linkFriend_online:visited {
+	color:#8ecbff;
+	font-weight:bold;
+	text-decoration:none;
+}
+
+a.linkFriend_offline,a.linkFriend_offline:hover,a.linkFriend_offline:active,a.linkFriend_offline:visited {
+	color:#898989;
+	font-weight:bold;
+	text-decoration:none;
+}
+
+a.linkFriend_in-game,a.linkFriend_in-game:hover,a.linkFriend_in-game:active,a.linkFriend_in-game:visited,.linkFriend_in-game a,.linkFriend_in-game a:hover,.linkFriend_in-game a:active,.linkFriend_in-game a:visited {
+	color:#b1fb50;
+	font-weight:bold;
+	text-decoration:none;
+}
+/* --[ /friend blocks ]------------------- */
+
+
+.clearfix:after {
+    content: "."; 
+    display: block; 
+    height: 0; 
+    clear: both; 
+    visibility: hidden;
+}
+
+/* Hide from IE-mac \*/
+* html .clearfix {height: 1%;}
+/* End hide from IE-mac */
+
+/*
+     FILE ARCHIVED ON 09:32:14 Aug 12, 2007 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:09:35 Feb 11, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.49
+  exclusion.robots: 0.014
+  exclusion.robots.policy: 0.006
+  esindex: 0.01
+  cdx.remote: 207.693
+  LoadShardBlock: 161.787 (3)
+  PetaboxLoader3.datanode: 186.41 (4)
+  PetaboxLoader3.resolve: 111.806 (3)
+  load_resource: 209.693
+*/

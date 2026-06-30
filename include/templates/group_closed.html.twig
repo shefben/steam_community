@@ -1,0 +1,26 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<div id="mainContents" style="padding:40px 20px;text-align:center;">
+	<div style="background:#1a1a2e;border:1px solid #4a4a5a;padding:40px;max-width:600px;margin:0 auto;">
+		<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExclamation.gif" alt="" style="margin-bottom:15px;" />
+		<h2 style="color:#c7d5e0;margin:0 0 15px;">This group is currently unavailable</h2>
+		<p style="color:#8f98a0;font-size:12px;">
+			This group is currently under investigation and is not available for viewing.
+		</p>
+		{% if ClosedReason %}
+		<p style="color:#8f98a0;font-size:11px;margin-top:15px;padding-top:15px;border-top:1px solid #3a3a4a;">
+			Reason: {{ ClosedReason }}
+		</p>
+		{% endif %}
+		<p style="margin-top:20px;">
+			<a href="{{ BasePath }}/" style="color:#8bc53f;">Return to Community Home</a>
+		</p>
+	</div>
+</div>
+{% endblock %}

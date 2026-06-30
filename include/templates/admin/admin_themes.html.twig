@@ -1,0 +1,44 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Theme Management</div>
+<div class="adminPageSubtitle">Active theme: <strong>{{ ActiveTheme }}</strong></div>
+
+<div style="margin-bottom:15px;">
+	<a href="{{ BasePath }}/admin/theme_register" class="adminBtn btnGreen">+ Register New Theme</a>
+</div>
+
+{% for theme in Themes %}
+<div class="adminThemeCard{% if theme.IsActive %} themeActive{% endif %}">
+	<div style="display:flex;justify-content:space-between;align-items:flex-start;">
+		<div>
+			<div class="adminThemeName">
+				{{ theme.ThemeName }}
+				{% if theme.IsActive %}<span class="adminBadge badgeGreen">Active</span>{% endif %}
+			</div>
+			<div class="adminThemeDir">{{ theme.DirectoryName }}/</div>
+			{% if theme.Description %}
+			<div class="adminThemeDesc">{{ theme.Description }}</div>
+			{% endif %}
+			<div style="margin-top:5px;font-size:10px;color:#666;">
+				Created by {{ theme.CreatedByName }} on {{ theme.CreatedAt }}
+				{% if not theme.DirExists %}
+					| <span class="adminHealthBad">Directory missing!</span>
+				{% elseif not theme.HasGlobalCSS %}
+					| <span class="adminHealthWarn">Missing global.css</span>
+				{% else %}
+					| <span class="adminHealthOk">Ready</span>
+				{% endif %}
+			</div>
+		</div>
+		<div>
+			{% if not theme.IsActive and theme.DirExists and theme.HasGlobalCSS %}
+				<a href="#" class="adminBtn btnGreen" onclick="adminSwitchTheme('{{ theme.DirectoryName }}'); return false;">Activate</a>
+			{% endif %}
+		</div>
+	</div>
+</div>
+{% else %}
+<p style="color:#888;font-size:11px;">No themes registered.</p>
+{% endfor %}
+{% endblock %}

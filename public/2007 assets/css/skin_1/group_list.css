@@ -1,0 +1,156 @@
+  
+
+#BG_top {
+	position:relative;
+	z-index:10;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:820px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('http://steamcommunity.com/public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	width:820px;
+	text-align:left;
+}
+#BG_top h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	padding-top:35px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	color: #898989;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	line-height:1em;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:5px;
+	padding-bottom:13px;
+}
+#mainContents {
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:24px;
+}
+
+#sortform {
+	margin-left:136px;
+	color:#959595;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:12px;
+	margin-bottom:8px;
+}
+
+.resultItem {
+	position:relative;
+	margin-left:136px;
+	width:591px;
+	background-color:#2e2e2e;
+	color:#959595;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:11px;
+	padding-left:56px;
+	padding-top:8px;
+	height:48px;
+	margin-bottom:1px;
+	line-height:16px;
+}
+
+.resultItem>a,.resultItem>a:hover,.resultItem>a:visited,.resultItem>a:active {
+	color:#e1e1e1;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:12px;
+	text-decoration:underline;
+}
+
+.resultSubtext {
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:10px;
+	font-weight:bold;
+}
+
+.darkBG {
+	background-color:#2c2c2c;
+}
+
+.resultIcon {
+	position:absolute;
+	top:8px;
+	left:8px;
+}
+
+.pubGroup {
+	color:#d05f29;
+	font-size:11px;
+	font-weight:bold;
+}
+
+.pageLinks {
+	float:right;
+	margin-right:8px;
+	padding-top:2px;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:10px;
+	color:#959595;
+	font-weight:bold;
+}
+
+.pageLinks a, .pageLinks a:visited, .pageLinks a:active {
+	color:#6f9fc8;
+	font-weight:bold;
+	text-decoration:none;
+}
+
+#bottomLinks {
+	position:relative;
+	width:766px;
+	margin:0;
+	padding:0;
+	margin-left:23px;
+	border:solid #252525 4px;
+}
+
+#bottomRightLinks {
+	float:right;
+}
+
+
+.infoBar {
+	position:relative;
+	width:621px;
+	height:17px;
+	background-color:#000000;
+	margin:0;
+	padding:0;
+	margin-left:132px;
+	border:solid #252525 4px;
+	padding-left:26px;
+}
+
+.infoBar p {
+	margin:0;
+	padding:0;
+	margin-left:8px;
+	padding-top:2px;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:10px;
+	color:#959595;
+}
+
+a.chatLink,a.chatLink:hover,a.chatLink:active,a.chatLink:visited {
+	color: #6f9fc8;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:11px;
+}

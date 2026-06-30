@@ -1,0 +1,160 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Dashboard Widgets</div>
+<div class="adminPageSubtitle">Manage custom dashboard widgets with SQL queries for at-a-glance metrics</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Widget created successfully.</div>
+{% endif %}
+{% if Toggled %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Widget visibility toggled.</div>
+{% endif %}
+{% if Deleted %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Widget deleted.</div>
+{% endif %}
+{% if Error is defined and Error %}
+<div id="adminNotification" class="notifError" style="display:block;">{{ Error }}</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Active Widgets ({{ Widgets|length }})</div>
+
+	{% if Widgets|length > 0 %}
+	<table class="adminTable">
+		<tr>
+			<th>Order</th>
+			<th>Key</th>
+			<th>Title</th>
+			<th>Type</th>
+			<th>Status</th>
+			<th>Preview</th>
+			<th>Actions</th>
+		</tr>
+		{% for widget in Widgets %}
+		<tr>
+			<td>{{ widget.SortOrder }}</td>
+			<td><code style="color:#93b1bf;font-size:10px;">{{ widget.WidgetKey }}</code></td>
+			<td>{{ widget.WidgetTitle }}</td>
+			<td><span class="adminBadge badgeBlue">{{ widget.WidgetType }}</span></td>
+			<td>
+				{% if widget.IsActive %}
+					<span class="adminBadge badgeGreen">Active</span>
+				{% else %}
+					<span class="adminBadge badgeGray">Hidden</span>
+				{% endif %}
+			</td>
+			<td style="max-width:200px;font-size:10px;">
+				{% if widget.error is defined and widget.error %}
+					<span style="color:#c53c3c;">{{ widget.error|slice(0, 60) }}</span>
+				{% elseif widget.data %}
+					{% if widget.WidgetType == 'counter' and widget.data|length > 0 %}
+						<strong style="color:#8cc53c;">{{ widget.data[0].value|default(0) }}</strong>
+					{% elseif widget.WidgetType == 'table' and widget.data|length > 0 %}
+						{{ widget.data|length }} rows
+					{% elseif widget.WidgetType == 'list' and widget.data|length > 0 %}
+						{{ widget.data|length }} items
+					{% elseif widget.WidgetType == 'custom' and widget.data|length > 0 %}
+						{{ widget.data|length }} entries
+					{% else %}
+						<span style="color:#888;">No data</span>
+					{% endif %}
+				{% else %}
+					<span style="color:#888;">{% if widget.WidgetQuery %}No data{% else %}Custom{% endif %}</span>
+				{% endif %}
+			</td>
+			<td style="white-space:nowrap;">
+				<form method="post" action="{{ BasePath }}/admin/widgets" style="display:inline;margin:0;">
+					<input type="hidden" name="toggle_widget" value="1" />
+					<input type="hidden" name="widget_id" value="{{ widget.UniqueID }}" />
+					<button type="submit" class="adminBtn btnSmall">{% if widget.IsActive %}Hide{% else %}Show{% endif %}</button>
+				</form>
+				<form method="post" action="{{ BasePath }}/admin/widgets" style="display:inline;margin:0;">
+					<input type="hidden" name="delete_widget" value="1" />
+					<input type="hidden" name="widget_id" value="{{ widget.UniqueID }}" />
+					<button type="submit" class="adminBtn btnRed btnSmall" onclick="return confirm('Delete this widget?');">Delete</button>
+				</form>
+			</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}
+	<p style="color:#888;font-size:11px;">No widgets configured. Create one below.</p>
+	{% endif %}
+</div>
+
+{% if IsSuperAdmin %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Create New Widget</div>
+	<form method="post" action="{{ BasePath }}/admin/widgets" class="adminForm">
+		<input type="hidden" name="create_widget" value="1" />
+		<div class="adminFormRow">
+			<label>Widget Key *</label>
+			<input type="text" name="widget_key" class="adminInput adminInputMedium" placeholder="e.g. new_signups_week" pattern="[a-z0-9_]+" required />
+			<div class="adminFormHint">Unique identifier. Lowercase letters, numbers, underscores only.</div>
+		</div>
+		<div class="adminFormRow">
+			<label>Widget Title *</label>
+			<input type="text" name="widget_title" class="adminInput adminInputWide" placeholder="e.g. New Signups This Week" required />
+		</div>
+		<div class="adminFormRow">
+			<label>Widget Type</label>
+			<select name="widget_type" class="adminSelect">
+				<option value="counter">Counter (single value)</option>
+				<option value="table">Table (label + value rows)</option>
+				<option value="list">List (label + subtitle rows)</option>
+				<option value="custom">Custom (handler-based)</option>
+			</select>
+			<div class="adminFormHint">Counter: returns one row with 'value'. Table: returns rows with 'label' and 'value'. List: returns rows with 'label' and 'subtitle'.</div>
+		</div>
+		<div class="adminFormRow">
+			<label>SQL Query</label>
+			<textarea name="widget_query" class="adminTextarea" style="font-family:monospace;height:80px;" placeholder="SELECT COUNT(*) as value FROM userregistry WHERE CreationTime >= CURDATE()"></textarea>
+			<div class="adminFormHint">Must be a SELECT statement. Column aliases should match the widget type requirements.</div>
+		</div>
+		<div class="adminFormRow">
+			<label>Config (JSON)</label>
+			<input type="text" name="widget_config" class="adminInput adminInputWide" value="{}" placeholder='{"icon": "user", "color": "green"}' />
+			<div class="adminFormHint">JSON configuration. For counters: icon, color. For tables: columns array. For custom: handler name.</div>
+		</div>
+		<div class="adminFormRow">
+			<label>Sort Order</label>
+			<input type="number" name="sort_order" class="adminInput" value="0" style="width:60px;" />
+			<div class="adminFormHint">Lower numbers appear first on the dashboard.</div>
+		</div>
+		<button type="submit" class="adminBtn btnGreen">Create Widget</button>
+	</form>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Widget Type Reference</div>
+	<table class="adminTable adminLogTable">
+		<tr>
+			<th>Type</th>
+			<th>Query Format</th>
+			<th>Example</th>
+		</tr>
+		<tr>
+			<td><span class="adminBadge badgeBlue">counter</span></td>
+			<td>Must return column named <code style="color:#93b1bf;">value</code></td>
+			<td style="font-family:monospace;font-size:9px;">SELECT COUNT(*) as value FROM userregistry</td>
+		</tr>
+		<tr>
+			<td><span class="adminBadge badgeBlue">table</span></td>
+			<td>Must return columns <code style="color:#93b1bf;">label</code> and <code style="color:#93b1bf;">value</code></td>
+			<td style="font-family:monospace;font-size:9px;">SELECT Name as label, COUNT(*) as value FROM ... GROUP BY ...</td>
+		</tr>
+		<tr>
+			<td><span class="adminBadge badgeBlue">list</span></td>
+			<td>Must return columns <code style="color:#93b1bf;">label</code> and <code style="color:#93b1bf;">subtitle</code></td>
+			<td style="font-family:monospace;font-size:9px;">SELECT nickname as label, CreatedAt as subtitle FROM ...</td>
+		</tr>
+		<tr>
+			<td><span class="adminBadge badgeBlue">custom</span></td>
+			<td>No query needed, uses handler in config</td>
+			<td style="font-family:monospace;font-size:9px;">Config: {"handler": "storage_breakdown"}</td>
+		</tr>
+	</table>
+</div>
+{% endif %}
+{% endblock %}

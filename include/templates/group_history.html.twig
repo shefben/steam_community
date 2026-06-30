@@ -1,0 +1,58 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_history.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<div id="mainBody">
+	<div id="mainContents">
+		<h2>Group History</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div id="bottomLinks">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a>
+		</div>
+
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}			</div>
+			<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalItems }} History Items</p>
+		</div>
+
+{% for item in HistoryItems %}
+						<div class="{{ item.rowClass }}">
+			<div class="historyIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/{{ item.icon }}" width="13" height="12" border="0" /></div>
+			<span class="historyShort">{{ item.label }}</span>
+			<span class="historyDash">-</span>
+			<span class="historyDate">{{ item.date }}</span>
+			<span class="historyDash">-</span>
+			{{ item.description|raw }}		</div>
+{% endfor %}
+
+{% if HistoryItems|length == 0 %}
+		<div class="historyItem">
+			No history items to display.
+		</div>
+{% endif %}
+
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}			</div>
+			<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalItems }} History Items</p>
+		</div>
+
+	<br clear="all" />
+	</div>
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Comments for {{ UserName }}</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/users">&laquo; Back to Users</a> |
+	<a href="{{ BasePath }}/admin/user_edit?id={{ EditUserID }}">Edit User</a>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Comments by {{ UserName }} ({{ TotalByUser }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>On Profile</th>
+			<th>Comment</th>
+			<th>Date</th>
+			<th>Actions</th>
+		</tr>
+		{% for c in CommentsByUser %}
+		<tr id="comment_{{ c.UniqueID }}">
+			<td>{{ c.UniqueID }}</td>
+			<td>{{ c.ProfileName|default('Profile #' ~ c.ProfileID) }}</td>
+			<td>{{ c.Comment|slice(0, 120) }}{% if c.Comment|length > 120 %}...{% endif %}</td>
+			<td>{{ c.Date }}</td>
+			<td><a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteComment({{ c.UniqueID }}, 'profile'); return false;">Delete</a></td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" style="text-align:center;color:#888;">No comments by this user.</td></tr>
+		{% endfor %}
+	</table>
+
+	{% if Paginator|length > 0 %}
+	<div class="adminPagination">
+		{% for p in Paginator %}
+			{% if p.active %}<span class="active">{{ p.text|raw }}</span>{% elseif p.url %}<a href="{{ p.url }}">{{ p.text|raw }}</a>{% else %}<span>{{ p.text|raw }}</span>{% endif %}
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Comments on {{ UserName }}'s Profile ({{ TotalOnProfile }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Author</th>
+			<th>Comment</th>
+			<th>Date</th>
+			<th>Actions</th>
+		</tr>
+		{% for c in CommentsOnProfile %}
+		<tr id="comment_{{ c.UniqueID }}">
+			<td>{{ c.UniqueID }}</td>
+			<td>{{ c.AuthorName|default('User #' ~ c.UserID) }}</td>
+			<td>{{ c.Comment|slice(0, 120) }}{% if c.Comment|length > 120 %}...{% endif %}</td>
+			<td>{{ c.Date }}</td>
+			<td><a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteComment({{ c.UniqueID }}, 'profile'); return false;">Delete</a></td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" style="text-align:center;color:#888;">No comments on this profile.</td></tr>
+		{% endfor %}
+	</table>
+</div>
+{% endblock %}

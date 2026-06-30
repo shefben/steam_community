@@ -1,0 +1,84 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">User Management</div>
+<div class="adminPageSubtitle">{{ TotalUsers }} total users</div>
+
+<div class="adminToolbar">
+	<div class="adminToolbarLeft">
+		<form method="GET" action="{{ BasePath }}/admin/users" class="adminSearchBar">
+			<input type="text" name="search" value="{{ SearchQuery }}" placeholder="Search users..." class="adminInput" onkeyup="adminSearchDebounce(adminSearchUsers, this.value)" />
+			<button type="submit" class="adminBtn">Search</button>
+		</form>
+	</div>
+	<div class="adminToolbarRight">
+		<div class="adminBulkBar">
+			<span class="adminBulkCount" id="adminBulkCount">0 selected</span>
+			<a href="#" class="adminBtn btnSmall btnRed" onclick="adminBulkAction('ban'); return false;">Ban Selected</a>
+			<a href="#" class="adminBtn btnSmall btnGreen" onclick="adminBulkAction('unban'); return false;">Unban Selected</a>
+		</div>
+	</div>
+</div>
+
+<table class="adminTable">
+	<tr>
+		<th><input type="checkbox" onclick="adminSelectAll(this)" /></th>
+		<th>ID</th>
+		<th>User</th>
+		<th>Username</th>
+		<th>Email</th>
+		<th>Status</th>
+		<th>Last Login</th>
+		<th>Actions</th>
+	</tr>
+	<tbody id="adminSearchResults">
+	{% for user in Users %}
+	<tr>
+		<td><input type="checkbox" class="adminUserCheckbox adminCheckbox" value="{{ user.UniqueID }}" onchange="adminUpdateBulkCount()" /></td>
+		<td>{{ user.UniqueID }}</td>
+		<td>
+			<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ user.AvatarPath }}.jpg" class="adminTableAvatar" />
+			<a href="{{ BasePath }}/admin/user_edit?id={{ user.UniqueID }}">{{ user.nickname|default(user.UniqueUserName) }}</a>
+		</td>
+		<td>{{ user.UniqueUserName }}</td>
+		<td>{{ user.Email|default('') }}</td>
+		<td>
+			{% if user.IsBanned == 1 %}
+				<span class="adminBadge badgeRed">Banned</span>
+			{% elseif user.status > 0 %}
+				<span class="adminBadge badgeGreen">Online</span>
+			{% else %}
+				<span class="adminBadge badgeGray">Offline</span>
+			{% endif %}
+		</td>
+		<td>{{ user.last_login|default('Never') }}</td>
+		<td>
+			<a href="{{ BasePath }}/admin/user_edit?id={{ user.UniqueID }}" class="adminBtn btnSmall">Edit</a>
+			{% if user.IsBanned == 1 %}
+				<a href="#" class="adminBtn btnSmall btnGreen" onclick="adminBanUser({{ user.UniqueID }}, 'unban'); return false;">Unban</a>
+			{% else %}
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminBanUser({{ user.UniqueID }}, 'ban'); return false;">Ban</a>
+			{% endif %}
+			<a href="{{ BasePath }}/admin/user_stats?id={{ user.UniqueID }}" class="adminBtn btnSmall">Stats</a>
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="8" style="text-align:center;color:#888;">No users found.</td></tr>
+	{% endfor %}
+	</tbody>
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}
+			<span class="active">{{ p.text|raw }}</span>
+		{% elseif p.url %}
+			<a href="{{ p.url }}">{{ p.text|raw }}</a>
+		{% else %}
+			<span>{{ p.text|raw }}</span>
+		{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_announcements.css?v=3" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript">
+function toggleAnnouncementBody(id) {
+	var body = document.getElementById('abody_' + id);
+	var icon = document.getElementById('atoggleicon_' + id);
+	if (body.style.display == 'none') {
+		body.style.display = 'block';
+		icon.src = '{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExpand.gif';
+		icon.alt = 'collapse';
+	} else {
+		body.style.display = 'none';
+		icon.src = '{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconCollapse.gif';
+		icon.alt = 'expand';
+	}
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents">
+		<div id="rightContents">
+			<img src="{{ BasePath }}/public/images/trans.gif" width="254" height="1" border="0" />
+		</div>
+
+		<h2>Announcements</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div id="announcementsBlock">
+			<div class="announcement">
+				<span class="announcementEdit">
+					&nbsp;
+				</span>
+				<span class="headline">
+					<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/detail/{{ Announcement.UniqueID }}">{{ Announcement.Title }}</a>
+					<img alt="collapse" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconCollapse.gif" border="0" id="atoggleicon_{{ Announcement.UniqueID }}" class="announcementToggleIcon" onclick="toggleAnnouncementBody('{{ Announcement.UniqueID }}')" />
+				</span>
+				<div class="byline">posted by <a href="{{ BasePath }}/profiles/{{ Announcement.AuthorSteamID }}">{{ Announcement.AuthorName }}</a> @ {{ Announcement.dateText }}</div>
+				<div class="bodytext" id="abody_{{ Announcement.UniqueID }}" style="display:block">
+					{{ Announcement.BodyFull|raw }}
+				</div>
+				<div class="announcementDetailLinks">
+					<div><a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">Go back to announcements page</a></div>
+					<div><a href="{{ BasePath }}/groups/{{ GroupUrl }}/">Go back to {{ GroupName }} page</a></div>
+				</div>
+			</div>
+		</div>
+
+	<br />
+
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

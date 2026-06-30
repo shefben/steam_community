@@ -1,0 +1,64 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Group Moderation</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/group_edit?id={{ EditGroupID }}">&laquo; Back to Group</a></div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Group: {{ GroupName }} (ID: {{ EditGroupID }})</div>
+	<p style="color:#ccc;font-size:11px;">
+		<a href="{{ BasePath }}/groups/{{ GroupData.url|default(EditGroupID) }}" target="_blank">View Group &raquo;</a>
+	</p>
+
+	<div style="margin-top:15px;">
+		<h4 style="color:#8bc53f;margin:0 0 8px;">Group Lock</h4>
+		<p style="color:#aaa;font-size:11px;margin:0 0 10px;">Locking prevents group admins from editing the group.</p>
+		<p style="color:#ccc;font-size:11px;">
+			Current status:
+			{% if IsLocked %}
+				<span class="adminBadge badgeRed">Locked</span>
+			{% else %}
+				<span class="adminBadge badgeGreen">Unlocked</span>
+			{% endif %}
+		</p>
+		<form method="POST" action="{{ BasePath }}/admin/group_moderation?id={{ EditGroupID }}" style="margin-top:8px;">
+			{% if IsLocked %}
+				<input type="hidden" name="mod_action" value="unlock" />
+				<button type="submit" class="adminBtn btnGreen">Unlock Group</button>
+			{% else %}
+				<input type="hidden" name="mod_action" value="lock" />
+				<button type="submit" class="adminBtn btnRed">Lock Group</button>
+			{% endif %}
+		</form>
+	</div>
+
+	<div style="margin-top:25px;border-top:1px solid #3a3a3a;padding-top:15px;">
+		<h4 style="color:#8bc53f;margin:0 0 8px;">Group Closure</h4>
+		<p style="color:#aaa;font-size:11px;margin:0 0 10px;">Closing replaces the group page with an "under investigation" message.</p>
+		<p style="color:#ccc;font-size:11px;">
+			Current status:
+			{% if IsClosed %}
+				<span class="adminBadge badgeRed">Closed</span>
+			{% else %}
+				<span class="adminBadge badgeGreen">Open</span>
+			{% endif %}
+		</p>
+		{% if ClosedReason %}
+			<p style="color:#aaa;font-size:11px;">Reason: {{ ClosedReason }}</p>
+		{% endif %}
+		<form method="POST" action="{{ BasePath }}/admin/group_moderation?id={{ EditGroupID }}" style="margin-top:8px;">
+			{% if IsClosed %}
+				<input type="hidden" name="mod_action" value="reopen" />
+				<button type="submit" class="adminBtn btnGreen">Reopen Group</button>
+			{% else %}
+				<input type="hidden" name="mod_action" value="close" />
+				<div style="margin-bottom:8px;">
+					<label style="color:#ccc;font-size:11px;">Reason (optional):</label><br>
+					<textarea name="reason" rows="3" style="width:400px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;margin-top:4px;"></textarea>
+				</div>
+				<button type="submit" class="adminBtn btnRed">Close Group</button>
+			{% endif %}
+		</form>
+	</div>
+</div>
+{% endblock %}

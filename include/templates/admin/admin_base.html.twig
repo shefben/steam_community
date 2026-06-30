@@ -1,0 +1,75 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/admin.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+	<script type="text/javascript" src="{{ BasePath }}/public/javascript/prototype-1.6.0.2.js"></script>
+	<script type="text/javascript" src="{{ BasePath }}/public/javascript/admin_functions.js"></script>
+{% endblock %}
+
+{% block main %}
+<div id="adminPanel">
+	<div id="adminSidebar">
+		<div class="adminSidebarHeader">
+			<div class="adminLogo">Admin Panel</div>
+			<div class="adminUser">{{ AdminNickname }} <span class="adminRoleBadge">{{ AdminRoleName }}</span></div>
+		</div>
+
+		<div class="adminNavSection">
+			<div class="adminNavTitle">Dashboard</div>
+			<a href="{{ BasePath }}/admin/dashboard" class="adminNavItem{% if CurrentAction == 'dashboard' %} active{% endif %}">Overview</a>
+			<a href="{{ BasePath }}/admin/statistics" class="adminNavItem{% if CurrentAction == 'statistics' %} active{% endif %}">Statistics</a>
+			<a href="{{ BasePath }}/admin/widgets" class="adminNavItem{% if CurrentAction == 'widgets' %} active{% endif %}">Widgets</a>
+		</div>
+
+		<div class="adminNavSection">
+			<div class="adminNavTitle">Users</div>
+			<a href="{{ BasePath }}/admin/users" class="adminNavItem{% if CurrentAction == 'users' or CurrentAction == 'user_edit' or CurrentAction == 'user_ban' or CurrentAction == 'user_stats' %} active{% endif %}">User Management</a>
+			<a href="{{ BasePath }}/admin/user_moderation" class="adminNavItem{% if CurrentAction == 'user_moderation' %} active{% endif %}">User Moderation</a>
+			<a href="{{ BasePath }}/admin/comments" class="adminNavItem{% if CurrentAction == 'comments' or CurrentAction == 'user_comments' %} active{% endif %}">Comment Queue</a>
+			<a href="{{ BasePath }}/admin/ip_logging" class="adminNavItem{% if CurrentAction == 'ip_logging' %} active{% endif %}">IP Log</a>
+		</div>
+
+		<div class="adminNavSection">
+			<div class="adminNavTitle">Groups</div>
+			<a href="{{ BasePath }}/admin/groups" class="adminNavItem{% if CurrentAction == 'groups' or CurrentAction == 'group_edit' or CurrentAction == 'group_members' or CurrentAction == 'group_content' or CurrentAction == 'group_delete' %} active{% endif %}">Group Management</a>
+			<a href="{{ BasePath }}/admin/group_moderation" class="adminNavItem{% if CurrentAction == 'group_moderation' %} active{% endif %}">Group Moderation</a>
+			<a href="{{ BasePath }}/admin/official_groups" class="adminNavItem{% if CurrentAction == 'official_groups' %} active{% endif %}">Official Groups</a>
+			<a href="{{ BasePath }}/admin/game_avatars" class="adminNavItem{% if CurrentAction == 'game_avatars' %} active{% endif %}">Game Avatars</a>
+			<a href="{{ BasePath }}/admin/game_art" class="adminNavItem{% if CurrentAction == 'game_art' %} active{% endif %}">Game Art</a>
+			<a href="{{ BasePath }}/admin/announcements" class="adminNavItem{% if CurrentAction == 'announcements' %} active{% endif %}">Announcements</a>
+			<a href="{{ BasePath }}/admin/events" class="adminNavItem{% if CurrentAction == 'events' %} active{% endif %}">Events</a>
+			<a href="{{ BasePath }}/admin/reports" class="adminNavItem{% if CurrentAction == 'reports' %} active{% endif %}">Reports</a>
+		</div>
+
+		<div class="adminNavSection">
+			<div class="adminNavTitle">System</div>
+			<a href="{{ BasePath }}/admin/settings" class="adminNavItem{% if CurrentAction == 'settings' %} active{% endif %}">Site Settings</a>
+			<a href="{{ BasePath }}/admin/settings_database" class="adminNavItem{% if CurrentAction == 'settings_database' %} active{% endif %}">Database</a>
+			<a href="{{ BasePath }}/admin/settings_features" class="adminNavItem{% if CurrentAction == 'settings_features' %} active{% endif %}">Features</a>
+			<a href="{{ BasePath }}/admin/maintenance_scheduler" class="adminNavItem{% if CurrentAction == 'maintenance_scheduler' %} active{% endif %}">Maintenance</a>
+			<a href="{{ BasePath }}/admin/themes" class="adminNavItem{% if CurrentAction == 'themes' or CurrentAction == 'theme_switch' or CurrentAction == 'theme_register' %} active{% endif %}">Themes</a>
+		</div>
+
+		<div class="adminNavSection">
+			<div class="adminNavTitle">Administration</div>
+			<a href="{{ BasePath }}/admin/admins" class="adminNavItem{% if CurrentAction == 'admins' or CurrentAction == 'admin_add' or CurrentAction == 'admin_roles' %} active{% endif %}">Administrators</a>
+			<a href="{{ BasePath }}/admin/audit_log" class="adminNavItem{% if CurrentAction == 'audit_log' or CurrentAction == 'audit_export' %} active{% endif %}">Audit Log</a>
+		</div>
+
+		<div class="adminNavSection">
+			<a href="{{ BasePath }}/" class="adminNavItem adminNavBack">&laquo; Back to Site</a>
+		</div>
+	</div>
+
+	<div id="adminContent">
+		<div id="adminNotification" style="display:none;"></div>
+		{% block admin_content %}{% endblock %}
+	</div>
+	<div style="clear:both;"></div>
+</div>
+{% endblock %}

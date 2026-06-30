@@ -1,0 +1,282 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+<style type="text/css">
+#mainContents { position: relative; }
+#rightOverlayBox{
+	position: absolute;
+	top: 140px;
+	right: 0;
+	width: 220px;
+	padding: 10px 12px;
+	background: #2a2a2a;
+	border: 1px solid #555;
+	z-index: 9999;
+}
+#rightOverlayBox h3{ margin: 0 0 8px 0; font-size: 12px; color: #fff; }
+#rightOverlayBox a{ color: #b0d8ff; text-decoration: none; }
+#rightOverlayBox a:hover{ text-decoration: underline; }
+</style>
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript" src="{{ BasePath }}/public/javascript/profile_edit_functions.js"></script>
+<script type="text/javascript">
+var baseEditUrl = "{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}";
+var inClient = true;
+var BASE_URL = "{{ BasePath }}/";
+var forcePrimarySaveButton = 0;
+function OnAvatarUploaded(avatar) {
+	var cacheBust = '?t=' + new Date().getTime();
+	var full = document.getElementById('avatar_full_img');
+	var medium = document.getElementById('avatar_medium_img');
+	var icon = document.getElementById('avatar_icon_img');
+	if (full && avatar.full) full.src = avatar.full + cacheBust;
+	if (medium && avatar.medium) medium.src = avatar.medium + cacheBust;
+	if (icon && avatar.icon) icon.src = avatar.icon + cacheBust;
+}
+</script>
+<script type="text/javascript">
+// Supplemental handler to ensure state/city containers toggle visibility correctly
+addEvent(window, 'load', function() {
+	var countryEl = document.getElementById('country');
+	if (countryEl) {
+		addEvent(countryEl, 'change', function() {
+			var sc = document.getElementById('stateContainer');
+			var cc = document.getElementById('cityContainer');
+			if (!sc || !cc) return;
+			if (countryEl.options[countryEl.selectedIndex].value === '') {
+				sc.style.display = 'none';
+				cc.style.display = 'none';
+			} else {
+				sc.style.display = 'block';
+				cc.style.display = 'block';
+			}
+		}, false);
+	}
+}, false);
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+<div id="rightOverlayBox" style="margin-right: 16px;">
+  <h3>Actions</h3>
+<div id="rightActionBlock">
+	<div class="actionItem">
+		<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}">View Group Profile</a></div>
+	</div>
+	<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+{% if ChatID > 0 %}
+	<div class="actionItem">
+		<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconChat.gif" width="16" height="16" border="0" /></a>
+		<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter chat room</div>
+	</div>
+{% endif %}
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAnnouncement.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconTrophy.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdminOptions.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAddtoGroup.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a></div>
+	</div>
+</div>
+</div>
+
+		<h2>Group Admin</h2>
+		<h1 id="headerPersonaName">{{ GroupName }}</h1>
+		<div class="vbreak" style="height: 55px;margin-top: -8px;"><br /><a href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a><br /><br /></div>
+
+		<div id="tabs" style="margin-top: -37px; position: absolute;">
+			<div class="tab" id="profileTabOn">
+				<div class="tabOnL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeft.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOn">Profile</div>
+				<div class="tabOnR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRight.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="chatbansTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Chat bans</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="settingsTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Settings</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="playerOfTheWeekTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Player of the Week</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+		</div>
+
+		<div class="greyHR" style="margin-top: 13px;"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+{% if Errors|length > 0 %}
+<div style="color: #ff6666; padding: 5px 0;">
+{% for error in Errors %}
+	{{ error }}<br />
+{% endfor %}
+</div>
+{% endif %}
+{% if Success %}
+<div style="color: #66ff66; padding: 5px 0;">Profile updated successfully.</div>
+{% endif %}
+
+<form class="smallForm" id="editForm" name="editForm" method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/edit" style="margin-top: 25px;">
+		<input type="hidden" id="current_country" value="{{ GroupData.country|default('') }}" />
+		<input type="hidden" id="current_state" value="{{ GroupData.state|default('') }}" />
+		<input type="hidden" id="current_city" value="{{ GroupData.city|default('') }}" />
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields noPadding" style="margin-top: 4px;">{{ GroupID }}</div>
+			<div class="formRowTitle">ID:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="abbreviation" id="abbreviation" size="30" value="{{ GroupData.abbreviated_name|default('') }}" /></div>
+			<div class="formRowTitle">Abbreviation:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="headline" id="headline" size="20" value="{{ GroupData.headLine|default('') }}" style="width: 300px;" /></div>
+			<div class="formRowTitle">Headline:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><textarea cols="30" rows="4" name="summary" id="summary" class="dynInput">{{ GroupData.summary|default('No information given.') }}</textarea></div>
+			<div class="formRowTitle">Summary:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields noPadding">/groups/<input type="text" class="dynInput inputText" name="customURL" id="customURL" value="{{ GroupData.url|default('') }}" />/</div>
+			<div class="formRowTitle">Custom URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="country" id="country" class="dynInput">
+{% for c in CountryOptions %}
+				<option value="{{ c.code }}"{% if GroupData.country is defined and GroupData.country == c.code %} selected="selected"{% endif %}>{{ c.name }}</option>
+{% endfor %}
+			</select>
+			</div>
+			<div class="formRowTitle">Country:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow" id="stateContainer">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="state" id="state" class="dynInput">
+				<option value="" selected>(Do not display)</option>
+			</select>
+			</div>
+			<div class="formRowTitle">State/Province:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow" id="cityContainer">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="city" id="city" class="dynInput">
+				<option value="">(Do not display)</option>
+			</select>
+			</div>
+			<div class="formRowTitle">City:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc">&nbsp;</div>
+			<div class="formRowFields">
+				<div id="avatarBlockFull"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ AvatarPrefix }}/{{ AvatarHash }}_full.jpg" id="avatar_full_img" width="184" height="184" border="0" />
+					<p class="avatarSizeDesc">184px</p>
+				</div>
+				<div id="avatarBlockMedium"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ AvatarPrefix }}/{{ AvatarHash }}_medium.jpg" id="avatar_medium_img" width="64" height="64" border="0" />
+					<p class="avatarSizeDesc">64px</p>
+				</div>
+				<div id="avatarBlockIcon"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ AvatarPrefix }}/{{ AvatarHash }}.jpg" id="avatar_icon_img" width="32" height="32" border="0" />
+					<p class="avatarSizeDesc">32px</p>
+				</div>
+			</div>
+			<div class="formRowTitle noPadding">Avatar:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow"><a name="avatar"></a>
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<iframe src="{{ BasePath }}/actions/FileUploader?type=group_avatar_image&sId={{ GroupID }}" width="400" height="30" border="0" frameborder="no"></iframe>
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+{% for i in 1..3 %}
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="descArrow">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_{{ i }}_title" id="weblink_{{ i }}_title" size="30" value="{{ attribute(GroupData, 'website_title' ~ i)|default('') }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_{{ i }}_url" id="weblink_{{ i }}_url" size="30" value="{{ attribute(GroupData, 'website_url' ~ i)|default('') }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+{% endfor %}
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onmouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')"><img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" /></button></div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+
+</form>
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+
+#BG_top {
+	background-image:url('http://steamcommunity.com/public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:820px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('http://steamcommunity.com/public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	height:300px;
+	width:820px;
+}
+
+#mainContents {
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:50px;
+}
+
+#mainContents h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	color: #898989;
+}
+#message {
+	text-align: left;
+	padding-left: 106px;
+	padding-right:50px;
+	
+}
+#message h1 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	padding-top: 20px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 18px;
+	line-height:0.5em;
+	color: #e1e1e1;
+}
+p.sectionText {
+	color: #8c8c8c;
+	font-size: 12px;
+	margin:0;
+	padding:0;
+	padding-top:12px;
+	margin-bottom:12px;
+}
+a.linkBlue,a.linkBlue:hover,a.linkBlue:active,a.linkBlue:visited {
+	font-size: 12px;
+	color: #6f9fc8;
+}
+
+a.linkBlue:hover {
+}
+
+h3 {
+	margin:0;
+	padding:0;
+	font-size:12px;
+	font-family:tahoma, helvetica, verdana, sans-serif;
+	font-weight:bold;
+	color:#bebebe;
+}
+

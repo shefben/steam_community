@@ -1,0 +1,56 @@
+<div id="headerBar">
+	<div id="subHeader">
+		<div id="searchBox">
+{% include 'report_abuse.html.twig' ignore missing %}
+			<form method="GET" action="{{ BasePath }}/actions/Search" accept-charset="UTF-8">
+			<input id="searchInputBox" type="text" name="K" value="Search" onClick="if( this.value == 'Search' ) { this.value='' }" onFocus="if( this.value == 'Search' ) { this.value='' }" onBlur="if( this.value == '' ) { this.value='Search' }" />
+			</form>
+		</div>
+		<div class="subHeaderMargin">
+			{% apply spaceless -%}
+	{# Page Headerbar Template here #}
+    {% if IsLoggedIn %}
+        {% block headerbar %}
+            {% block navigation %}
+{% if ActiveTheme == 'skin_2007' %}
+                {% set pages = {
+                    1: '<a class="subHeaderLink" href="' ~ BasePath ~ '/">The Steam Community</a> &nbsp; | &nbsp;',
+                    2: '<a class="subHeaderLink" href="' ~ BasePath ~ '/profiles/' ~ MySteamID ~ '/home">My Control Panel</a> &nbsp; | &nbsp;',
+                    3: '<a class="subHeaderLink" href="' ~ BasePath ~ '/profiles/' ~ MySteamID ~ '">My SteamID</a> &nbsp; | &nbsp;',
+                    4: '<a class="subHeaderLink" href="' ~ BasePath ~ '/profiles/' ~ MySteamID ~ '/edit">Edit SteamID</a>'
+                } %}
+                {% set activated = {
+                    1: '<span class="subHeaderLinkActive">The Steam Community</span> &nbsp; | &nbsp;',
+                    2: '<span class="subHeaderLinkActive">My Control Panel</span> &nbsp; | &nbsp;',
+                    3: '<span class="subHeaderLinkActive">My SteamID</span> &nbsp; | &nbsp;',
+                    4: '<span class="subHeaderLinkActive">Edit SteamID</span>'
+                } %}
+{% else %}
+                {% set pages = {
+                    1: '<a class="subHeaderLink" href="' ~ BasePath ~ '/">The Steam Community</a> &nbsp; | &nbsp;',
+                    2: '<a class="subHeaderLink" href="' ~ BasePath ~ '/profiles/' ~ MySteamID ~ '/home">My Control Panel</a> &nbsp; | &nbsp;',
+                    3: '<a class="subHeaderLink" href="' ~ BasePath ~ '/profiles/' ~ MySteamID ~ '">View my Profile</a>'
+                } %}
+                {% set activated = {
+                    1: '<span class="subHeaderLinkActive">The Steam Community</span> &nbsp; | &nbsp;',
+                    2: '<span class="subHeaderLinkActive">My Control Panel</span> &nbsp; | &nbsp;',
+                    3: '<span class="subHeaderLinkActive">View my Profile</span>'
+                } %}
+{% endif %}
+                {% for TheType, TheHtml in pages -%}
+                    {% if TheType == CurrentPageType -%}
+                        {{ "\n			" }}{{ activated[TheType]|raw }}
+                    {%- else -%}
+                        {{ "\n			" }}{{ TheHtml|raw }}
+                    {%- endif -%}
+                {% endfor %}
+            {% endblock %}
+        {% endblock %}
+    {% else %}
+        {% block guest %}{% endblock %}
+    {% endif %}
+{% endapply %}
+
+		</div>
+	</div>
+</div>

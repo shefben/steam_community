@@ -1,0 +1,1831 @@
+
+
+#BG_top {
+	position:relative;
+	background-image:url('../../../public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:958px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('../../../public/images/skin_1/bg_bottom2.gif');
+	background-repeat:repeat-y;
+	width:958px;
+	text-align:left;
+}
+#BG_top h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	padding-top:21px;
+	font-size: 26px;
+	color: #898989;
+	padding-left:12px;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:5px;
+	padding-left:12px;
+}
+#mainContents {
+	width:936px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:8px;
+}
+#logo {
+	position:absolute;
+	width:192px;
+	left:748px;
+	top:7px;
+}
+
+#headerAvatar {
+	float:left;
+	width:72px;
+	height:72px;
+	padding:10px 8px 0px 12px;
+}
+
+.darkBG {
+	background-color:#2c2c2c;
+}
+
+#bottomLinks {
+	position:relative;
+	width:894px;
+	margin:0;
+	padding:0;
+	margin-left:23px;
+	border:solid #252525 4px;
+}
+
+#bottomRightLinks {
+	float:right;
+}
+
+.underscoreColor {
+	color:#707070
+}
+.mainSectionHeader,.mainSectionHeader2 {
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:12px;
+	color: #ffffff;
+	margin-bottom:4px;
+}
+.floatRight {
+	float:right;
+}
+.achievementStatusLeft {
+	float:left;
+	width:240px
+}
+.achievementStatusText {
+	color:#747473;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:12px;
+	padding-bottom:2px;
+}
+#summaryBlock {
+	padding-left:16px;
+}
+.nextUnlockContainer
+{
+	text-align:center;
+	float:left;
+}
+
+.nextUnlockCompare
+{
+	text-align:right;
+	float:right;
+	padding-right:5px;
+}
+
+.achievementProgressBar {
+	width:500px;
+	height:14px;
+	margin:0;
+	padding:0;
+	background-color:#3a3a3a;
+}
+.summaryStatRow {
+	color:#747473;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:12px;
+	padding-bottom:3px;
+}
+#subtabs {
+	width:918px;
+	height:43px;
+	background-image:url('../../../public/images/skin_1/statsSubtabsBG.gif');
+	padding-left:14px;
+	clear:left;
+}
+.subtab {
+	float:left;
+	height:31px;
+	padding:10px 0px 0px 2px;
+}
+.subtabOnL,.subtabOnR,.subtabOn,.subtabOffL,.subtabOffR,.subtabOff,.subtabOffC,.subtabOnC {
+	float:left;
+}
+.subtabOnC {
+	background-image:url('../../../public/images/skin_1/subtabBGOn.gif');
+	padding:10px 32px 0px 32px;
+	height:21px;
+	min-height:21px;
+}
+.subtabOffC {
+	background-image:url('../../../public/images/skin_1/subtabBGOff.gif');
+	padding:10px 32px 0px 32px;
+	height:21px;
+	min-height:21px;
+}
+#tabs {
+	margin:0;
+	padding-left:16px;
+	width:728px;
+}
+.tab {
+	float:left;
+}
+.tab a,.tab a:hover,.tab a:visited,.tab a:active {
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:12px;
+	color: #ffffff;
+	text-decoration:none;
+}
+.tabOff,.tabOn {
+	float:left;
+	padding:8px 8px 6px 8px;
+	height:15px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:12px;
+	color: #ffffff;
+	background-color:#4f4f4e;
+}
+.tabOff {
+	background-color:#3a3a3a;
+}
+.tabOnL,.tabOnR,.tabOffL,.tabOffR {
+	float:left;
+	width:2px;
+	background-color:#4f4f4e;
+	height:29px;
+}
+.tabOffL,.tabOffR {
+	background-color:#3a3a3a;
+}
+.tabOnR,.tabOffR {
+	margin-right:6px;
+}
+#personalAchieve {
+	padding-left:16px;
+}
+
+.achieveHeader {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 22px;
+	color: #e1e1e1;
+	margin-bottom:8px;
+}
+
+.topAvatarsLeft {
+	float:left;
+	margin-left:-4px;
+	width:72px;
+	height:72px;
+}
+
+.topAvatarsRight {
+	float:right;
+	padding-right:23px;
+}
+
+.achieveImgHolder {
+	float:left;
+	width:64px;
+	height:64px;
+	padding:1px 9px 1px 0px;
+}
+
+.CachieveImgHolder {
+	float:left;
+	width:64px;
+	height:64px;
+	padding:1px 0px 1px 9px;
+}
+
+.achieveTxtHolder {
+	float:left;
+	position:relative;
+	width:747px;
+	height:66px;
+	padding:0px;
+}
+
+.achieveTxt {
+	position:absolute;
+	top:17px;
+	left:6px;
+	right:6px;
+}
+
+.achieveTxt h3 {
+	font-weight:bold;
+	font-family:arial, helvetica, sans-serif;
+	font-size:15px;
+	color:#e1e1e1;
+}
+
+.achieveTxt h5 {
+	font-weight:normal;
+	font-family:arial, helvetica, sans-serif;
+	font-size:12px;
+	color:#898989;
+}
+
+.whiteText {
+	color:#ffffff;
+}
+
+.returnLink {
+	margin:0px;
+	padding-bottom:10px;
+	font-size:11px;
+}
+.returnLink_bottom {
+	margin:0px;
+	padding-bottom:16px;
+	font-size:11px;
+}
+
+#statsContainer {
+	width:921px;
+	padding-left:15px;
+	margin:0;
+}
+
+#statsContainer h1
+{
+	color:#FFFFFF;
+}
+
+#favsContainer{
+	width:100%;
+	height:190px;
+	margin-bottom:5px;
+	background-color:#2C2C2C;
+}
+
+.favWeaponContainer
+{
+	float:left;
+	margin-top:5px;
+	margin-left:10px;
+}
+
+
+.lifetimeStatsText
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	width:50%;
+	margin-left:5px;
+}
+
+.lifetimeStatsHeader
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:20px;
+	margin-left:5px;
+}
+
+.lifetimeStatsBars
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	margin-left:5px;
+}
+
+.lifetimeStatsValue
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	float:right;
+	width:40%;
+}
+
+.lifetimeStatsBox h1
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#abd6ff;
+}
+
+.lifetimeStatsBox h2
+{
+	text-align:left;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#5295c1;
+}
+
+#favInfoPanel{
+	width:440px;
+	min-height:450px;
+	margin-top:-5px;
+	margin-right:12px;
+	float:right;
+	background-image:url('../../../public/images/gamestats/swarm/info_fill.gif');
+	background-repeat:repeat-x;
+}
+
+#favInfoPanel h1
+{
+	color:#939393
+}
+
+#statsRight {
+	float:right;
+	width:311px;
+	margin-right:18px;
+}
+
+.favMarine 
+{
+	float:left;
+	padding: 5px 0px 0px 0px;
+	background-color:Transparent;
+	z-index:1;
+}
+
+.favMission 
+{
+	float:left;
+	z-index:1;
+	text-align:center;
+	padding: 5px 10px 0px 10px;
+}
+
+.favWeaponBG
+{
+	background-color:Transparent;
+	z-index:0;
+}
+
+.favWeapon
+{
+	float:left;
+	margin:20px 0px 10px 10px;
+	background-color:Transparent;
+	z-index:1;
+}
+
+.favClass
+{
+	float:left;
+	margin-left:-115px;
+	background-color:Transparent;
+	z-index:1;
+	width:100px;
+}
+
+.favWeaponImg
+{
+	margin-top:-90px;
+	background-color:Transparent;
+	z-index:2;
+}
+
+.favPanelContent
+{
+	position:relative;
+	z-index:1;
+}
+
+.favPanel
+{
+	margin-top:5px;
+	margin-left:10px;
+	width:100%;
+	display:none;
+	position:relative;
+}
+
+.favPanelTop
+{
+	position:relative;
+	z-index:2;
+}
+
+.favPanelBottom
+{
+	position:relative;
+	top:440px;
+	z-index:2;
+}
+
+.favInfoBar
+{
+	float:left;
+	margin-left:2px;
+}
+
+.favBar
+{
+	background-color: #9dc34c;
+	height:10px;
+	margin:1px 0px 0px 1px;
+}
+
+.favBarCompare
+{
+	background-color:#AA5555;
+	height:10px;
+	margin-left:1px;
+}
+
+.favBarBG
+{
+	height:12px;
+	margin: 0px;
+	float:left;
+	border:1px;
+	border-color:#4E4E4E;
+	border-style:solid;
+}
+
+table.weaponStats
+{
+	text-align:center;
+}
+
+table.weaponStats th
+{
+	width:10%;
+	height:40px;
+	background-color:#3A3A3A;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#abd6ff;
+}
+
+table.weaponStats td
+{
+	width:10%;
+	height:20px;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:11px;
+	text-align:right;
+}
+
+.weaponStatCompare
+{
+	text-align:left;
+	color:#AA5555;
+	float:left;
+}
+
+a.weaponHeader
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#888888;
+}
+
+table.weaponStats th.weaponHeaderSelected
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#EBEBEB;
+	background-color:#4F4F4E;
+}
+
+.missionStatsBlock
+{
+	margin:5px;
+}
+
+.missionImg
+{
+	float:left;
+}
+
+.missionStatsColumn
+{
+	float:left;
+	margin-left:5px;
+	margin-top:5px;
+	width:215px;
+}
+
+.missionStatsSummaryBox
+{
+	float:left;
+	margin-left:5px;
+	min-height:130px;
+	width:670px;
+	background-color:#2C2C2C;
+	padding:10px;
+}
+
+.missionStatsTitle
+{
+	font-size:18px;
+}
+
+.healingStatBox
+{
+	float:left;
+	background-color:#10475F;
+	width:430px;
+	height:80px;
+	margin:10px;
+	text-align:center;
+	background-image:url('../../../public/images/gamestats/swarm/healthbar_bg.gif');
+	background-position:left center;
+	background-repeat:repeat-x;
+	border:1px solid #4F4F4E;
+	background-color:#2C2C2C;
+}
+
+.healingStatBox h1
+{
+	margin:3px;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:16px;
+	color:#EBEBEB;
+	text-align:center;
+}
+
+.healingStatBarBG
+{
+	float:left;
+	background-color:#004400;
+	height:14px;
+	width:392px;
+	margin-left:20px;
+}
+
+.healingStatBar
+{
+	background-color:#008800;
+	height:14px;
+}
+
+.healthStatTextLeft
+{
+	text-align:left;
+	float:left;
+}
+
+.healthStatTextRight
+{
+	text-align:right;
+}
+
+.weaponOverviewBox
+{
+	background-color:#2C2C2C;
+}
+
+.weaponOverviewBox h1
+{
+	margin:3px;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:16px;
+	color:#EBEBEB;
+}
+
+.weaponOverviewColumn
+{
+	float:left;
+	width:32%;
+	text-align:left;
+	margin:5px;
+}
+
+.weaponOverview
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	float:left;
+	width:150px;
+}
+
+.weaponOverviewVal
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#EBEBEB;
+}
+
+.weaponOverviewCompare
+{
+	text-align:right;
+	color:#AA5555;
+	float:right;
+}
+
+.weaponStatBlock
+{
+	margin:5px 0px 5px 0px;
+	width:100%;
+	border:1px;
+	border-color:#2C2C2C;
+	border-style:solid;
+}
+
+.weaponStatBlock h1
+{	
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:24px;
+	color:#abd6ff;
+	margin:0;
+	padding:0;
+	padding:3px;
+	background-color:#2C2C2C;
+}
+
+.missionStat
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	float:left;
+	width:120px;
+}
+
+.missionStatVal
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#EBEBEB;
+}
+
+.statsLeftBlock
+{
+	margin:5px 0px 5px 0px;
+	width:50%;
+	border:1px;
+	border-color:#2C2C2C;
+	border-style:solid;
+}
+
+.statsLeftBlock h1
+{	
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:24px;
+	color:#EEEEEE;
+	margin:0;
+	padding:0;
+	padding:3px;
+	background-color:#2C2C2C;
+}
+
+.statsLeftBlock h2
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#EBEBEB;
+	padding-left:5px;
+	background-color:#444444;
+}
+
+.statsFullBlock {
+	width:909px;
+	margin:0;
+}
+
+.statsRightBox {
+	border:solid #4e4e4e 1px;
+	padding:25px 5px 25px 15px;
+	margin-bottom:18px;
+	width:289px;
+	color:#747474;
+}
+
+.statsRightWeaponBox,.statsRightWeaponBox2 {
+	border:solid #4e4e4e 1px;
+	padding:0px 5px 5px 25px;
+	margin-bottom:8px;
+	width:279px;
+	color:#747474;
+}
+
+.statsRightWeaponBox2 {
+	border-color:#87C5EC;
+}
+
+.bt {
+	color:#87C5EC;
+}
+
+.statsRightBox h1, #statsRight h1 {
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:24px;
+	color:#ffffff;
+	margin:0;
+	padding:0;
+	margin-bottom:5px;
+}
+
+.statsRightBox h2,.statsRightWeaponBox h2, .statsRightWeaponBox2 h2 {
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#747474;
+	margin:12px 0px 0px 0px;
+}
+
+.blueBoxThird,.darkBoxThird {
+	float:left;
+	text-align:center;
+	width:190px;
+	height:68px;
+	background-color:#395268;
+	color:#81b3d7;
+	font-weight:bold;
+	margin-right:5px;
+	font-size:16px;
+	margin-bottom:4px;
+}
+
+.favWeapon h1, .favMarine h1, .favClass h1, .favMission h1, .favPanel h1, .favWeaponContainer h1
+{
+	text-align:center;
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	color:#939393;
+	margin:0;
+	padding:0;
+}
+
+.favWeapon h2, .favMarine h2, .favClass h2, .favMission h2, .favPanel h2, .favWeaponContainer h2
+{
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:18px;
+	text-align:center;
+	color:#EBEBEB;
+	margin:0px 0px 0px 0px;
+}
+
+.favWeapon div{
+	text-align:center;
+}
+
+.favMarine div{
+	text-align:center;
+}
+
+.statsRightItem {
+	margin-top:3px;
+}
+
+.statsRightItemTitle {
+	float:left;
+	width:108px;
+}
+
+.charHolder_on, .charHolder_off {
+	width:70px;
+	height:70px;
+	position:relative;
+	float:left;
+	margin:0;
+	padding:0;
+}
+
+.charHolder_on {
+	background-image:url('../../../public/images/skin_1/charHolderOn.gif');
+}
+
+.charImg {
+	position:absolute;
+	width:64px;
+	height:64px;
+	top:3px;
+	left:3px;
+}
+
+.blueBoxThird,.darkBoxThird {
+	float:left;
+	text-align:center;
+	width:190px;
+	height:68px;
+	background-color:#395268;
+	color:#81b3d7;
+	font-weight:bold;
+	margin-right:5px;
+	font-size:16px;
+	margin-bottom:4px;
+}
+
+.blueBoxThree {
+	float:left;
+	text-align:center;
+	width:300px;
+	height:68px;
+	background-color:#395268;
+	color:#81b3d7;
+	font-weight:bold;
+	margin-right:5px;
+	font-size:16px;
+	margin-bottom:4px;
+}
+
+.darkBoxThree {
+	float:left;
+	margin-right:9px;
+	width:283px;
+	padding:8px 0px 8px 10px;
+	border:solid #2c2c2c 2px;
+	color:#85B3D5;
+	font-size:14px;
+}
+
+.darkBoxThreeLast {
+	margin-right:0px;
+}
+
+.medalListImg {
+	float:left;
+	padding:7px 15px 5px 0px;
+}
+
+.srvMedalsH,.srvTPlayedH,.srvBestTH,.srvBestTH2,.srvMapH {
+	float:right;
+	padding-left:15px;
+	padding-top:10px;
+	color:#aaaaaa;
+	font-size:14px;
+}
+.srvMedalsH {
+	width:203px;
+}
+.srvTPlayedH {
+	width:125px;
+}
+.srvBestTH {
+	width:93px;
+}
+.srvBestTH2 {
+	width:233px;
+}
+.srvMapH {
+	width:166px;
+}
+.srvImgH {
+	float:right;
+	width:260px;
+}
+.srvMapImg {
+	float:left;
+	width:260px;
+}
+.srvMapData {
+	float:left;
+	height:126px;
+	color:#aaaaaa;
+	font-size:14px;
+	border:solid #2c2c2c 1px;
+	background-color:#2c2c2c;
+	width:647px;
+}
+.noBG {
+	background-color:#202020;
+}
+.srvMedals,.srvTPlayed,.srvBestT,.srvBestT2,.srvMap {
+	float:left;
+	padding-left:15px;
+	color:#aaaaaa;
+	font-size:14px;
+	padding-top:50px;
+}
+.srvMedals {
+	width:203px;
+	font-size:12px;
+	color:#747474;
+	padding-top:50px;
+}
+.srvTPlayed {
+	width:125px;
+}
+.srvBestT {
+	width:93px;
+}
+.srvBestT2 {
+	width:233px;
+}
+.srvMap {
+	width:166px;
+}
+.srvMapImg {
+	float:left;
+	width:260px;
+}
+
+.lastBoxThree {
+	width:299px;
+	margin-right:0px;
+}
+
+.darkBoxThird {
+	background-color:#2c2c2c;
+}
+
+.blueBoxFour,.blueBoxDbl,.CblueBoxDbl {
+	float:left;
+	text-align:center;
+	width:224px;
+	height:68px;
+	background-color:#395268;
+	color:#81b3d7;
+	font-weight:bold;
+	margin-right:5px;
+	font-size:16px;
+	margin-bottom:4px;
+}
+
+.blueBoxDbl,.CblueBoxDbl {
+	width:450px;
+	margin-right:9px;
+}
+
+.CblueBoxDbl {
+	height:88px;
+}
+
+.lastBoxDbl {
+	margin-right:0px;
+}
+
+.lastBoxFour {
+	width:222px;
+	margin-right:0px;
+}
+
+.blueBoxThird h1,.darkBoxThird h1,.blueBoxFour h1,.blueBoxDbl h1,.CblueBoxDbl h1,.blueBoxThree h1 {
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#81b3d7;
+	margin:0;
+	margin-top:10px;
+	margin-bottom:3px;
+}
+
+.darkBoxThird h1 {
+	color:#747474;
+}
+
+.greyBox {
+	width:575px;
+	background-color:#2c2c2c;
+	color:#aaaaaa;
+	clear:left;
+	padding:6px 0px 6px 5px;
+	margin-bottom:4px;
+}
+
+.boxItemTitle {
+	float:left;
+	width:289px;
+	color:#747474;
+	padding-bottom:3px;
+}
+
+#topSummaryBox {
+	width:921px;
+}
+
+#topSummaryBoxContent {
+	background-color:#000000;
+	padding:6px 0px 6px 10px;
+	width:911px;
+	color:#747474;
+}
+
+#topSummaryLeft {
+	float:left;
+	width:500px;
+}
+
+#topSummaryVBreak {
+	float:left;
+	width:1px;
+	padding-top:19%;
+	background-color:#939393;
+}
+
+#topSummaryAchievements {
+	float:left;
+	width:400px;
+	padding:5px 0px 0px 6px;
+	line-height:18px;
+}
+
+.pillKitBox {
+	width:571px;
+	border:solid #2c2c2c 2px;
+	border-top-width:1px;
+	border-bottom-width:1px;
+	margin-right:8px;
+	padding-left:5px;
+	margin-bottom:4px;
+}
+
+.greyBG {
+	background-color:#2c2c2c;
+}
+
+.pillKitBox h1,.greyBoxDbl2 h1 {
+	color:#9e9e9e;
+	font-size:14px;
+	font-weight:normal;
+	margin:0;
+	padding:6px 0px 6px 0px;
+}
+
+.lastBox {
+	margin-left:0px;
+}
+
+.imgFloatLeft {
+	float:left;
+}
+
+.pkBoxItemTitle,.bbdItemTitle,.gbdItemTitle {
+	float:left;
+	padding-left:6px;
+	padding-bottom:3px;
+	color:#747474;
+	width:250px;
+	line-height:16px;
+}
+
+#tsblTitle {
+	width:150px;
+	color:#747474;
+	line-height:18px;
+}
+
+#topSummaryLeft a,#topSummaryLeft a:hover,#topSummaryLeft a:visited,#topSummaryLeft a:active {
+	font-family:arial;
+	font-size:12px;
+}
+
+.pkBoxItemValue,#tsblVal {
+	float:right;
+	line-height:16px;
+	width:75%;
+	color:#aaaaaa;
+}
+
+.bbdItemTitle {
+	width:145px;
+	color:#ffffff;
+}
+
+.leftHBreak {
+	width:592px;
+	height:1px;
+	background-color:#4e4e4e;
+	margin:15px 0px 15px 0px;
+}
+
+.h1subtext {
+	font-size:12px;
+	font-weight:normal;
+}
+
+.greyBoxSingle {
+	width:571px;
+	margin-right:8px;
+	padding-left:5px;
+	color:#aaaaaa;
+	margin-bottom:4px;
+	border:solid #2c2c2c 2px;
+	border-top-width:1px;
+	border-bottom-width:1px;
+}
+
+.greySubBox {
+	background-color:#2c2c2c;
+	color:#aaaaaa;
+	margin-bottom:8px;
+}
+
+.greySubBoxTitle {
+	float:left;
+	padding-bottom:3px;
+	color:#747474;
+	width:288px;
+	line-height:16px;
+}
+
+.greyBoxSingle h1 {
+	font-family:arial, helvetica, sans-serif;
+	font-weight:normal;
+	font-size:14px;
+	color:#cccccc;
+	margin:0;
+	padding:6px 0px 6px 0px;
+}
+
+.greyBoxDbl,.greyBoxDbl2 {
+	float:left;
+	width:281px;
+	margin-right:8px;
+	padding:6px 0px 6px 5px;
+	background-color:#2c2c2c;
+	color:#747474;
+	margin-bottom:4px;
+}
+
+.greyBoxDbl2 {
+	color:#ffffff;
+}
+
+.blackBoxSingle,#weaponBox {
+	width:571px;
+	border:solid #2c2c2c 2px;
+	border-top-width:1px;
+	border-bottom-width:1px;
+	padding:3px 0px 0px 5px;
+	color:#aaaaaa;
+}
+
+.bbsItemTitle {
+	float:left;
+	color:#747474;
+	width:289px;
+	padding-bottom:3px;
+}
+
+#weaponBox {
+	width:576px;
+	padding-left:0;
+	margin-bottom:4px;
+}
+
+.wbItemRow {
+	width:571px;
+	padding:3px 0px 3px 5px;
+}
+
+.dark {
+	background-color:#2c2c2c;
+}
+
+.wbItemTitle {
+	float:left;
+	width:153px;
+}
+
+.wbShots {
+	float:left;
+	width:102px;
+	color:#747474;
+}
+
+.wbKills {
+	float:left;
+	width:125px;
+	color:#747474;
+}
+
+.wbAcc {
+	float:left;
+	width:105px;
+	color:#747474;
+}
+
+.wbHeads {
+	float:left;
+	width:86px;
+	color:#747474;
+}
+
+.wbItemRow2 {
+	position: relative;
+	padding: 0px 0px 8px 0px;
+	color: #AAAAAA;
+	/*padding:3px 0px 3px 5px;*/
+}
+
+.wbItemRow2.highlight
+{
+	color: #8cc9ff;
+}
+
+.wbItemRow2.shaded .wbShots2, .wbItemRow2.shaded .wbKills2, .wbItemRow2.shaded .wbItemTitle2 {
+	background-color:#2c2c2c;
+}
+
+.wbShots2, .wbKills2, .wbItemTitle2 {
+	padding: 4px 0px 4px 0px;
+}
+
+.wbShots2 {
+	position: absolute;
+	right: 85px;
+	width: 62px;
+}
+
+.wbKills2 {
+	position: absolute;
+	right: 0px;
+	width: 85px;
+}
+
+.wbItemTitle2 {
+	position: absolute;
+	right: 147px;
+	width: 149px;
+	padding-left: 4px;
+}
+
+.wbTotalDmg {
+	margin: 6px 0px 6px 0px;
+	position: absolute;
+	right: 300px;
+	width: 271px;
+	color: #747474;
+}
+
+.TotalDmgBar {
+	position: absolute;
+	right: 4px;
+	background-color: #747474;
+	height: 10px;
+}
+
+.TotalDmgBar.compareVal {
+	background-color: #AA5555;
+}
+
+.wbHover {
+	position: absolute;
+	width: 198px;
+	border: 2px solid #87C5EC;
+	background-color: #202020;
+	color: #747474;
+	padding: 6px;
+	z-index: 100;
+}
+
+.wbHover h3 {
+	color: #AAAAAA;
+	margin-bottom: 6px;
+}
+	
+
+.wbHoverRow {
+	position: relative;
+}
+
+.wbHoverStat {
+	position: absolute;
+	left: 108px;
+}
+
+#winloss {
+	background-color:#682525;
+	width:909px;
+	height:14px;
+	margin:2px 0px 4px 0px;
+}
+
+#winlosstxt {
+	color:#747474;
+	width:909px;
+	text-align:right;
+	margin-bottom:4px;
+}
+
+#winlosstxtleft {
+	float:left;
+	text-align:left;
+	width:455px;
+}
+
+.vsStatBlockx,.vsStatBlock {
+	background-color:#2c2c2c;
+	width:580px;
+	padding:3px 0px 3px 0px;
+	margin-bottom:4px;
+	margin-top:30px;
+}
+
+.vsStatBlock {
+	height:68px;
+	padding:0px 0px 0px 0px;
+}
+
+.vsStatBlock2 {
+	background-color:#2c2c2c;
+	width:580px;
+	height:68px;
+	padding:0px 0px 0px 0px;
+	margin-bottom:4px;
+	margin-top: 16px;
+}
+
+.scavengeInfectedBlock {
+	background-color:#2c2c2c;
+	width: 300px;
+	height:68px;
+	padding:0px 0px 0px 0px;
+	margin-bottom: 4px;
+	margin-top: 4px;
+}
+.scavengeInfectedItemTitle {
+	float:left;
+	color:#747474;
+	width:178px;
+	padding-top:6px;
+	line-height:18px;
+}
+
+.scavengeInfectedItemVal {
+	float:left;
+	width:48px;
+	padding-top:6px;
+	line-height:18px;
+	color:#aaaaaa;
+}
+
+.vssbItemTitle {
+	float:left;
+	color:#747474;
+	width:206px;
+	padding-top:6px;
+	line-height:18px;
+}
+
+.vssbItemTitlex {
+	float:left;
+	color:#747474;
+	width:206px;
+}
+
+.vssbItemVal {
+	float:left;
+	width:139px;
+	padding-top:6px;
+	line-height:18px;
+	color:#aaaaaa;
+}
+
+.vssbCName {
+	float:left;
+	width:109px;
+	text-align:left;
+	padding-top:27px;
+	font-size:14px;
+	font-weight:normal;
+	color:#aaaaaa;
+}
+
+.vssbCImg {
+	float:left;
+	text-align:left;
+	width:119px;
+	height:88px;
+	margin-top:-20px;
+}
+
+.vssbCImg2 {
+	float:left;
+	text-align:left;
+	margin: 2px;
+}
+
+.wt {
+	color:#aaaaaa;
+}
+
+.nwt {
+	color:#747474;
+}
+
+.subtabOffC a,.subtabOffC a:hover,.subtabOffC a:visited,.subtabOffC a:active {
+	font-size:12px;
+}
+
+.compareVal {
+	color:#aa5555;
+}
+
+.groupMemberTooltipOnline,.groupMemberTooltipOffline,.groupMemberTooltipIn-Game {
+	color:#000000;
+	border:solid black 2px;
+	margin:0;
+	padding:6px;
+	font-family:arial, Helvetica, tahoma, sans-serif;
+	font-size:12px;
+	line-height:18px;
+	text-align:left;
+}
+
+.groupMemberTooltipOnline {
+	background-color:#6f9fc8;
+}
+.groupMemberTooltipOffline {
+	background-color:#a8a8a8;
+}
+.groupMemberTooltipIn-Game {
+	background-color:#8bc53f;
+}
+
+.groupMemberTooltipName {
+	font-weight:bold;
+}
+.groupMemberTooltipState {
+	font-weight:normal;
+}
+
+.membersBlockMember {
+	float:left;
+}
+
+.scavengeMapRow {
+	margin-top: 4px;
+}
+
+.scavengeMapImg {
+	float:left;
+	width:260px;
+}
+.scavengeMapData {
+	float:left;
+	height:102px;
+	color: #747474;
+	border:solid #2c2c2c 1px;
+	background-color:#2c2c2c;
+	width: 302px;
+	padding: 12px 0px 12px 16px;
+}
+.scavengeMapData h3 {
+	font-size:14px;
+}
+
+.scavengeHeader {
+	margin-bottom: 4px;
+}
+.scavengeMapLabel {
+	width: 216px;
+	float: left;
+}
+.scavengeMapValue {
+	float: left;
+}
+
+.blueBoxDbl .winloss {
+	background-color:#8cc9ff;
+	width:421px;
+	height:14px;
+	margin: 0px auto;
+	text-align: left;
+	position: relative;
+}
+
+.blueBoxDbl .winloss .bar {
+	background-color: #6996bf;
+	margin: 0px;
+	position: absolute;
+	top: 0px;
+	left: 0px;
+}
+
+.bar {
+	background-color: #6996bf;
+	height:10px;
+	margin: 0px;
+	float:left;
+}
+.blueBoxDbl .winlosstxt {
+	width:421px;
+	text-align:right;
+	margin: 4px auto 0px;
+	color: #6996bf;
+	font-weight: normal;
+	font-size: 12px;
+}
+
+.blueBoxDbl .winlosstxtleft {
+	float:left;
+	text-align:left;
+}
+
+
+.withProgress {
+	top:8px;
+}
+.achievementProgressBar {
+	width:500px;
+	height:14px;
+	margin:0;
+	padding:0;
+	background-color:#3a3a3a;
+}
+.progressFloatRight {
+	float:right;
+	width:220px;
+}
+
+.srvlMapRow {
+	width:909px;
+}
+
+.srvlTitleAndImage {
+	float:left;
+	width:256px;
+	margin-right:6px;
+}
+
+.srvlMapTitle {
+	width:236px;
+	padding:10px;
+	background-color:#2c2c2c;
+	font-size:16px;
+	font-weight:bold;
+	margin-bottom:6px;
+}
+
+.srvlMapLBLink {
+	width:236px;
+	padding:10px;
+	background-color:#2c2c2c;
+	margin-top:6px;
+}
+
+.srvlMapData {
+	width:623px;
+	background-color:#2c2c2c;
+	padding:10px 10px 10px 10px;
+	float:left;
+}
+
+.srvlMapDataEmpty {
+	width:621px;
+	border:solid #2c2c2c 1px;
+	padding:10px 10px 2px 10px;
+	float:left;
+}
+
+.srvlMapDataLeft {
+	float:left;
+	width:300px;
+	font-size:13px;
+	color:#999999;
+	font-weight:bold;
+}
+
+.srvlMapDataRight {
+	float:left;
+	width:306px;
+	padding-left:15px;
+	line-height:15px;
+	font-size:11px;
+	color:#777777;
+}
+
+.survivedForT {
+	float:left;
+	width:135px;
+	clear:left;
+}
+
+.friendBlock_offline,.friendBlock_online,.friendBlock_in-game,.friendBlock_ignored {
+	background-image:none;
+	background-color:auto;
+	padding-left:0px;
+}
+
+.friendBlock_offline:hover,.friendBlock_online:hover,.friendBlock_in-game:hover,.friendBlock_ignored  {
+	background-image:none;
+	background-color:auto;
+}
+
+.mapDataMedalImage {
+	float:left;
+	padding:0px 6px 0px 0px;
+	margin-top:-3px;
+}
+
+.mapDataMedal {
+	float:right;
+	padding-right:50px;
+	font-size:11px;
+	margin-bottom:15px;
+	color:#999999;
+}
+
+.infectedKilledT {
+	float:left;
+	width:150px;
+	clear:left;
+	color:#999999;
+}
+
+.specialsKilledT {
+	float:left;
+	width:120px;
+	padding-left:30px;
+	clear:left;
+	color:#999999;
+}
+
+.teammateText {
+	font-size:11px;
+	color:#999999;
+	font-weight:normal;
+}
+
+.rightCompVal {
+	float:right;
+	width:100px;
+}
+
+#lbMapImage {
+	float:left;
+	width:256px;
+	margin-right:6px;
+}
+
+#lbListHolder {
+	width:643px;
+	padding:0px;
+	float:left;
+}
+
+#leaderHeader {
+	width:894px;
+	font-size:22px;
+	margin:0px;
+}
+
+select {
+	color:#ffffff;
+}
+
+#showButton {
+	border:solid #8ECAFC 1px;
+	color:#8ECAFC;
+}
+
+.smallForm {
+	margin:0;
+	padding:0;
+}
+
+.lbEntryRow {
+	width:623px;
+	padding:0px 10px 0px 10px;
+	margin:0px 0px 2px 0px;
+	clear:left;
+}
+
+.lbERRank {
+	float:left;
+	width:40px;
+	text-align:center;
+	background-color:#2c2c2c;
+	height:31px;
+	padding-top:17px;
+	color:#62a7e3;
+	font-family:arial,helvetica,sans-serif;
+	font-size:12px;
+}
+
+.lbERPlayer {
+	float:left;
+	width:250px;
+	padding:0;
+	margin-right:2px;
+	background-color:#2c2c2c;
+	height:48px;
+}
+
+.lbERTime {
+	float:left;
+	width:120px;
+	margin-right:2px;
+	background-color:#2c2c2c;
+	height:31px;
+	padding-top:17px;
+	color:#777777;
+}
+
+.lbERMedal {
+	float:left;
+	padding:0px 10px 0px 8px;
+	margin-top:-3px;
+}
+
+.lbERRight {
+	float:left;
+	width:85px;
+	background-color:#2c2c2c;
+	height:31px;
+	padding-top:17px;
+	margin-right:2px;
+	text-align:center;
+}
+
+.lbERRight2 {
+	float:left;
+	width:122px;
+	background-color:#2c2c2c;
+	height:31px;
+	padding-top:17px;
+	text-align:center;
+}
+
+.lbERPlayer>.friendBlock_offline,.lbERPlayer>.friendBlock_online,.lbERPlayer>.friendBlock_in-game,.lbERPlayer>.friendBlock_ignored {
+	margin:0;
+	padding:4px 0px 4px 0px;
+}
+
+.lbRowDetails {
+	display:block;
+	background-color:#2c2c2c;
+	margin-top:2px;
+}
+
+.lbRDLoading {
+	display:none;
+	width:623px;
+	padding:15px 0px 15px 0px;
+	text-align:center;
+	color:#777777;
+}
+
+.lbMapDataLeft {
+	float:left;
+	width:260px;
+	padding:4px 0px 0px 40px;
+	font-size:13px;
+	color:#999999;
+	font-weight:bold;
+}
+
+.lbMapDataRight {
+	float:left;
+	width:306px;
+	line-height:15px;
+	padding:10px 0px 10px 15px;
+	font-size:11px;
+	color:#777777;
+}
+
+.lbrdHide {
+	display:none;
+}
+
+.leaderboardName {
+	font-size:22px;
+	color:#ffffff;
+	margin-bottom:10px;
+}

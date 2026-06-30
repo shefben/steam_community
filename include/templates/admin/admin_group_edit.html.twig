@@ -1,0 +1,123 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+{% set groupAvatar = GroupData.avatar|default('') ? GroupData.avatar : DefaultAvatar %}
+<div class="adminPageTitle">
+	{% if GroupData.is_official == 1 %}Edit Game / Official Group #{{ GroupID }}
+	{% else %}Edit Group #{{ GroupID }}
+	{% endif %}
+</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/groups">&laquo; Back to Groups</a> |
+	{% if GroupData.is_official == 1 %}
+		<a href="{{ BasePath }}/games/{{ GroupData.url|default(GroupID) }}/" target="_blank">View Page</a> |
+		<a href="{{ BasePath }}/admin/game_avatars?group={{ GroupID }}">Manage Avatars ({{ AvatarCount }})</a> |
+		<a href="{{ BasePath }}/admin/game_art?group={{ GroupID }}">Manage Art</a> |
+	{% else %}
+		<a href="{{ BasePath }}/groups/{{ GroupData.url|default(GroupID) }}" target="_blank">View Page</a> |
+	{% endif %}
+	<a href="{{ BasePath }}/admin/group_members?id={{ GroupID }}">Members ({{ MemberCount }})</a> |
+	<a href="{{ BasePath }}/admin/group_content?id={{ GroupID }}">Content</a>
+</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess">Group saved successfully.</div>
+{% endif %}
+{% if AvatarSaved %}
+<div id="adminNotification" class="notifSuccess">Group avatar updated.</div>
+{% endif %}
+{% if AvatarError %}
+<div id="adminNotification" class="notifError">Avatar upload failed ({{ AvatarError }}).</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Group Avatar</div>
+	<div style="margin-top:8px;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;">
+		<div>
+			<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ groupAvatar[:2] }}/{{ groupAvatar }}_full.jpg" width="184" height="184" style="border:1px solid #444;display:block;" />
+			<div style="font-size:10px;color:#888;margin-top:4px;font-family:monospace;">{{ groupAvatar }}</div>
+		</div>
+		<div style="flex:1;min-width:240px;">
+			<form method="POST" action="{{ BasePath }}/admin/group_edit?id={{ GroupID }}" enctype="multipart/form-data">
+				<input type="hidden" name="op" value="avatar_upload" />
+				<div style="color:#ccc;font-size:11px;margin-bottom:8px;">
+					Upload a new group avatar. Image is auto-resized to 184px (full), 64px (medium) and 32px (icon).
+				</div>
+				<input type="file" name="avatar" accept="image/*" style="color:#ccc;" required />
+				<div style="margin-top:8px;">
+					<button type="submit" class="adminBtn btnGreen">Upload Avatar</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Profile</div>
+	<form method="POST" action="{{ BasePath }}/admin/group_edit?id={{ GroupID }}" class="adminForm">
+		<input type="hidden" name="op" value="save_group" />
+
+		<div class="adminFormRow">
+			<label>Name</label>
+			<input type="text" name="name" value="{{ GroupData.name|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>URL Slug</label>
+			<input type="text" name="url" value="{{ GroupData.url|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Abbreviation</label>
+			<input type="text" name="abbreviated_name" value="{{ GroupData.abbreviated_name|default('') }}" class="adminInput adminInputMedium" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Headline</label>
+			<input type="text" name="headLine" value="{{ GroupData.headLine|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Summary</label>
+			<textarea name="summary" class="adminTextarea">{{ GroupData.summary|default('') }}</textarea>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Country</label>
+			<input type="text" name="country" value="{{ GroupData.country|default('') }}" class="adminInput adminInputMedium" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Public</label>
+			<select name="is_public" class="adminSelect">
+				<option value="1"{% if GroupData.is_public == 1 %} selected{% endif %}>Yes</option>
+				<option value="0"{% if GroupData.is_public == 0 %} selected{% endif %}>No (Invite Only)</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Official Game Group</label>
+			<select name="is_official" class="adminSelect">
+				<option value="0"{% if GroupData.is_official == 0 %} selected{% endif %}>No</option>
+				<option value="1"{% if GroupData.is_official == 1 %} selected{% endif %}>Yes</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Game AppID</label>
+			<input type="number" name="game_appid" value="{{ GroupData.game_appid|default(0) }}" class="adminInput adminInputMedium" />
+			{% if GameName %}<span style="color:#888;font-size:11px;margin-left:8px;">{{ GameName }}</span>{% endif %}
+		</div>
+
+		<div class="adminFormRow">
+			<label>Game Logo Hash</label>
+			<input type="text" name="game_logo_hash" value="{{ GroupData.game_logo_hash|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<button type="submit" class="adminBtn btnGreen">Save Changes</button>
+			<a href="{{ BasePath }}/admin/groups" class="adminBtn">Cancel</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

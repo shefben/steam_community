@@ -1,0 +1,26 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Steam Community :: {{ page_title|default('Steam Community') }}</title>
+    <link rel="shortcut icon" href="{{ BasePath }}/favicon.ico" type="image/x-icon" />
+{# CSS Template here #}
+{% block css %}<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/global.css?v=185539828" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/header.css?v=2949346048" rel="stylesheet" type="text/css" /> {% endblock %}
+{# Javascript template here #}
+{% block javascript -%}<script type="text/javascript" src="{{ BasePath }}/public/javascript/global.js?v=3661003391&l=portuguese"></script> {% endblock %}
+<script type="text/javascript">var BASE_PATH = '{{ BasePath }}';</script>
+</head>
+<body>
+<center>
+<!-- header bar, contains info browsing user if logged in -->
+{% include 'header_bar.html.twig' %}
+<!-- /header bar -->
+{# Main Page Template here #}
+{% block main %}{% endblock %}
+{# Footer Template here #}
+{% block footer %}{% endblock %}
+{% include 'admin_footer_link.html.twig' %}
+</center>
+</body>
+</html>

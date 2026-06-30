@@ -1,0 +1,306 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_home.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% if ActiveTheme == 'skin_2007' %}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_home_functions.js?v=3"></script>
+<script type="text/javascript" language="javascript">
+var processURL = '{{ BasePath }}/profiles/{{ ProfileSteamID }}/home_process';
+var cgroupinvites = {{ TotalGroupInvites|default(0) }};
+var cplayerinvites = {{ TotalFriendInvites|default(0) }};
+var ckicks = 0;
+</script>
+{% endif %}
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status -->
+			<div id="profileStatus">Profile Status: <a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/settings">Public</a></div>
+<!-- actions section -->
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+<!-- events section -->
+{% include '/profile/sidebar_events.html.twig' %}
+<!-- /events section -->
+
+<!-- friends section -->
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+
+<!-- stats section -->
+{% include '/profile/sidebar_stats.html.twig' %}
+<!-- /stats section -->
+
+<!-- friends stats section -->
+{% include '/profile/sidebar_friendstats.html.twig' %}
+<!-- /friends stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Control Panel</h2>
+		<h1>{{ profile_username }}</h1>
+
+{% if ActiveTheme == 'skin_2007' %}
+{# ===== 2007 THEME: Invites, Events, Groups on one page ===== #}
+
+		<div class="vbreak">&nbsp;</div>
+
+<!-- sub-links -->
+		<div id="editLinks">
+			<a class="linkBlue" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}">View my SteamID</a>
+			<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+			<a class="linkBlue" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit">Edit my SteamID page</a>
+		</div>
+
+<!-- My Invites section -->
+		<div class="mainSectionHeader">My Invites</div>
+{% if TotalInvites is defined and TotalInvites > 0 %}
+		<p class="sectionText">You have {{ TotalInvites }} pending invite{{ TotalInvites != 1 ? 's' : '' }}.</p>
+{% if PendingFriendInvites is defined and PendingFriendInvites|length > 0 %}
+{% for invite in PendingFriendInvites %}
+		<div class="inviterBlock">
+			<div class="acceptDeclineBlock">
+				<a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'accept' )">Accept</a>&nbsp;&nbsp;
+				<a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'ignore' )">Ignore</a>&nbsp;&nbsp;
+				<a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'block' )">Block</a>
+			</div>
+			<div class="inviterBlockIcon">
+				<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ invite.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ invite.avatar }}.jpg" /></a></div></div>
+			</div>
+			<p><a class="linkStandard" href="{{ BasePath }}/profiles/{{ invite.steamid }}">{{ invite.nickname }}</a><br />
+			<span class="inviterSmallText">{{ invite.common_text }}</span></p>
+		</div>
+{% endfor %}
+{% endif %}
+{% if PendingGroupInvites is defined and PendingGroupInvites|length > 0 %}
+{% for invite in PendingGroupInvites %}
+		<div class="groupBlock">
+			<div class="acceptDeclineBlock">
+				<a class="linkStandard" href="javascript:GroupAccept( '{{ invite.groupID }}', 'accept' )">Accept</a>&nbsp;&nbsp;
+				<a class="linkStandard" href="javascript:GroupAccept( '{{ invite.groupID }}', 'ignore' )">Ignore</a>
+			</div>
+			<div class="groupBlockMedium">
+				<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ invite.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ invite.avatar }}_medium.jpg" /></a></div></div>
+			</div>
+			<p><a class="linkTitle" href="{{ BasePath }}/groups/{{ invite.url }}">{{ invite.name }}</a>{% if not invite.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}
+			<div class="memberRow">
+				{{ invite.member_count }} Members<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>{{ invite.chatting_count }} Chatting<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ invite.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ invite.online_count }} Online</span>
+			</div>
+{% if invite.invited_by_name %}
+			<span class="inviterSmallText">Invited by <a href="{{ BasePath }}/profiles/{{ invite.invited_by_steamid }}">{{ invite.invited_by_name }}</a></span>
+{% endif %}
+			</p>
+		</div>
+{% endfor %}
+{% endif %}
+{% else %}
+		<p class="sectionText">You have no pending invites.</p>
+{% endif %}
+
+<!-- My Events section -->
+		<div class="mainSectionHeader">My Events</div>
+		<p class="sectionText">You have {{ UpcomingEventCount|default(0) }} event{{ UpcomingEventCount|default(0) != 1 ? 's' : '' }} in the next 2 weeks
+		<span class="infoBreak2">&nbsp;&nbsp;-&nbsp;&nbsp;</span> <a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/events">View all events</a>
+		</p>
+{% if UpcomingEvents is defined and UpcomingEvents|length > 0 %}
+{% for event in UpcomingEvents %}
+		<div class="eventBlock">
+			<div class="eventLeftBlock">
+				<a class="linkStandard" href="{{ BasePath }}/groups/{{ event.groupUrl }}/events/{{ event.uniqueID }}">View event</a>
+			</div>
+			<div class="eventDateBox">
+				<span class="eventDateNum">{{ event.dateDay }}</span><br />
+				<span class="eventDateMon">{{ event.dateMonth }}</span>
+			</div>
+			<p><a class="eventTitleLink" href="{{ BasePath }}/groups/{{ event.groupUrl }}/events/{{ event.uniqueID }}">{{ event.eventName }}</a><br />
+			<span class="eventSmallText">{{ event.dateFormatted }} - <a href="{{ BasePath }}/groups/{{ event.groupUrl }}">{{ event.groupName }}</a></span></p>
+		</div>
+{% endfor %}
+{% endif %}
+
+<!-- My Groups section -->
+		<div class="mainSectionHeader">My Groups</div>
+
+		<p class="sectionText">
+			You belong to {{ TotalGroups|default(0) }} group{{ TotalGroups|default(0) != 1 ? 's' : '' }}
+			<span class="infoBreak2">&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/actions/GroupCreate">Create a new group</a>
+			<span class="infoBreak2">&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/actions/GroupList">Browse groups</a>
+		</p>
+{% if PrimaryGroup is defined and PrimaryGroup %}
+		<div class="groupBlock" id="invite__{{ PrimaryGroup.groupID }}_">
+{% if PrimaryGroup.is_admin %}
+			<div class="groupLeftBlockDouble">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}/edit">Visit admin page</a>
+			<br />
+			<a class="linkStandard" href="javascript:void(0)">Leave group</a>
+			</div>
+{% else %}
+			<div class="groupLeftBlock">
+				<a class="linkStandard" href="javascript:void(0)">Leave group</a>
+			</div>
+{% endif %}
+
+<p>
+<div class="groupBlockMedium">
+	<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ PrimaryGroup.avatar }}_medium.jpg" /></a></div></div>
+</div>
+	<a class="linkTitle" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}">{{ PrimaryGroup.name }}</a>{% if not PrimaryGroup.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}	<div class="memberRow">
+		<a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}/members">{{ PrimaryGroup.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{{ PrimaryGroup.chatting_count|default(0) }} Chatting<span class="infoBreak">,&nbsp;</span><span class="membersInGame">{{ PrimaryGroup.ingame_count }} In-Game</span><span class="infoBreak">,&nbsp;</span><span class="membersOnline">{{ PrimaryGroup.online_count }} Online</span>
+	</div>
+</p>		</div>
+		<div id="primaryGroupBreak">
+			<img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/primaryGroupBreak.gif" width="541" height="10" border="0" />
+			<p class="sectionText"><span class="hiliteTextGreen">&#9650; This is your primary group</span></p>
+		</div>
+{% endif %}
+{% if NonOfficialGroups is defined %}
+{% for group in NonOfficialGroups %}
+		<div class="groupBlock" id="invite__{{ group.groupID }}_">
+{% if group.is_admin %}
+			<div class="groupLeftBlockDouble">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/edit">Visit admin page</a>
+			<br />
+			<a class="linkStandard" href="javascript:void(0)">Leave group</a>
+			</div>
+{% else %}
+			<div class="groupLeftBlock">
+				<a class="linkStandard" href="javascript:void(0)">Leave group</a>
+			</div>
+{% endif %}
+
+<p>
+<div class="groupBlockMedium">
+	<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}_medium.jpg" /></a></div></div>
+</div>
+	<a class="linkTitle" href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>{% if not group.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}	<div class="memberRow">
+		<a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/members">{{ group.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{{ group.chatting_count|default(0) }} Chatting<span class="infoBreak">,&nbsp;</span><span class="membersInGame">{{ group.ingame_count }} In-Game</span><span class="infoBreak">,&nbsp;</span><span class="membersOnline">{{ group.online_count }} Online</span>
+	</div>
+</p>		</div>
+{% endfor %}
+{% endif %}
+
+{% else %}
+{# ===== 2008+ THEME: Blotter view with tabs ===== #}
+
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+
+<!-- overview tab -->
+
+<!-- Blotter section -->
+		<div class="mainSectionHeader">Blotter</div>
+		<p class="sectionText">
+		<a class="linkAction" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/blotteredit">Blotter Settings</a>
+		<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="?blotter?p=0">View all recent</a>
+		<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/myhistory">My history</a>
+		<br/></p>
+{% if BlotterData|length > 0 %}
+{% set previousDate = null %}
+{% for event in BlotterData %}
+	{% if event.info.status > 0 %}
+		{% set htmlstatus = 'online' %}
+	{% else %}
+		{% set htmlstatus = 'offline' %}
+	{% endif %}
+
+	{% if previousDate != event.DateLabel %}
+		{% set showDate = true %}
+		{% set previousDate = event.DateLabel %}
+	{% else %}
+		{% set showDate = false %}
+	{% endif %}
+
+			<div class="blotterBlock{% if showDate %} blotterBlockWithDate{% endif %}">
+				<div class="blotterDate">&nbsp;{% if showDate %}{{ event.DateLabel }}{% endif %}</div>
+				<div class="blotterIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/{{ event.Icon }}" width="24" height="24" border="0" /></div>
+				<div class="blotterDesc">
+{% if event.Type in ['postedannouncement', 'scheduledevent', 'selectednewpotw'] %}
+					<div class="friendBlockIcon_default">
+						<div class="iconHolder_default" style="float:left; margin-right: 4px;"><div class="avatarIcon"><a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ event.info.TargetAvatar|default('fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb') }}.jpg" /></a></div></div>
+					</div>
+{% else %}
+					<div class="friendBlockIcon_{{ htmlstatus }}">
+						<div class="iconHolder_{{ htmlstatus }}" style="float:left; margin-right: 4px;"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ event.info.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ event.info.Avatar|default('fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb') }}.jpg" /></a></div></div>
+					</div>
+{% endif %}
+{% if event.Type == 'comment' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> added a comment to <a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}">your profile</a>.
+{% elseif event.Type == 'friendadded' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> and <a href="{{ BasePath }}/profiles/{{ event.info.ExtraData.friendSteamID|default(ProfileSteamID) }}">{{ event.info.ExtraData.friendName|default('a friend') }}</a> are now friends.
+{% elseif event.Type == 'achievementunlocked' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> achieved {{ event.info.ExtraData.gameName|default('a game') }}: {{ event.info.ExtraData.achievementName|default('an achievement') }}
+{% elseif event.Type == 'receivednewgame' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> now owns <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a new game') }}</a>.
+{% elseif event.Type == 'joinedgroup' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> joined the group <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'createsgroup' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> created a new group: <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'addedgametowishlist' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> wants <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a game') }}</a> (see <a href="{{ BasePath }}/profiles/{{ event.info.steamid }}/wishlist">wishlist</a>).
+{% elseif event.Type == 'recommendedgame' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> reviewed <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a game') }}</a>.
+{% elseif event.Type == 'screenshotpublished' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> published a <a href="{{ BasePath }}/profiles/{{ event.info.steamid }}/screenshots">Screenshot</a>{% if event.info.TargetName %} in {{ event.info.TargetName }}{% endif %}.
+{% elseif event.Type == 'videopublished' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> added a <a href="{{ BasePath }}/profiles/{{ event.info.steamid }}/videos">Video</a>{% if event.info.TargetName %} in {{ event.info.TargetName }}{% endif %}.
+{% elseif event.Type == 'filefavorited' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> favorited {{ event.info.TargetName|default('an item') }}.
+{% elseif event.Type == 'postedannouncement' %}
+					<a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('A group') }}</a> posted an announcement: {{ event.info.ExtraData.title|default('') }}
+{% elseif event.Type == 'scheduledevent' %}
+					<a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('A group') }}</a> scheduled a new event: {{ event.info.ExtraData.title|default('') }}
+{% elseif event.Type == 'selectednewpotw' %}
+					<a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('A group') }}</a> selected a new Player of the Week.
+{% elseif event.Type == 'promotednewadmin' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> was promoted to admin in <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'receivesgroupcomment' %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> added a comment to <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% else %}
+					<a href="{{ BasePath }}/profiles/{{ event.info.steamid }}">{{ event.info.Nickname }}</a> {{ event.Type }}{% if event.info.TargetName %}: {{ event.info.TargetName }}{% endif %}.
+{% endif %}
+				</div>
+			</div>
+{% endfor %}
+
+{% else %}
+		<div class="blotterBlock">
+			<div class="blotterDate">&nbsp;</div>
+			<div class="blotterDesc">No recent activity.</div>
+		</div>
+{% endif %}
+
+		<div class="blotterVbreak">&nbsp;</div>
+<!-- /Blotter section -->
+
+<!-- /overview tab -->
+
+{% endif %}
+
+	<br clear="all" />
+
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+
+{% endblock %}

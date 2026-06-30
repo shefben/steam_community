@@ -1,0 +1,118 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/calendar.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript" src="{{ BasePath }}/public/javascript/profile_edit_functions.js"></script>
+{% endblock %}
+
+{% block main %}
+<div id="mainBody">
+	<div id="mainContents" class="clearfix">
+		<h2>Edit Event</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div id="bottomLinks">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/events">Back to Events</a>
+		</div>
+
+{% if Errors|length > 0 %}
+<div style="color: #ff6666; padding: 5px 0;">
+{% for error in Errors %}
+	{{ error }}<br />
+{% endfor %}
+</div>
+{% endif %}
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+<form class="smallForm" id="editForm" method="POST" style="margin-top: 10px;">
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="eventName" id="eventName" size="30" value="{{ Event.EventName }}" /></div>
+			<div class="formRowTitle">Event Name:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="eventType" id="eventType" class="dynInput" style="width: 188px;">
+{% for key, label in EventTypes %}
+				<option value="{{ key }}"{% if Event.EventType == key %} selected="selected"{% endif %}>{{ label }}</option>
+{% endfor %}
+			</select>
+			</div>
+			<div class="formRowTitle">Event Type:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><textarea cols="30" rows="4" name="description" id="description" class="dynInput">{{ Event.Description }}</textarea></div>
+			<div class="formRowTitle">Description:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<input class="inputRadio" type="radio" id="timeChoiceSpecific" name="timeChoice" value="specific" checked="checked" />
+				<input type="text" class="inputDate" name="startDate" id="startDate" size="30" value="" placeholder="MM/DD/YY" />
+				&nbsp;
+				<select class="autoWidth gray_bevel" name="startHour">
+{% for h in 1..12 %}
+					<option>{{ h }}</option>
+{% endfor %}
+				</select>
+				:
+				<select class="autoWidth gray_bevel" name="startMinute">
+{% for m in 0..59 %}
+					<option>{{ '%02d'|format(m) }}</option>
+{% endfor %}
+				</select>
+				<select class="autoWidth gray_bevel" name="startAMPM">
+					<option value="PM">PM</option>
+					<option value="AM">AM</option>
+				</select>
+				<br clear="all" /><br />
+				<input class="inputRadio" type="radio" name="timeChoice" id="timeChoiceQuick" value="quick" />
+				<select class="autoWidth gray_bevel" name="eventQuickTime">
+					<option value="now">Now</option>
+					<option value="5m">5 Minutes</option>
+					<option value="15m">15 Minutes</option>
+					<option value="30m">30 Minutes</option>
+					<option value="1h">1 Hour</option>
+				</select>
+			</div>
+			<div class="formRowTitle">Start time:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields" style="padding-top: 15px;">
+				<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onmouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')"><img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" /></button>
+				&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<a href="{{ BasePath }}/groups/{{ GroupUrl }}/events"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCancel.gif" width="104" height="25" border="0" /></a>
+			</div>
+			<div class="formRowTitle">&nbsp;</div>
+		</div>
+</form>
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

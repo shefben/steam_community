@@ -1,0 +1,146 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_edit.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript">
+var baseEditUrl = "{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}";
+var favoriteGameModal_iframe_base = "{{ BasePath }}/actions/FavoriteGameModal?sId={{ ProfileSteamID }}&skin_id=1&favorite=";
+var favoriteGameModal_iframe_src = favoriteGameModal_iframe_base + "130";
+var inClient = true;
+var BASE_URL = "{{ BasePath }}/";
+var THIS_URL = "{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit";
+var forcePrimarySaveButton = 0;
+function OnAvatarUploaded(avatar) {
+	var cacheBust = '?t=' + new Date().getTime();
+	var full = document.getElementById('avatar_full_img');
+	var medium = document.getElementById('avatar_medium_img');
+	var icon = document.getElementById('avatar_icon_img');
+	if (full && avatar.full) full.src = avatar.full + cacheBust;
+	if (medium && avatar.medium) medium.src = avatar.medium + cacheBust;
+	if (icon && avatar.icon) icon.src = avatar.icon + cacheBust;
+}
+</script>
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_edit_functions.js?v=3"></script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+		<h2>{{ PageTitle }}</h2>
+		<h1 id="headerPersonaName">{{ profile_username }}</h1>
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+		<form class="smallForm" id="editForm" name="editForm" method="POST" action="{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}">
+		<input type="hidden" name="type" value="profileSave" />
+		<input type="hidden" id="current_country" value="{{ profile_country_code }}" />
+		<input type="hidden" id="current_state" value="{{ profile_state }}" />
+		<input type="hidden" id="current_city" value="{{ profile_city }}" />
+		
+{% if PageError %}
+		<p class="errorPrivate">The following fields are too long/short or invalid:<br>{{ PageError|raw }}</p>
+{% endif %}
+		
+{% for row in Section1_PageRows -%}
+{% include '/settings/row.html.twig' %}
+{% endfor %}
+
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		
+{% for row in Section2_PageRows -%}
+{% include '/settings/row.html.twig' %}
+{% endfor %}
+		
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		
+{% for row in Section3_PageRows -%}
+{% include '/settings/row.html.twig' %}
+{% endfor %}
+		
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		
+{% include '/settings/avatar.html.twig' %}
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+{% if HasExternalPass %}
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		
+{% for row in Section5_PageRows -%}
+{% include '/settings/row.html.twig' %}
+{% endfor %}
+{% endif %}
+		
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		
+{# Not templating this part because it sucks ass #}
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Add links</span> to your favorite sites, profiles, or photos of your chia pet collection.  You can have 3 links.</div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_1_title" id="weblink_1_title" size="30" value="{{ WebLinkTitle1 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_1_url" id="weblink_1_url" size="30" value="{{ WebLinkUrl1 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_2_title" id="weblink_2_title" size="30" value="{{ WebLinkTitle2 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_2_url" id="weblink_2_url" size="30" value="{{ WebLinkUrl2 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_3_title" id="weblink_3_title" size="30" value="{{ WebLinkTitle3 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_3_url" id="weblink_3_url" size="30" value="{{ WebLinkUrl3 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+		
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onMouseover="iSwap('saveImage', '{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onMouseout="iSwap('saveImage', '{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')">
+					<img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" alt="Save" />
+				</button>
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+		
+		</form>
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{%- endblock %}
+{% block footer %}{{ "\n" }}{% endblock %}

@@ -1,0 +1,499 @@
+
+body {
+	background-color:#38434c;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/background.gif');
+	background-repeat:repeat-x;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;		
+	padding:0px;
+	margin:0px;
+	color: #e1e1e1;
+}
+#mainBody {
+	width:820px;
+	margin:0;
+	padding:0;
+	background-image: url('http://steamcommunity.com/public/images/skin_1/contentBG_fill.gif');
+	background-repeat:repeat-y;
+}
+
+#mainContents {
+	background-image:url('http://steamcommunity.com/public/images/skin_1/contentBG_top.gif');
+	background-repeat:no-repeat;
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:0px;
+}
+
+#rightContents {
+	float:right;
+	width:254px;
+	margin:0;
+	padding:0;
+	padding-left:10px;
+	padding-top:16px;
+}
+
+#mainContents h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	padding-top:21px;
+	font-size: 26px;
+	color: #898989;
+}
+
+#mainContents h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:5px;
+}
+
+#groupStatus{
+	margin:0;
+	padding:0;
+	padding-left:0px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;		
+	font-size:11px;
+	font-weight:bold;
+	height: 79px;
+}
+
+.greyHR {
+	background-color:#4d4d4e;
+	width:541px;
+	height:1px;
+	margin:0;
+	padding:0;
+}
+
+.mainSectionHeader {
+	height:17px;
+	width:541px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;		
+	font-size:11px;
+	color: #e1e1e1;
+	border-top:1px solid #4d4d4e;
+	padding:0;
+	margin:0;
+	padding-top:2px;
+}
+
+#profileBlock {
+	width:519px;
+	margin:0;
+	padding:0;
+	padding-right:0px;
+}
+
+#profileAvatar {
+	float:left;
+	width:192px;
+	margin:0;
+	padding:0;
+	padding-right:12px;
+	padding-bottom:8px;
+}
+
+#profileBlock h1,#membersBlock h1 {
+	font-size: 13px;
+	color: #e1e1e1;
+	font-weight:bold;
+	margin:0;
+	padding:0;
+	margin-bottom:8px;
+}
+
+#profileBlock h2,#membersBlock h2 {
+	font-size: 12px;
+	color: #bebebe;
+	font-weight:normal;
+	margin:0;
+	padding:0;
+}
+
+#favoriteGameBlock {
+	width:519px;
+	margin:0;
+	padding:0;
+	padding-right:22px;
+}
+
+#favoriteGameBlock p {
+	margin:0;
+	padding:0;
+	padding-top:6px;
+	color:#8c8c8c;
+	font-size:11px;
+}
+
+#favoriteGameLogo {
+	float:left;
+	width:192px;
+	margin:0;
+	padding:0;
+	padding-right:12px;
+	padding-bottom:8px;
+}
+
+#announcementsBlock {
+	width:367px;
+	margin:0;
+	padding:0;
+	padding-left:152px;
+	padding-bottom:8px;
+	padding-right:22px;
+}
+
+.announcement {
+	width:376px;
+	margin:0;
+	padding:0;
+	padding-top:5px;
+	padding-bottom:5px;
+}
+
+.announcement .headline 
+{
+	padding:0;
+	padding-bottom:3px;
+}
+
+.announcement .headline a:link,
+.announcement .headline a:hover,
+.announcement .headline a:active,
+.announcement .headline a:visited
+{
+	color:#e1e1e1;
+	font-size:14px;
+}
+
+.announcement .byline
+{
+	color:#8c8c8c;
+	font-size:11px;
+	padding:0;
+	padding-bottom:8px;
+}
+
+.announcement .bodytext
+{
+	color:#8c8c8c;
+}
+
+#viewAllAnnouncements a:link,
+#viewAllAnnouncements a:hover,
+#viewAllAnnouncements a:active,
+#viewAllAnnouncements a:visited
+{
+	font-size:11px;
+}
+
+a.font11 {
+	font-size:11px;
+}
+
+
+#membersBlock {
+	width:367px;
+	margin:0;
+	padding:0;
+	padding-left:152px;
+	padding-bottom:8px;
+	padding-right:22px;
+}
+
+#membersBlock h4 {
+	margin:0;
+	padding:0;
+	margin-top:6px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size:10px;
+	color:#8c8c8c;
+}
+
+.membersBlockMember {
+	width:40px;
+	height:40px;
+	float:left;
+	margin:0;
+	padding:0;
+	padding-top:6px;
+	padding-bottom:6px;
+	padding-right:12px;
+}
+
+p.sectionText {
+	color: #8c8c8c;
+	font-size: 12px;
+	margin:0;
+	padding:0;
+	margin-top:12px;
+	margin-left:8px;
+	margin-bottom:12px;
+}
+
+.hiliteTextGreen {
+	color:#8bc53f;
+}
+
+.hiliteTextRed {
+	color:#f26c4f;
+}
+
+.rightSectionHeader {
+	font-size: 11px;
+	color: #e1e1e1;
+	margin-bottom:8px;
+}
+
+.underscoreColor {
+	color:#707070
+}
+
+#rightStatsBlockHeader {
+	width:254px;
+	height:8px;
+	margin:0;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightStatsBlockHeader.gif');
+}
+#rightStatsBlockFooter {
+	width:254px;
+	height:8px;
+	margin:0;
+	margin-bottom:24px;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightStatsBlockFooter.gif');
+}
+#rightStatsBlock {
+	width:254px;
+	margin:0;
+	margin-top:-2px;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightStatsBlockBG.gif');
+	background-repeat:repeat-y;
+}
+
+#rightActionBlockHeader {
+	width:254px;
+	height:9px;
+	margin:0;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightActionBlockHeader.gif');
+}
+#rightActionBlockFooter {
+	width:254px;
+	height:9px;
+	margin:0;
+	margin-bottom:24px;
+	margin-top:-4px;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightActionBlockFooter.gif');
+}
+#rightActionBlock {
+	width:254px;
+	margin:0;
+	padding:0;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/rightActionBlockBG.gif');
+	background-repeat:repeat-y;
+}
+
+#groupType {
+	width:245px;
+	margin:0;
+	padding:0;
+}
+
+#groupTypeIcon {
+	float:left;
+	width:16px;
+	height:16px;
+	margin:0;
+	padding:0;
+	padding-right:4px;
+}
+
+#groupType p {
+	margin:0;
+	padding:0;
+	color:#898989;
+	font-size:11px;
+	font-weight:bold;
+	padding-top:3px;
+}
+
+.actionItem {
+	width:254px;
+	height:22px;
+	margin:0;
+	padding:0;
+	font-size: 11px;
+	color: #6f9fc8;
+}
+
+.actionItemIcon {
+	width:16px;
+	height:16px;
+	border:none;
+	padding:0;
+	margin:0;
+	padding-left:10px;
+	padding-right:6px;
+	float:left;
+}	
+
+.statsItem {
+	width:254px;
+	margin:0;
+	padding:0;
+	margin-bottom:0px;
+	font-size: 10px;
+	color: #9a9b9a;
+	font-weight:bold;
+	line-height:12px;
+}
+
+.statsItemName {
+	padding:0;
+	margin:0;
+	float:left;
+	font-size: 10px;
+	color: #545454;
+	line-height: 12px;
+	width:85px;
+	padding-left:8px;
+	font-weight:normal;
+}
+
+.rightGreyHR {
+	margin:0;
+	padding:0;
+	width:254px;
+	height:1px;
+	background-color:#363636;
+	margin-top:4px;
+	margin-bottom:4px;
+}
+
+.mostPlayedBlock {
+	width:246px;
+	height:40px;
+	margin:0;
+	padding:0;
+	padding-left:8px;
+	font-size: 10px;
+	color: #9a9b9a;
+	font-weight:bold;
+}
+
+.mostPlayedBlockIcon {
+	float:left;
+	width:40px;
+	margin:0;
+	padding:0;
+	margin-right:6px;
+}
+
+.mostPlayedSmallText {
+	font-size: 10px;
+	color: #9a9b9a;
+	font-weight:normal;
+}
+
+p.rightText {
+	margin:0;
+	padding:0;
+	padding-top:4px;
+}
+
+.groupMemberTooltipOnline,.groupMemberTooltipOffline,.groupMemberTooltipIn-Game {
+	color:#000000;
+	border:solid black 2px;
+	margin:0;
+	padding:6px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size:12px;
+	line-height:18px;
+	text-align:left;
+}
+
+.groupMemberTooltipOnline {
+	background-color:#6f9fc8;
+}
+.groupMemberTooltipOffline {
+	background-color:#a8a8a8;
+}
+.groupMemberTooltipIn-Game {
+	background-color:#8bc53f;
+}
+
+.groupMemberTooltipName {
+	font-weight:bold;
+}
+.groupMemberTooltipState {
+	font-weight:normal;
+}
+
+.eventLeftBlock,.potwLeftBlock {
+	margin:0;
+	padding:0;
+	width:136px;
+	height:36px;
+	float:left;
+	padding-top:12px;
+	padding-left:16px;
+	font-size: 10px;
+}
+
+.eventBlock,.potwBlock {
+	width:541px;
+	height:40px;
+	margin:0;
+	padding:0;
+	margin-bottom:4px;
+	padding-top:4px;
+	padding-bottom:4px;
+}
+
+.eventBlock p,.potwBlock p {
+	margin:0;
+	padding:0;
+	padding-top:2px;
+	line-height:16px;
+}
+
+.eventBlockIcon,.potwBlockIcon {
+	float:left;
+	width:40px;
+	height:40px;
+	margin:0;
+	padding:0;
+	margin-right:8px;
+}
+
+.eventSmallText,.potwSmallText {
+	font-size:10px;
+	color:#959595;
+}
+
+#publicGroupJoin {
+	float:left;
+	margin-right:5px;
+}
+
+#groupType p.orangeText {
+	color:#d05f29;
+}
+
+
+

@@ -1,0 +1,101 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/search.css?v=131935129" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Search the Community</h2>
+{% endblock %}
+
+{% block main %}
+	<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+	</div>
+	<div id="searchArea">
+		<form method="get">
+		<input type="hidden" name="ST" value="{{ SearchType }}" />
+		<div id="searchField">
+			<input type="text" id="searchFieldInput" name="K" value="" />
+			<input id="searchBtn" type="image" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSearch.gif" onMouseover="this.src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSearchOver.gif'" onMouseout="this.src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSearch.gif'" width="80" height="20" border="0" />
+		</div>
+		</form>
+	</div>
+{% include '/settings/paginator_bar.html.twig' %}
+{% if total_pageresults < 1 %}
+	<div class="resultItem darkBG">
+	<p>No results found.</p>
+	</div>
+{% else %}
+{% for item in searchdata %}
+{% if item.source is defined and item.source == 'group' %}
+	<div class="resultItem{% if item.dark %} darkBG{% endif %}">
+		<div class="pgtag">{{ item.type }}</div>
+		<div class="groupBlockMedium">
+			<div class="mediumHolder_default"><div class="avatarMedium"><a href="{% if item.is_official == 1 %}/games/{{ item.url }}{% else %}/groups/{{ item.url }}{% endif %}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}_medium.jpg" /></a></div></div>
+		</div>
+		<p>
+			<a class="linkTitle" href="{% if item.is_official == 1 %}/games/{{ item.url }}{% else %}/groups/{{ item.url }}{% endif %}">{{ item.name }}{% if item.abbreviation %} ({{ item.abbreviation }}){% endif %}</a>
+{% if item.is_official == 1 %}
+			<span style="color:#8bc53f;font-size:10px;font-weight:bold;"> [Official]</span>
+{% endif %}
+			<div class="memberRow">
+				{{ item.member_count }} Members{% if item.is_public == 1 %} - Public Group{% endif %} -
+				<span class="hiliteTextGreen">{{ item.ingame_count }} In-Game</span>,
+				{{ item.online_count }} Online
+			</div>
+			<span class="matchingText"></span>		</p>
+	</div>
+{% elseif item.welcome is defined and item.welcome %}
+	<div class="resultItem{% if item.dark %} darkBG{% endif %}">
+		<div class="pgtag">{{ item.type }}</div>
+		<div class="groupBlockMedium">
+			<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/profiles/{{ item.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}_medium.jpg" /></a></div></div>
+		</div>
+		<p>
+			<a class="linkTitle" href="{{ BasePath }}/profiles/{{ item.steamid }}">{{ item.nickname }}</a>
+			<div class="memberRow">
+				{{ item.summary|raw }}
+			</div>
+{% if item.online %}
+			<div class="hiliteTextBlue">
+				Online			</div>
+{% else %}
+			<div class="memberRow">
+				{{ item.last_online }}			</div>
+{% endif %}
+			<span class="matchingText"></span>		</p>
+	</div>
+{% else %}
+	<div class="resultItem{% if item.dark %} darkBG{% endif %}">
+		<div class="pgtag">{{ item.type }}</div>
+		<div class="groupBlockMedium">
+			<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/profiles/{{ item.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}_medium.jpg" /></a></div></div>
+		</div>
+		<p>
+			<a class="linkTitle" href="{{ BasePath }}/profiles/{{ item.steamid }}">{{ item.nickname }}</a>
+			<p class="errorPrivate">This user has not yet set up their Steam Community profile.<br>If you know them encourage him/her to set up their profile and join in on the gaming!</p>
+			<span class="matchingText"></span>		</p>
+	</div>
+{% endif %}
+{% endfor %}
+{% endif %}
+{% include '/settings/paginator_bar.html.twig' %}
+
+
+
+<br clear="all" />
+
+<br />
+</div>
+{%- endblock %}
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="///www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

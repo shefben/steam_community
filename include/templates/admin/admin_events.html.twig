@@ -1,0 +1,41 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Event Moderation</div>
+<div class="adminPageSubtitle">{{ TotalEvents }} total events across all groups</div>
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>Group</th>
+		<th>Event Name</th>
+		<th>Type</th>
+		<th>Start</th>
+		<th>Creator</th>
+		<th>Actions</th>
+	</tr>
+	{% for event in Events %}
+	<tr id="content_{{ event.UniqueID }}">
+		<td>{{ event.UniqueID }}</td>
+		<td><a href="{{ BasePath }}/admin/group_edit?id={{ event.GroupID }}">{{ event.GroupName|default('Group #' ~ event.GroupID) }}</a></td>
+		<td>{{ event.EventName }}</td>
+		<td>{{ event.EventType }}</td>
+		<td>{{ event.StartDateTime }}</td>
+		<td>{{ event.CreatorName|default('User #' ~ event.CreatedBy) }}</td>
+		<td>
+			<a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteContent({{ event.UniqueID }}, 'event'); return false;">Delete</a>
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="7" style="text-align:center;color:#888;">No events found.</td></tr>
+	{% endfor %}
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}<span class="active">{{ p.text|raw }}</span>{% elseif p.url %}<a href="{{ p.url }}">{{ p.text|raw }}</a>{% else %}<span>{{ p.text|raw }}</span>{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

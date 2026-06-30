@@ -1,0 +1,34 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<style type="text/css">
+	.BG_top { background:#1a1a2e; border:1px solid #2a2a3a; padding:15px; margin:10px 0; }
+	.screenshot { display:inline-block; margin:5px; }
+	.screenshot img { border:1px solid #333; max-width:200px; max-height:150px; }
+	.screenshot:hover img { border-color:#8bc53f; }
+	</style>
+{% endblock %}
+
+{% block main %}
+<div id="mainContents" style="padding:10px 20px;">
+	<div class="BG_top">
+		<h2 style="color:#666;font-size:12px;margin:0;">Game Art</h2>
+		<h1 style="color:#fff;font-size:24px;margin:0 0 5px;">{{ GroupName }}</h1>
+		<a href="{{ BasePath }}/games/{{ GroupUrl }}/" style="color:#8bc53f;font-size:11px;">&laquo; Return to {{ GroupName }}</a>
+
+		<div style="margin-top:15px;">
+		{% if Artworks|length == 0 %}
+			<p style="color:#8f98a0;font-size:12px;">No game art available yet.</p>
+		{% else %}
+			{% for art in Artworks %}
+				<a href="{{ BasePath }}/assets/ugc/gameart/{{ art.ImageHash }}.jpg" target="_blank" class="screenshot">
+					<img src="{{ BasePath }}/assets/ugc/gameart/{{ art.ImageHash }}_thumb.jpg" alt="Game Art" />
+				</a>
+			{% endfor %}
+		{% endif %}
+		</div>
+	</div>
+</div>
+{% endblock %}

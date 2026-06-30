@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated on {{ BuildDate }} -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="http://steamcommunity.com/groups/{{ GroupUrl }}" rel="self" type="application/rss+xml" />
+    <title>{{ GroupName }} RSS Feed</title>
+    <link>http://steamcommunity.com/groups/{{ GroupUrl }}</link>
+    <description><![CDATA[Events and Announcements for {{ GroupName }}]]></description>
+    <language>en-us</language>
+    <generator>Steam Community RSS</generator>
+{% for ann in RssAnnouncements %}
+    <item>
+      <title>{{ ann.Title|escape }}</title>
+      <description>{{ ann.Description|escape }}</description>
+      <link>http://steamcommunity.com/groups/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}</link>
+      <pubDate>{{ ann.PublishDateTime|date('D, d M Y H:i:s O') }}</pubDate>
+      <guid isPermaLink="true">http://steamcommunity.com/groups/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}</guid>
+    </item>
+{% endfor %}
+  </channel>
+</rss>

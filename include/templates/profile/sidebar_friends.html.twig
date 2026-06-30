@@ -1,0 +1,40 @@
+			<div class="rightSectionHeader">Friends</div>
+			<div class="rightSectionHolder">
+				<div id="friendBlocks">
+{% if PreviewFriends|length > 0 %}
+{% for item in PreviewFriends %}
+{% if item.status > 0 %}
+
+{% set htmlpart = 'online' %}
+{% set statetext = 'Online' %}
+
+{% else %}
+
+{% set htmlpart = 'offline' %}
+{% set statetext = item.last_online %}
+
+{% endif %}
+			<div onClick="top.location.href='{{ BasePath }}/profiles/{{ item.steamid }}'" class="friendBlock_{{ htmlpart }}">
+					<div class="friendBlockIcon">
+						<div class="iconHolder_{{ htmlpart }}"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ item.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg" /></a></div></div>
+					</div>
+					<p><nobr><a style="overflow:hidden;" class="linkFriend_{{ htmlpart }}" href="{{ BasePath }}/profiles/{{ item.steamid }}">{{ item.nickname }}</a></nobr><br />
+									<span class="friendSmallText">
+						{{ statetext }}											</span></p>
+			</div>
+{% endfor %}
+{% if ProfileIsMine %}
+	{% if TotalFriends > 5 %}
+			<p class="rightText"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/friends">Manage your {{ TotalFriends }} friends</a></p>
+	{% else %}
+			<p class="rightText"></p>
+	{% endif %}
+{% else %}
+	{% if TotalFriends > 5 %}
+			<p class="rightText"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/friends">View all {{ TotalFriends }} friends</a></p>
+	{% else %}
+			<p class="rightText"></p>
+	{% endif %}
+{% endif %}
+{% endif %}</div></div>
+<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon.gif" width="254" height="2" border="0" /></div>

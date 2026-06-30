@@ -1,0 +1,64 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_announcements.css?v=3" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+		<h2>Steam Group</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div class="announcementsPageHeader">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">&lt; Back to Announcements</a>
+		</div>
+
+		<div class="mainSectionHeader">Post Announcement <span class="underscoreColor">_</span></div>
+
+		<div class="createFormContainer">
+{% if Errors|length > 0 %}
+			<div class="formErrors">
+{% for error in Errors %}
+				<p>{{ error }}</p>
+{% endfor %}
+			</div>
+{% endif %}
+
+			<form method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">
+				<div class="formRow">
+					<label class="formLabel">Title:</label>
+					<input type="text" name="title" class="formInput" maxlength="255" value="" />
+				</div>
+
+				<div class="formRow">
+					<label class="formLabel">Body:</label>
+					<textarea name="description" class="formTextarea" rows="10" cols="50"></textarea>
+					<div class="formHint">You can use BBCode: [b]bold[/b], [i]italic[/i], [u]underline[/u], [url=http://...]link[/url], [img]url[/img], [quote]text[/quote], [code]text[/code]</div>
+				</div>
+
+				<div class="formActions">
+					<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">Cancel</a>
+					&nbsp;&nbsp;
+					<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('btnPost','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPostOver.gif')" onmouseout="iSwap('btnPost','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost.gif')">
+						<img id="btnPost" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost.gif" width="80" height="20" border="0" alt="Post Announcement" />
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<br clear="all" />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.
+	</div>
+{% endblock %}

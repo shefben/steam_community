@@ -1,0 +1,21 @@
+{% for Tab in PageTabs -%}
+{% if Tab.State %}
+			<div class="tab" id="{{ Tab.ID }}">
+{% if Tab.Bubble is defined and Tab.Bubble > 0 %}
+				<div class="inviteBubble1" id="inviteBubble">{{ Tab.Bubble }}</div>
+{% endif %}
+				<div class="tabOnL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeft.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOn">{{ Tab.Text }}</div>
+				<div class="tabOnR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRight.gif" width="2" height="2" border="0" /></div>
+			</div>
+{% else %}
+			<div class="tab" id="{{ Tab.ID }}">
+{% if Tab.Bubble is defined and Tab.Bubble > 0 %}
+				<div class="inviteBubble1" id="inviteBubble">{{ Tab.Bubble }}</div>
+{% endif %}
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ Tab.Link }}">{{ Tab.Text }}</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+{% endif %}
+{%- endfor %}

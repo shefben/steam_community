@@ -1,0 +1,31 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Manage Role: {{ AdminData.nickname|default(AdminData.UniqueUserName) }}</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/admins">&laquo; Back to Administrators</a></div>
+
+<div class="adminSection">
+	<form method="POST" action="{{ BasePath }}/admin/admin_roles?id={{ EditUserID }}" class="adminForm">
+		<div class="adminFormRow">
+			<label>Current Role</label>
+			<span style="color:#ccc;">
+				{% if AdminData.Role == 1 %}Super Admin{% elseif AdminData.Role == 2 %}Admin{% else %}Moderator{% endif %}
+			</span>
+		</div>
+
+		<div class="adminFormRow">
+			<label>New Role</label>
+			<select name="role" class="adminSelect">
+				<option value="3"{% if AdminData.Role == 3 %} selected{% endif %}>Moderator</option>
+				<option value="2"{% if AdminData.Role == 2 %} selected{% endif %}>Admin</option>
+				<option value="1"{% if AdminData.Role == 1 %} selected{% endif %}>Super Admin</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<button type="submit" class="adminBtn btnGreen">Update Role</button>
+			<a href="{{ BasePath }}/admin/admins" class="adminBtn">Cancel</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

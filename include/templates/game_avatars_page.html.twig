@@ -1,0 +1,53 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_ogg_avatar_preview.css" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<!-- top content -->
+<div id="BG_top">
+	<h2>Avatars</h2>
+	<h1>All Games</h1>
+</div>
+<!-- /top content -->
+<!-- main body -->
+<div id="main">
+<div id="mainBodySingle" style="padding-left:17px; padding-top:10px;">
+
+	<div class="formRow">
+		Click on any of the images below to make it your new profile avatar.
+		{% if IsLoggedIn %}
+			Or, <a href="{{ BasePath }}/profiles/{{ MySteamID }}/edit#avatar">upload your own image</a>.
+		{% endif %}
+	</div>
+
+	{% if GameGroups|length == 0 %}
+		<div class="formRow" style="padding-top:20px;">No game avatars are available at this time.</div>
+	{% else %}
+		{% for group in GameGroups %}
+			<div class="mainSectionHeader">{{ group.name }} <span class="underscoreColor">_</span></div>
+			<div class="avatarBlock">
+				<div class="avatarRow">
+					{% for avatar in group.avatars %}
+						<div class="oggAvatar">
+							<div class="mediumHolder_default">
+								<div class="avatarMedium">
+									<a href="{{ BasePath }}/games/{{ group.url }}/Avatar/Preview/{{ avatar.idx }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_medium.jpg" /></a>
+								</div>
+							</div>
+						</div>
+					{% endfor %}
+					<br clear="all" />
+				</div>
+				<div class="avatarViewAll"><a href="{{ BasePath }}/games/{{ group.url }}/Avatar/List">All avatars ({{ group.avatar_count }})</a></div>
+			</div>
+		{% endfor %}
+	{% endif %}
+
+</div>
+</div>
+{% endblock %}

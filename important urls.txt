@@ -1,0 +1,309 @@
+2007 style changes to lighter background on july 7th 2008
+
+
+/actions/GroupInvite?type=groupInvite&inviter=76561197985522057&invitee=76561198020244709&group=1755808
+
+actions/FavoriteGameModal?
+actions/InitializeSession?
+
+actions/AddFriendAjax/<steamid>
+results of addfriendajax:
+{"success":0}
+
+create group page:
+actions/GroupCreate/
+
+create groups after clicking continue:
+actions/GroupCreate?step=1&groupName=<groupname>&abbreviation=<abbreviated name>&groupLink=<group link url group name only>&bIsPublic=<boolean is public>
+
+create group step2 (aka edit profile page):
+actions/GroupCreate?step=2&groupName=<groupname>&abbreviation=<abbreviated name>&groupLink=<group link url group name only>&bIsPublic=<boolean is public>&x=<groupid?>
+
+group management edit profile:
+groups/<group url name only>/edit/profile
+
+2009? group management edit profile
+groups/<group url name only>/edit
+
+group management chat bans:
+groups/<group url name only>/chatBanManage
+
+group management profile settings:
+groups/<group url name only>/pemissionsEdit
+
+group manage members:
+groups/<group url name only>/membersManage
+
+user profile group page:
+id/<users steamid or url name>/groups/
+
+create group page:
+actions/GroupCreate/
+
+create groups after clicking continue (step 1):
+actions/GroupCreate?step=1&groupName=<groupname>&abbreviation=<abbreviated name>&groupLink=<group link>&bIsPublic=<boolean is public>
+
+create group / edit profile page ( step 2):
+actions/GroupCreate?step=2&groupName=<groupname>&abbreviation=<abbreviated name>&groupLink=<group link>&bIsPublic=<boolean is public>&x=<groupid?>
+
+group admin edit group profile
+groups/<group link>/edit
+or
+groups/<group link>/edit/profile
+
+group admin management chat bans:
+groups/<group link>/chatBanManage
+
+group admin edit permissions:
+groups/<group link>/pemissionsEdit
+or
+groups/<group link>/pemissions
+
+group admin edit settings:
+groups/<group link>/settings
+
+group admin manage members:
+groups/<group link>/membersManage
+or
+groups/<group link>/members/manage
+
+group admin create announcement:
+groups/<group link>/announcements/create
+
+group admin edit announcement:
+groups/<group link>/announcements/edit/<announcement GID>
+
+group admin delete announcement:
+groups/<group link>/announcements/delete/<announcement GID>
+
+group admin edit event:
+groups/<group link>/eventEdit?action=editEvent&eventID=<event GID>
+
+group admin delete event:
+groups/<group link>/eventEdit?action=deleteEvent&eventID=<event GID>
+
+group admin create event:
+groups/<group link>/eventEdit
+
+group admin choose player of the week:
+groups/<group link>/potwEdit
+
+view group profile:
+groups/<group link>
+
+view all announcements:
+groups/<group link>/announcements
+
+individual announcement:
+groups/<group link>/announcements/detail/<announcement GID>
+
+view all comments in group:
+groups/<group link>/allcomments
+
+view group history:
+groups/<group link>/history
+
+group rss:
+groups/<group link>/rss
+
+view group events:
+groups/<group link>/events
+
+view specific group event:
+groups/<group link>/events/<event GID>
+or
+groups/<group link>/events?eventID=<event GID>
+
+view group members:
+groups/<group link>/members
+
+view group members who are also your friends:
+groups/<group link>/members?friends=1
+or
+groups/<group link>/friendsingroup
+
+report user or group for abuse:
+actions/ReportAbuse/
+
+full site search:
+actions/Search
+
+join group:
+groups/<group link>?action=join&sessionID=<valid sessionID>
+
+
+!! important note about URLs below this line: if a user has not set a custom profile URL, the URL will not be id/<username>/ it will be profile/<steamid>/ !!
+
+user controlpanel (blotter view page)
+id/<username>/home
+
+user leave group:
+id/<user name>?action=leaveGroup&groupId=<group steamid>
+
+blotter view/history
+ud/<username>/blottter?p=<page>
+
+blotter edit
+id/<user name>/blotteredit
+
+view own history:
+id/<username>/myhistory
+
+view owned games (if no get vars appended to URL, it should display the recently played tab)
+id/<username>/games
+
+view all owned games
+id/<username>/games?tab=all
+
+view recently played games
+id/<username>/games?tab=recent
+
+manage friends:
+id/<username>/friends
+
+view all upcoming events use has access to:
+id/<username>/events
+
+view all upcoming events as rss
+id/<username>rss?type=events
+
+view specific game stats:
+profiles/<steamid>/stats/<game name>
+
+view friends gameplay stats:
+id/<username>/friendsthatplay/<appid>
+
+user invtes:
+id/<username>/?tab=invites
+or
+id/<username>/home/invites/
+
+view current groups you are part of:
+id/<username>/?tab=groups
+
+edit profile:
+id/<username>/edit
+
+edit profile settings (permissions):
+id/<username>/edit/settings
+
+edit profile groups:
+id/<username>/edit/groups
+
+report abuse:
+actions/ReportAbuse/
+
+browse available game avatars:
+actions/GameAvatars
+
+view official groups only:
+actions/GroupList?onlyPublic=1
+
+add a friend:
+actions/AddFriend/<steamid>
+
+Search for friend:
+actions/SearchFriends
+
+avatars url:
+public/images/avatars/
+
+invite friend to group:
+actions/GroupInvite?group=<groupid>&invitee=<steamid of user recieving invite>&inviter=<steamid of user sending invite>&type=groupinvite
+(i.e. ?group=1755808&invitee=76561198020244709&inviter=76561197985522057&type=groupinvite)
+
+invite friend to group (successfully sent):
+ids/<username>/?textMessage=inviteSucceeded
+
+block user:
+id/<username>/friends/blocked/?add=<steamid>
+
+groups in common:
+profile/<steamid>/groupsscommon
+
+friends in common:
+profile/<steamid>/friendscommon
+
+leave group
+id/<steamid or username>/home_process?sessionID=<sessionID>&action=leaveGroup&groupId=<group steamid>
+
+view users videos
+profiles/<steamid>/videos
+
+ajax view user news:
+id/<username>/ajaxgetusernews/?start=<unix stamp>
+
+view user content notifications:
+id/<username>/commentnotifications
+
+users inventory:
+id/<username>/inventory
+
+view user inventory as json:
+id/<username>/inventory/json
+
+view own inventory:
+my/inventory
+
+view user game achievements:
+id/<username>/stats/appid/<appid>/achievements
+or
+id/<username>/stats/<gamename>?tab=achievements
+
+view user screenshots:
+profiles/<steamid>/screenshots
+
+view individual screenshot:
+id/<username>/screenshot/<screenshot GID>
+
+link facebook account:
+actions/LinkMyFacebookProfile
+
+view users wishlist
+id/<username>/wishlist
+
+view user badges:
+id/<username>/badges
+
+view specific comment:
+id/<username>?tscn=<commentid aka unix timestamp?>
+
+retrieve user comments in json format:
+comment/Profile/render/<steamid>/-1/
+
+retrieve user name aliases in json format:
+id/<username>/ajaxaliases
+
+add friend via ajax:
+actions/AddFriendAjax/<steamid>
+
+invite user to group via ajax:
+id/<username>/ajaxgroupinvite
+
+view users workshop files:
+id/<username>/myworkshopfiles
+
+trade inventory:
+trade/<steamid>
+
+trade receipt:
+trade/<trade GID>/receipt
+
+recieving inventory gifts:
+/gifts
+
+ignore all invites (valid 'types': groups, friends) (valid actions: ignoreAll, accept, ignore, block):
+id/<username>/home_process?action=ignoreAll&type=groups&sessionID=<sessionID>
+
+
+other interesting actions:
+actions/InitializeSession
+actions/Account
+actions/FavoriteGameModal?
+actions/GroupList?p=3&onlyPublic=0&sortby=SortByMembers 
+actions/ValidateEmailAddress?
+actions/WhatIsVAC
+
+
+official game group list:
+actions/GroupList?sortby=SortByName&filter=ogg

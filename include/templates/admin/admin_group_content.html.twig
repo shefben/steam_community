@@ -1,0 +1,90 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Content: {{ GroupData.name }}</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/groups">&laquo; Back to Groups</a> |
+	<a href="{{ BasePath }}/admin/group_edit?id={{ GroupID }}">Edit Group</a> |
+	<a href="{{ BasePath }}/admin/group_members?id={{ GroupID }}">Members</a>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Announcements ({{ Announcements|length }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Title</th>
+			<th>Author</th>
+			<th>Published</th>
+			<th>Actions</th>
+		</tr>
+		{% for ann in Announcements %}
+		<tr id="content_{{ ann.UniqueID }}">
+			<td>{{ ann.UniqueID }}</td>
+			<td>{{ ann.Title }}</td>
+			<td>{{ ann.AuthorName|default('User #' ~ ann.PostedBy) }}</td>
+			<td>{{ ann.PublishDateTime }}</td>
+			<td>
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteContent({{ ann.UniqueID }}, 'announcement'); return false;">Delete</a>
+			</td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" style="text-align:center;color:#888;">No announcements.</td></tr>
+		{% endfor %}
+	</table>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Events ({{ Events|length }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Event Name</th>
+			<th>Type</th>
+			<th>Start</th>
+			<th>Creator</th>
+			<th>Actions</th>
+		</tr>
+		{% for event in Events %}
+		<tr id="content_{{ event.UniqueID }}">
+			<td>{{ event.UniqueID }}</td>
+			<td>{{ event.EventName }}</td>
+			<td>{{ event.EventType }}</td>
+			<td>{{ event.StartDateTime }}</td>
+			<td>{{ event.CreatorName|default('User #' ~ event.CreatedBy) }}</td>
+			<td>
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteContent({{ event.UniqueID }}, 'event'); return false;">Delete</a>
+			</td>
+		</tr>
+		{% else %}
+		<tr><td colspan="6" style="text-align:center;color:#888;">No events.</td></tr>
+		{% endfor %}
+	</table>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Comments ({{ GroupComments|length }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Author</th>
+			<th>Comment</th>
+			<th>Date</th>
+			<th>Actions</th>
+		</tr>
+		{% for c in GroupComments %}
+		<tr id="comment_{{ c.UniqueID }}">
+			<td>{{ c.UniqueID }}</td>
+			<td>{{ c.AuthorName|default('User #' ~ c.UserID) }}</td>
+			<td>{{ c.Comment|slice(0, 100) }}{% if c.Comment|length > 100 %}...{% endif %}</td>
+			<td>{{ c.Date }}</td>
+			<td>
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteComment({{ c.UniqueID }}, 'group'); return false;">Delete</a>
+			</td>
+		</tr>
+		{% else %}
+		<tr><td colspan="5" style="text-align:center;color:#888;">No comments.</td></tr>
+		{% endfor %}
+	</table>
+</div>
+{% endblock %}

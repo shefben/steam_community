@@ -1,0 +1,59 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Group Management</div>
+<div class="adminPageSubtitle">{{ TotalGroups }} total groups</div>
+
+<div class="adminToolbar">
+	<form method="GET" action="{{ BasePath }}/admin/groups" class="adminSearchBar">
+		<input type="text" name="search" value="{{ SearchQuery }}" placeholder="Search groups..." class="adminInput" />
+		<button type="submit" class="adminBtn">Search</button>
+	</form>
+</div>
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>Name</th>
+		<th>URL</th>
+		<th>Members</th>
+		<th>Created</th>
+		<th>Actions</th>
+	</tr>
+	<tbody id="adminGroupSearchResults">
+	{% for group in Groups %}
+	<tr>
+		<td>{{ group.UniqueID }}</td>
+		<td><a href="{{ BasePath }}/admin/group_edit?id={{ group.UniqueID }}">{{ group.name }}</a></td>
+		<td>{{ group.url|default('') }}</td>
+		<td>{{ group.member_count }}</td>
+		<td>{{ group.creationdate|default('') }}</td>
+		<td>
+			<a href="{{ BasePath }}/admin/group_edit?id={{ group.UniqueID }}" class="adminBtn btnSmall">Edit</a>
+			<a href="{{ BasePath }}/admin/group_members?id={{ group.UniqueID }}" class="adminBtn btnSmall">Members</a>
+			<a href="{{ BasePath }}/admin/group_content?id={{ group.UniqueID }}" class="adminBtn btnSmall">Content</a>
+			{% if IsSuperAdmin %}
+			<a href="{{ BasePath }}/admin/group_delete?id={{ group.UniqueID }}" class="adminBtn btnSmall btnRed">Delete</a>
+			{% endif %}
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="6" style="text-align:center;color:#888;">No groups found.</td></tr>
+	{% endfor %}
+	</tbody>
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}
+			<span class="active">{{ p.text|raw }}</span>
+		{% elseif p.url %}
+			<a href="{{ p.url }}">{{ p.text|raw }}</a>
+		{% else %}
+			<span>{{ p.text|raw }}</span>
+		{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

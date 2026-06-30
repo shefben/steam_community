@@ -1,0 +1,119 @@
+<!-- friends stats section -->
+			<div class="rightSectionHeader">Your friends' gameplay stats</div>
+
+{% if PreviewFriends|length > 0 and FriendsGameplayStats is defined and FriendsGameplayStats|length > 0 %}
+			<div class="rightStatsBlock">
+				<div class="statsItem">
+					<div class="statsItemName">Friend Avg</div>
+					(UNDEFINED AVERAGE) hrs past 2 weeks				</div>
+
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+				<div class="mostPlayedBlock" onMouseover="showFMPBlock(0, 1)" onMouseout="showFMPBlock(0, 0)">
+					<div id="fmpArrow0" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers0" class="mostPlayedPlayers" style="width:141px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User6"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User2"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User7"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/240/3c7eb54d85e0317d8474858537bd2a26b85a64fa.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>				<div class="mostPlayedBlock" onMouseover="showFMPBlock(1, 1)" onMouseout="showFMPBlock(1, 0)">
+					<div id="fmpArrow1" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers1" class="mostPlayedPlayers" style="width:47px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User7"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/9880/f653476b0da7a996e8c3dd35d1b31b6c8b79caed.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>				<div class="mostPlayedBlock" onMouseover="showFMPBlock(2, 1)" onMouseout="showFMPBlock(2, 0)">
+					<div id="fmpArrow2" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers2" class="mostPlayedPlayers" style="width:141px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User2"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User6"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User5"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/10/6b0312cda02f5f777efa2f3318c307ff9acafbb5.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>				<div class="mostPlayedBlock" onMouseover="showFMPBlock(3, 1)" onMouseout="showFMPBlock(3, 0)">
+					<div id="fmpArrow3" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers3" class="mostPlayedPlayers" style="width:47px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User7"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/440/e3f595a92552da3d664ad00277fad2107345f743.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>				<div class="mostPlayedBlock" onMouseover="showFMPBlock(4, 1)" onMouseout="showFMPBlock(4, 0)">
+					<div id="fmpArrow4" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers4" class="mostPlayedPlayers" style="width:47px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User6"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/17050/817f2b15026b4df5dcdf422ce7b95b69cd12b23c.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>				<div class="mostPlayedBlock" onMouseover="showFMPBlock(5, 1)" onMouseout="showFMPBlock(5, 0)">
+					<div id="fmpArrow5" class="flyoutArrowRight"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/flyoutArrowRight.gif" width="7" height="12" border="0" /></div>
+					<div id="fmpPlayers5" class="mostPlayedPlayers" style="width:47px">
+						<div class="friendBlockIcon floatRight">
+							<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/User6"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb.jpg" /></a></div></div>
+						</div>
+						<br clear="right" />
+					</div>
+					<div class="mostPlayedBlockIcon">
+						<div class="iconHolder_default"><div class="avatarIcon"><a href="http://store.steampowered.com/app/(UNDEFINED APPID)"><img src="{{ BasePath }}/steamcommunity/public/images/apps/4000/d9101cbeddcc4ff06c7fa1936c3f381b0bbf2e92.jpg" /></a></div></div>
+					</div>
+					<div class="nowrap">(EXAMPLE GAME)</div>
+					<span class="mostPlayedSmallText">(EXAMPLE) hrs</span><br />
+					<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/friendsthatplay/(UNDEFINED APPID)">View friends' activity</a>
+				</div>
+							</div>
+{% else %}
+			<div class="rightSectionHolder">
+			</div>
+{% endif %}
+			<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon2.gif" width="254" height="2" border="0" /></div>
+<!-- /friends stats section -->

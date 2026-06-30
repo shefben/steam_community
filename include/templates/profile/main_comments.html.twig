@@ -1,0 +1,41 @@
+			<div class="mainSectionHeader">Comments <span class="underscoreColor">_</span></div>
+{% if IsLoggedIn %}
+			<div class="commentNotes">
+				<form class="smallForm" id="commentEditForm" name="commentEditForm" method="POST" action="{{ BasePath }}/profiles/{{ ProfileSteamID }}/addcomment?t=1"><input type="hidden" id="formSubURL" name="subURL" value="../../id/user1/addcomment" /><input type="hidden" name="adding" value="1" />
+				<textarea onkeyup="checkCommentInput()" onpaste="checkCommentInput()" onfocus="clearCommentInput()" onblur="restoreCommentInput()" cols="70" rows="1" name="comment" id="commentInput">Post a comment here...</textarea>
+				<div id="commentSave" style="display:none">
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onMouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonPost2Over.gif')" onMouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif')">
+					<img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif" width="80" height="20" border="0" alt="Save" />
+				</button>
+				</div>
+				</form>
+			</div>
+{% else %}
+			<div class="commentNotes">You must be logged on to add comments.</div>
+{% endif %}
+				<br />
+{% if profile_comments|length > 0 %}
+{% for item in profile_comments %}
+					<div class="commentBlock">
+{% if MyUserID == item.author or MySteamID == ProfileSteamID %}
+						<div class="commentBlockControl"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/delcomment?commentid={{ item.commentid }}&t=1">Delete</a></div>
+{% else %}
+						<div class="commentBlockControl"></div>
+{% endif %}
+{% if item.status > 0 %}
+						<div class="commentAuthorAvatar"><div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}/"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg" /></a></div></div></div>
+{% else %}
+						<div class="commentAuthorAvatar"><div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}/"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg" /></a></div></div></div>
+{% endif %}
+						<div class="commentContentBlock">
+							<div class="commentByline"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}">{{ item.nickname }}</a> posted on {{item.date}}</div>
+							<div class="commentContent">
+								{{ item.comment }}															</div>
+							<div class="commentBreaker"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/darkGreyDot.gif" width="467" height="1" border="0" /></div>
+						</div>
+					</div>
+{% endfor %}
+			<div class="commentNotes"><a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/allcomments">View all {{ profile_totalcomments }} comments</a></div>
+{% else %}
+			<div class="commentNotes">There are no comments on this account.</div>
+{% endif %}

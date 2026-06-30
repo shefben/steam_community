@@ -1,0 +1,93 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_ogg_avatar_preview.css" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<!-- top content -->
+<div id="BG_top">
+	<h2>Avatar Preview</h2>
+	<h1>{{ GroupName }}</h1>
+</div>
+<!-- /top content -->
+<!-- main body -->
+<div id="main">
+<div id="mainBodySingle" style="padding-left:17px; padding-top:10px;">
+	<p class="returnLink"><a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/List">Back to avatar list</a></p>
+
+	{% if AvatarSaved %}
+		<div class="avatarSavedNotice">Your avatar has been updated.</div>
+	{% endif %}
+
+	{% if SelectedAvatar %}
+		<div class="formRow">
+			Below is a preview of how this avatar will look on your profile.
+			Click <strong>Set as my avatar</strong> to apply it, or <strong>Cancel</strong> to return to the avatar list.
+		</div>
+
+		<div id="avatarPreviewWrap">
+			<div class="avatarPreviewBlock">
+				<h3>New Avatar</h3>
+				<div style="padding-bottom:8px;">
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ SelectedAvatar.AvatarHash[:2] }}/{{ SelectedAvatar.AvatarHash }}_full.jpg" width="184" height="184" border="0" style="border:1px solid #4d4d4e;" />
+				</div>
+				<div>
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ SelectedAvatar.AvatarHash[:2] }}/{{ SelectedAvatar.AvatarHash }}_medium.jpg" width="64" height="64" border="0" style="border:1px solid #4d4d4e;margin-right:6px;" />
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ SelectedAvatar.AvatarHash[:2] }}/{{ SelectedAvatar.AvatarHash }}.jpg" width="32" height="32" border="0" style="border:1px solid #4d4d4e;" />
+				</div>
+			</div>
+
+			<div class="avatarPreviewProfile">
+				<div class="pAvatar">
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ SelectedAvatar.AvatarHash[:2] }}/{{ SelectedAvatar.AvatarHash }}_full.jpg" width="184" height="184" />
+				</div>
+				<div class="pInfo">
+					<h2>{{ MyNickname|default('Your Profile') }}</h2>
+					{% if MyRealName %}<div class="pNick">{{ MyRealName }}{% if MyCountry %} &nbsp;-&nbsp; {{ MyCountry }}{% endif %}</div>{% endif %}
+					{% if MyHeadline %}<div class="pSummary" style="margin-bottom:8px;font-style:italic;">{{ MyHeadline }}</div>{% endif %}
+					{% if MySummary %}
+						<div class="pSummary">{{ MySummary|nl2br }}</div>
+					{% else %}
+						<div class="pSummary" style="color:#898989;font-style:italic;">This is how the new avatar will appear next to your profile information.</div>
+					{% endif %}
+				</div>
+				<div style="clear:both;"></div>
+			</div>
+
+			<div style="clear:both;"></div>
+
+			{% if IsLoggedIn %}
+				<div class="avatarPreviewActions">
+					<form method="POST" action="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ AvatarIndex }}" style="display:inline;">
+						<input type="hidden" name="avatar_hash" value="{{ SelectedAvatar.AvatarHash }}" />
+						<input type="hidden" name="set_avatar" value="1" />
+						<button type="submit" class="saveButton">Set as my avatar</button>
+					</form>
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/List" class="cancelButton">Cancel</a>
+				</div>
+			{% else %}
+				<div class="avatarPreviewActions">
+					<a href="{{ BasePath }}/login.php" class="saveButton">Log in to set this avatar</a>
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/List" class="cancelButton">Cancel</a>
+				</div>
+			{% endif %}
+
+			<div class="avatarPreviewNav">
+				{% if AvatarIndex > 0 %}
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ AvatarIndex - 1 }}">&laquo; Previous</a>
+				{% endif %}
+				{% if AvatarIndex < TotalAvatars - 1 %}
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ AvatarIndex + 1 }}">Next &raquo;</a>
+				{% endif %}
+			</div>
+		</div>
+	{% else %}
+		<div class="formRow" style="padding-top:20px;">Avatar not found.</div>
+	{% endif %}
+</div>
+</div>
+{% endblock %}

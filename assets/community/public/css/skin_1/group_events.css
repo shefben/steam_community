@@ -1,0 +1,291 @@
+#mainBody {
+	width:958px;
+	margin:0;
+	padding:0;
+	background-image: url('../../../public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+}
+
+#mainContents {
+	background-image:url('../../../public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:946px;
+	min-width:946px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:21px;
+}
+
+#mainContents h2 {
+	padding-top:20px;
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #898989;
+}
+
+#mainContents h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-bottom:13px;
+}
+
+/* Calendar sidebar */
+#calendarSidebar {
+	float:right;
+	width:200px;
+	margin:0;
+	padding:0;
+	padding-top:60px;
+	padding-right:20px;
+}
+
+.calendarBox {
+	width:196px;
+	background-color:#1b1b1b;
+	border:1px solid #3a3a3a;
+	padding:4px;
+}
+
+.monthRow {
+	width:196px;
+	height:22px;
+	text-align:center;
+	padding-bottom:4px;
+	position:relative;
+}
+
+.monthNav {
+	position:absolute;
+	top:2px;
+}
+
+.monthBack {
+	left:4px;
+}
+
+.monthForward {
+	right:4px;
+}
+
+.monthName {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	color:#c1c1c1;
+	line-height:22px;
+}
+
+.calendarTable {
+	width:196px;
+	border-collapse:collapse;
+}
+
+.calendarTable td {
+	width:28px;
+	height:22px;
+	text-align:center;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	color:#8c8c8c;
+}
+
+.weekHead td {
+	font-weight:bold;
+	color:#959595;
+	border-bottom:1px solid #3a3a3a;
+	padding-bottom:2px;
+}
+
+.days td {
+	cursor:default;
+}
+
+.days td a {
+	color:#8c8c8c;
+	text-decoration:none;
+	display:block;
+	width:100%;
+	height:100%;
+	line-height:22px;
+}
+
+.days td a:hover {
+	background-color:#2a2a2a;
+	color:#ffffff;
+}
+
+.days td.otherMonth {
+	color:#4a4a4a;
+}
+
+.days td.isExpired {
+	color:#5a5a5a;
+}
+
+.days td.isExpired a {
+	color:#5a5a5a;
+}
+
+.days td.isCurrent {
+	background-color:#4a6a8a;
+}
+
+.days td.isCurrent a {
+	color:#ffffff;
+	font-weight:bold;
+}
+
+.days td.hasEvent {
+	background-color:#3a4a2a;
+}
+
+.days td.hasEvent a {
+	color:#8bc53f;
+	font-weight:bold;
+}
+
+.days td.hasEvent:hover,
+.days td.hasEvent a:hover {
+	background-color:#4a5a3a;
+}
+
+.days td.noRollover {
+}
+
+/* Events page content */
+.eventsPageHeader {
+	padding-bottom:10px;
+	font-size:11px;
+}
+
+.eventsPageContent {
+	width:700px;
+	padding-left:24px;
+}
+
+.eventCountSummary {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	color:#939393;
+	padding-bottom:8px;
+}
+
+.createEventLink {
+	padding-bottom:12px;
+	font-size:11px;
+}
+
+.noEventsMessage {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	color:#939393;
+	padding:8px 0;
+}
+
+#eventListing .eventBlock {
+	width:650px;
+}
+
+/* Create event form */
+.createFormContainer {
+	width:700px;
+	padding:12px 24px;
+}
+
+.formErrors {
+	background-color:#3a1a1a;
+	border:1px solid #6a2a2a;
+	padding:8px 12px;
+	margin-bottom:12px;
+	color:#e06050;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+}
+
+.formRow {
+	padding-bottom:12px;
+}
+
+.formLabel {
+	display:block;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	font-weight:bold;
+	color:#c1c1c1;
+	padding-bottom:4px;
+}
+
+.formInput {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:3px;
+	width:400px;
+}
+
+.formSelect {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:2px;
+}
+
+.formSelectSmall {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:1px;
+}
+
+.formTextarea {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:3px;
+	width:400px;
+	resize:vertical;
+}
+
+.formRadioGroup {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	color:#c1c1c1;
+}
+
+.formRadioLabel {
+	display:block;
+	padding:2px 0;
+}
+
+.timeFieldsRow {
+	padding:4px 0 4px 20px;
+}
+
+.formActions {
+	padding-top:8px;
+	font-size:11px;
+}
+
+.formHint {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:10px;
+	color:#666666;
+	padding-top:4px;
+}

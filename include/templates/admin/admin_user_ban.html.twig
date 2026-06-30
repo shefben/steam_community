@@ -1,0 +1,29 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Ban/Unban User #{{ EditUserID }}</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/user_edit?id={{ EditUserID }}">&laquo; Back to User</a></div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">User: {{ UserData.UniqueUserName }}</div>
+	<p style="color:#ccc;font-size:11px;">
+		Current status:
+		{% if UserData.IsBanned == 1 %}
+			<span class="adminBadge badgeRed">Banned</span>
+		{% else %}
+			<span class="adminBadge badgeGreen">Active</span>
+		{% endif %}
+	</p>
+
+	<form method="POST" action="{{ BasePath }}/admin/user_ban?id={{ EditUserID }}" style="margin-top:15px;">
+		{% if UserData.IsBanned == 1 %}
+			<input type="hidden" name="action" value="unban" />
+			<button type="submit" class="adminBtn btnGreen">Unban User</button>
+		{% else %}
+			<input type="hidden" name="action" value="ban" />
+			<button type="submit" class="adminBtn btnRed">Ban User</button>
+		{% endif %}
+		<a href="{{ BasePath }}/admin/user_edit?id={{ EditUserID }}" class="adminBtn">Cancel</a>
+	</form>
+</div>
+{% endblock %}

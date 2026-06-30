@@ -1,0 +1,78 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Audit Log</div>
+<div class="adminPageSubtitle">{{ TotalLogs }} total log entries | <a href="{{ BasePath }}/admin/audit_export?{{ 'admin_id=' ~ FilterAdmin ~ '&action_type=' ~ FilterAction ~ '&target_type=' ~ FilterTarget ~ '&date_from=' ~ FilterDateFrom ~ '&date_to=' ~ FilterDateTo }}">Export CSV</a></div>
+
+<div class="adminSection">
+	<form method="GET" action="{{ BasePath }}/admin/audit_log" class="adminFilters">
+		<label>Admin:</label>
+		<select name="admin_id" class="adminSelect">
+			<option value="0">All</option>
+			{% for admin in AdminList %}
+				<option value="{{ admin.AdminUserID }}"{% if FilterAdmin == admin.AdminUserID %} selected{% endif %}>{{ admin.nickname|default('User #' ~ admin.AdminUserID) }}</option>
+			{% endfor %}
+		</select>
+
+		<label>Action:</label>
+		<select name="action_type" class="adminSelect">
+			<option value="">All</option>
+			{% for atype in ActionTypes %}
+				<option value="{{ atype }}"{% if FilterAction == atype %} selected{% endif %}>{{ atype }}</option>
+			{% endfor %}
+		</select>
+
+		<label>Target:</label>
+		<select name="target_type" class="adminSelect">
+			<option value="">All</option>
+			<option value="user"{% if FilterTarget == 'user' %} selected{% endif %}>User</option>
+			<option value="group"{% if FilterTarget == 'group' %} selected{% endif %}>Group</option>
+			<option value="setting"{% if FilterTarget == 'setting' %} selected{% endif %}>Setting</option>
+			<option value="theme"{% if FilterTarget == 'theme' %} selected{% endif %}>Theme</option>
+			<option value="report"{% if FilterTarget == 'report' %} selected{% endif %}>Report</option>
+		</select>
+
+		<label>From:</label>
+		<input type="date" name="date_from" value="{{ FilterDateFrom }}" class="adminInput" />
+
+		<label>To:</label>
+		<input type="date" name="date_to" value="{{ FilterDateTo }}" class="adminInput" />
+
+		<button type="submit" class="adminBtn">Filter</button>
+		<a href="{{ BasePath }}/admin/audit_log" class="adminBtn">Reset</a>
+	</form>
+</div>
+
+<table class="adminTable adminLogTable">
+	<tr>
+		<th>ID</th>
+		<th>Admin</th>
+		<th>Action</th>
+		<th>Target</th>
+		<th>Details</th>
+		<th>IP</th>
+		<th>Date</th>
+	</tr>
+	{% for log in Logs %}
+	<tr>
+		<td>{{ log.UniqueID }}</td>
+		<td>{{ log.AdminName|default('User #' ~ log.AdminUserID) }}</td>
+		<td><span class="adminLogAction">{{ log.ActionType }}</span></td>
+		<td>{{ log.TargetType|default('') }}{% if log.TargetID %} #{{ log.TargetID }}{% endif %}</td>
+		<td>{{ log.Details|default('')|slice(0, 100) }}</td>
+		<td style="font-family:monospace;font-size:10px;">{{ log.IPAddress|default('') }}</td>
+		<td class="adminLogDate">{{ log.CreatedAt }}</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="7" style="text-align:center;color:#888;">No log entries found.</td></tr>
+	{% endfor %}
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}<span class="active">{{ p.text|raw }}</span>{% elseif p.url %}<a href="{{ p.url }}">{{ p.text|raw }}</a>{% else %}<span>{{ p.text|raw }}</span>{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

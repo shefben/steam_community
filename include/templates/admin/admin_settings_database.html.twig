@@ -1,0 +1,45 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Database Configuration</div>
+<div class="adminPageSubtitle">Read-only database information</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Connection</div>
+	<table class="adminTable">
+		<tr><td style="width:150px;color:#888;">Host</td><td>{{ DBHost }}</td></tr>
+		<tr><td style="color:#888;">Database</td><td>{{ DBName }}</td></tr>
+		<tr><td style="color:#888;">Username</td><td>{{ DBUser }}</td></tr>
+		<tr><td style="color:#888;">Password</td><td>{{ DBPass }}</td></tr>
+		<tr><td style="color:#888;">MySQL Version</td><td>{{ MySQLVersion }}</td></tr>
+		<tr><td style="color:#888;">Total DB Size</td><td>{{ TotalDBSize }}</td></tr>
+		<tr><td style="color:#888;">Table Count</td><td>{{ TableCount }}</td></tr>
+	</table>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Tables</div>
+	<table class="adminTable">
+		<tr>
+			<th>Table</th>
+			<th>Engine</th>
+			<th>Rows</th>
+			<th>Data Size</th>
+			<th>Index Size</th>
+			<th>Total</th>
+			<th>Collation</th>
+		</tr>
+		{% for table in Tables %}
+		<tr>
+			<td style="font-family:monospace;">{{ table.Name }}</td>
+			<td>{{ table.Engine }}</td>
+			<td>{{ table.Rows }}</td>
+			<td>{{ table.DataLength }}</td>
+			<td>{{ table.IndexLength }}</td>
+			<td>{{ table.TotalSize }}</td>
+			<td>{{ table.Collation }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endblock %}

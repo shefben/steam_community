@@ -1,0 +1,154 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Dashboard</div>
+<div class="adminPageSubtitle">Overview of your Steam Community server</div>
+
+<div class="adminStatsGrid">
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalUsers }}</div>
+		<div class="adminStatLabel">Total Users</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.OnlineUsers }}</div>
+		<div class="adminStatLabel">Online Now</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalGroups }}</div>
+		<div class="adminStatLabel">Groups</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalComments }}</div>
+		<div class="adminStatLabel">Comments</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalAnnouncements }}</div>
+		<div class="adminStatLabel">Announcements</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalEvents }}</div>
+		<div class="adminStatLabel">Events</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.TotalBanned }}</div>
+		<div class="adminStatLabel">Banned Users</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Quick Actions</div>
+	<div class="adminQuickActions">
+		<a href="{{ BasePath }}/admin/users" class="adminQuickAction">Search Users</a>
+		<a href="{{ BasePath }}/admin/groups" class="adminQuickAction">Search Groups</a>
+		<a href="{{ BasePath }}/admin/comments" class="adminQuickAction">Comment Queue</a>
+		<a href="{{ BasePath }}/admin/audit_log" class="adminQuickAction">View Audit Log</a>
+		<a href="{{ BasePath }}/admin/settings" class="adminQuickAction">Site Settings</a>
+		<a href="{{ BasePath }}/admin/themes" class="adminQuickAction">Manage Themes</a>
+		<a href="{{ BasePath }}/admin/ip_logging" class="adminQuickAction">IP Log</a>
+		<a href="{{ BasePath }}/admin/maintenance_scheduler" class="adminQuickAction">Maintenance</a>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">System Health</div>
+	<div class="adminHealthGrid">
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">Database</div>
+			<div class="adminHealthValue {% if Health.DBStatus %}adminHealthOk{% else %}adminHealthBad{% endif %}">
+				{% if Health.DBStatus %}Connected{% else %}Disconnected{% endif %}
+			</div>
+		</div>
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">PHP Version</div>
+			<div class="adminHealthValue">{{ Health.PHPVersion }}</div>
+		</div>
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">Avatar Storage</div>
+			<div class="adminHealthValue">{{ Health.AvatarDiskUsage }}</div>
+		</div>
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">DB Host</div>
+			<div class="adminHealthValue">{{ Health.DBHost }}</div>
+		</div>
+	</div>
+</div>
+
+{% if Widgets|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Widgets <a href="{{ BasePath }}/admin/widgets" style="font-size:10px;font-weight:normal;margin-left:8px;">Manage</a></div>
+	<div class="adminStatsGrid">
+		{% for widget in Widgets %}
+			{% if widget.WidgetType == 'counter' and widget.data|length > 0 %}
+			<div class="adminStatBox">
+				<div class="adminStatNumber">{{ widget.data[0].value|default(0) }}</div>
+				<div class="adminStatLabel">{{ widget.WidgetTitle }}</div>
+			</div>
+			{% endif %}
+		{% endfor %}
+	</div>
+
+	{% for widget in Widgets %}
+		{% if widget.WidgetType == 'table' and widget.data|length > 0 %}
+		<div style="margin-bottom:12px;">
+			<div style="color:#93b1bf;font-size:11px;font-weight:bold;margin-bottom:5px;">{{ widget.WidgetTitle }}</div>
+			<table class="adminTable adminLogTable">
+				{% for row in widget.data %}
+				<tr>
+					<td>{{ row.label|default('') }}</td>
+					<td style="text-align:right;font-weight:bold;color:#8cc53c;">{{ row.value|default('') }}</td>
+				</tr>
+				{% endfor %}
+			</table>
+		</div>
+		{% elseif widget.WidgetType == 'list' and widget.data|length > 0 %}
+		<div style="margin-bottom:12px;">
+			<div style="color:#93b1bf;font-size:11px;font-weight:bold;margin-bottom:5px;">{{ widget.WidgetTitle }}</div>
+			{% for row in widget.data %}
+			<div style="padding:3px 0;font-size:11px;color:#ccc;border-bottom:1px solid #333;">
+				{{ row.label|default('') }} <span style="color:#888;font-size:10px;">{{ row.subtitle|default('') }}</span>
+			</div>
+			{% endfor %}
+		</div>
+		{% elseif widget.WidgetType == 'custom' and widget.data|length > 0 %}
+		<div style="margin-bottom:12px;">
+			<div style="color:#93b1bf;font-size:11px;font-weight:bold;margin-bottom:5px;">{{ widget.WidgetTitle }}</div>
+			<table class="adminTable adminLogTable">
+				{% for row in widget.data %}
+				<tr>
+					<td>{{ row.label|default('') }}</td>
+					<td style="text-align:right;color:#ccc;">{{ row.value|default('') }}</td>
+				</tr>
+				{% endfor %}
+			</table>
+		</div>
+		{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Recent Admin Actions</div>
+	{% if RecentActions|length > 0 %}
+	<table class="adminTable adminLogTable">
+		<tr>
+			<th>Admin</th>
+			<th>Action</th>
+			<th>Target</th>
+			<th>Details</th>
+			<th>Date</th>
+		</tr>
+		{% for action in RecentActions %}
+		<tr>
+			<td>{{ action.AdminName|default('Unknown') }}</td>
+			<td><span class="adminLogAction">{{ action.ActionType }}</span></td>
+			<td>{{ action.TargetType|default('') }}{% if action.TargetID %} #{{ action.TargetID }}{% endif %}</td>
+			<td>{{ action.Details|default('')|slice(0, 80) }}</td>
+			<td class="adminLogDate">{{ action.CreatedAt }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}
+	<p style="color:#888;font-size:11px;">No recent admin actions.</p>
+	{% endif %}
+</div>
+{% endblock %}

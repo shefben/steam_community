@@ -1,0 +1,104 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_edit.css?v=1188492278" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_edit_functions.js?v=3"></script>
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/modal.js?v=1837892742"></script>
+<script language="javascript">
+var baseEditUrl = "{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}";
+var favoriteGameModal_iframe_base = "{{ BasePath }}/actions/FavoriteGameModal?sId={{ ProfileSteamID }}&skin_id=1&favorite=";
+var favoriteGameModal_iframe_src = favoriteGameModal_iframe_base + "";
+var inClient = true;
+var BASE_URL = "{{ BasePath }}/";
+var THIS_URL = "{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit";
+var forcePrimarySaveButton = 0;
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+		<h2>Edit Profile</h2>
+		<h1 id="headerPersonaName">{{ profile_username }}</h1>
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+{% if TotalUserGroups == 0 %}
+		<div class="formRow">&nbsp;&nbsp;You do not belong to any groups.
+
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+
+
+		</div>
+		<br clear="both" />
+		<br />
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<a class="linkStandard" href="{{ BasePath }}/actions/GroupList?onlyPublic=1">Browse Public groups to join</a>
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+		<br clear="both" />
+{% else %}
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Your primary group</span> is the one that will display most prominently on your profile page</div>
+			<div class="formRowFields" style="display:inline-block;">
+				<select name="group" id="primaryGroup" class="dynInput" style="">
+{% for group in UserGroups %}
+					<option value="{{ group.UniqueID }}"{% if group.UniqueID == PrimaryGroupID %} selected{% endif %}>{{ group.name }}</option>
+{% endfor %}
+				</select>
+				<input type="button" id="save_primaryGroup" value="Save" class="dynSave" style="visibility:hidden;" />
+			</div>
+
+
+			<div class="formRowTitle">Primary Group:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<div id="primaryGroupAvatar">
+					<div class="avatarHolder_default"><div class="avatarFull"><img id="primaryGroupAvatarImage" src="{{ PrimaryGroupAvatarPath }}" /></div></div>
+				</div>
+{% if PrimaryGroupData %}
+				<span id="groupLink"><a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroupData.url }}">Visit {{ PrimaryGroupData.name }}'s profile</a></span><br />
+{% else %}
+				<span id="groupLink"></span><br />
+{% endif %}
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+		<br clear="both" />
+		<br />
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<a class="linkStandard" href="{{ BasePath }}/actions/GroupList?onlyPublic=1">Browse Public groups to join</a>
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+		<br clear="both" />
+{% endif %}
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

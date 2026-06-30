@@ -1,0 +1,69 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_events.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript" type="text/javascript" src="{{ BasePath }}/public/javascript/comment_functions.js"></script>
+{% endblock %}
+
+{% block main %}
+<div id="BG_top">
+	<div id="bgTopContents">
+		<div id="topGroupAvatar">
+			<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ GroupMediumAvatar }}" /></a></div></div>
+		</div>
+		<h2>Events</h2>
+		<h1><a id="topNameLink" href="{{ BasePath }}/groups/{{ GroupUrl }}">{{ GroupName }}</a></h1>
+	</div>
+</div>
+<div id="BG_bottom" class="clearfix">
+
+	<div id="mainContents">
+		<div id="rightContents">
+		</div>
+
+		<div id="options">
+		<a href="{{ BasePath }}/groups/{{ GroupUrl }}/events">Group event list</a>
+		</div>
+
+		<div id="eventsExpanded">
+			<div class="fullEventBlock">
+				<div class="eventLogo">
+					<div class="gameLogoHolder_default"><div class="gameLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/eventImg_{{ Event.EventType }}.jpg" /></div></div>
+				</div>
+				<div class="eventContent">
+					<div class="headlineLink headline">{{ Event.EventName }}</div>
+					<p><span class="hiliteTextRed">{{ Event.dateText }}</span></p>
+					<p>{{ Event.Description }}</p>
+					<p class="eventSmallText">Event type: {{ Event.EventType }}</p>
+					<p class="eventSmallText">Posted by: {{ Event.AuthorName }}</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="674" height="1" border="0" /></div>
+
+		<br clear="all" />
+
+{% if IsGroupAdmin %}
+		<div style="padding: 5px 0;">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/eventEdit?action=editEvent&eventID={{ Event.UniqueID }}">Edit this event</a>
+			&nbsp;&nbsp;|&nbsp;&nbsp;
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/eventEdit?action=deleteEvent&eventID={{ Event.UniqueID }}" onclick="return confirm('Are you sure you want to delete this event?');">Delete this event</a>
+		</div>
+{% endif %}
+
+	</div>
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

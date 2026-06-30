@@ -1,0 +1,31 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Delete Group: {{ GroupData.name }}</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/groups">&laquo; Back to Groups</a></div>
+
+{% if Error is defined %}
+<div id="adminNotification" class="notifError">{{ Error }}</div>
+{% endif %}
+
+<div class="adminSection" style="border: 2px solid #c53c3c; padding: 20px;">
+	<div class="adminSectionTitle" style="color:#c53c3c;">Warning: This action is permanent!</div>
+	<p style="color:#ccc;font-size:11px;margin:10px 0;">
+		You are about to delete the group <strong>"{{ GroupData.name }}"</strong> (ID: {{ GroupID }}).<br />
+		This will permanently remove:
+	</p>
+	<ul style="color:#ccc;font-size:11px;margin:10px 0 15px 20px;">
+		<li>The group itself</li>
+		<li>All group members</li>
+		<li>All group comments</li>
+		<li>All group announcements</li>
+		<li>All group events</li>
+	</ul>
+
+	<form method="POST" action="{{ BasePath }}/admin/group_delete?id={{ GroupID }}">
+		<input type="hidden" name="confirm_delete" value="1" />
+		<button type="submit" class="adminBtn btnRed">Yes, Delete This Group</button>
+		<a href="{{ BasePath }}/admin/groups" class="adminBtn">Cancel</a>
+	</form>
+</div>
+{% endblock %}

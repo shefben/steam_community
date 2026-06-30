@@ -1,0 +1,125 @@
+  
+
+#BG_top {
+	background-image:url('https://web.archive.org/web/20071014161616im_/http://steamcommunity.com/public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:820px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('https://web.archive.org/web/20071014161616im_/http://steamcommunity.com/public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	width:820px;
+	text-align:left;
+}
+#BG_top h2 {
+	padding-top:55px;
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	color: #898989;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	line-height:1em;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:5px;
+	padding-bottom:13px;
+}
+#mainContents {
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:24px;
+}
+
+h2 {
+	color:#89ADBA;
+	font-size:11px;
+	font-weight:bolder;
+}
+
+.pageLinks {
+	float:right;
+	margin-right:8px;
+	padding-top:2px;
+	font-family:Tahoma, Verdana, Helvetica, sans-serif;
+	font-size:10px;
+	color:#e1e1e1;
+	font-weight:bold;
+}
+
+.pageLinks a, .pageLinks a:visited, .pageLinks a:active {
+	color:#6f9fc8;
+	font-weight:normal;
+}
+
+#memberList {
+	margin:0;
+	padding:0;
+	margin-left:26px;
+}
+
+#bottomLinks {
+	position:relative;
+	width:766px;
+	margin:0;
+	padding:0;
+	margin-left:23px;
+	border:solid #252525 4px;
+}
+
+#bottomRightLinks {
+	float:right;
+}
+
+.friendBlock_offline,.friendBlock_online,.friendBlock_in-game {
+	float:left;
+	width:244px;
+	height:40px;
+	padding:0;
+	margin:0;
+	padding-left:4px;
+	padding-top:4px;
+	padding-bottom:4px;
+	margin-bottom:4px;
+	background-image:url('https://web.archive.org/web/20071014161616im_/http://steamcommunity.com/public/images/skin_1/playerBlockBG.gif');
+	font-size:10px;
+	margin-right:8px;
+}
+
+.friendBlock_offline:hover,.friendBlock_online:hover,.friendBlock_in-game:hover {
+	background-image:url('https://web.archive.org/web/20071014161616im_/http://steamcommunity.com/public/images/skin_1/playerBlockBG_over.gif');
+	cursor:pointer;
+}
+
+/*
+     FILE ARCHIVED ON 16:16:16 Oct 14, 2007 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:10:41 Feb 11, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.948
+  exclusion.robots: 0.031
+  exclusion.robots.policy: 0.013
+  esindex: 0.015
+  cdx.remote: 18.445
+  LoadShardBlock: 182.358 (3)
+  PetaboxLoader3.datanode: 184.701 (4)
+  PetaboxLoader3.resolve: 330.607 (3)
+  load_resource: 355.587
+*/

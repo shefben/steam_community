@@ -1,0 +1,28 @@
+			<div class="rightSectionHeader">Gameplay Stats</div>
+			<div class="rightStatsBlock">
+				<div class="statsItem">
+					<div class="statsItemName">Member since:</div>
+					{{ profile_creationdate }}</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+
+				<div class="statsItem">
+					<div class="statsItemName">Steam Rating:</div>
+					{{ profile_steamrating }}</div>
+{% if IsVacBanned %}
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+
+				<div class="statsItem">
+					<div class="statsItemName">VAC status:</div>
+					<span class="vacText">banned</span>
+					<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+					<a class="linkStandard" href="{{ BasePath }}/actions/WhatIsVAC">what's this?</a>
+				</div>
+{% endif %}
+{% if never %}
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+				<div class="statsItem">
+					<div id="moreGamesLink"><p><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/games">View all 19 games</a></p></div>
+				</div>
+{% endif  %}
+			</div>
+			<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon2.gif" width="254" height="2" border="0" /></div>

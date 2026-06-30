@@ -1,0 +1,106 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_announcements.css?v=3" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript">
+function toggleAnnouncementBody(id) {
+	var body = document.getElementById('abody_' + id);
+	var icon = document.getElementById('atoggleicon_' + id);
+	if (body.style.display == 'none') {
+		body.style.display = 'block';
+		icon.src = '{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExpand.gif';
+		icon.alt = 'collapse';
+	} else {
+		body.style.display = 'none';
+		icon.src = '{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconCollapse.gif';
+		icon.alt = 'expand';
+	}
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents">
+		<div id="rightContents">
+			<img src="{{ BasePath }}/public/images/trans.gif" width="254" height="1" border="0" />
+		</div>
+
+		<h2>Announcements</h2>
+		<h1>{{ GroupName }}</h1>
+
+{% if IsGroupAdmin %}
+		<div class="createAnnouncementLink">
+			<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post a new announcement</a>
+		</div>
+{% endif %}
+
+{% if TotalAnnouncements > 0 %}
+		<div class="announcementsPaging">
+			<span class="announcementsPagingLeft">
+				Showing {{ ShowFrom }} to {{ ShowTo }} of {{ TotalAnnouncements }} post{{ TotalAnnouncements != 1 ? 's' : '' }}
+			</span>
+			<span class="announcementsPagingRight">
+{% for pg in PaginationPages %}
+{% if pg.isCurrent %}
+				{{ pg.number }}
+{% else %}
+				<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements?P={{ pg.number }}">{{ pg.number }}</a>
+{% endif %}
+{% endfor %}
+			</span>
+		</div>
+
+		<div id="announcementsContainer">
+{% for ann in Announcements %}
+			<div class="announcement">
+				<span class="announcementEdit">
+					&nbsp;
+				</span>
+				<span class="headline">
+					<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}">{{ ann.Title }}</a>
+					<a href="javascript:toggleAnnouncementBody('{{ ann.UniqueID }}')"><img alt="{{ ann.IsExpanded ? 'collapse' : 'expand' }}" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/{{ ann.IsExpanded ? 'iconExpand.gif' : 'iconCollapse.gif' }}" border="0" id="atoggleicon_{{ ann.UniqueID }}" class="announcementToggleIcon" /></a>
+				</span>
+				<div class="byline">posted by <a href="{{ BasePath }}/profiles/{{ ann.AuthorSteamID }}">{{ ann.AuthorName }}</a> @ {{ ann.dateText }}</div>
+				<div class="bodytext" id="abody_{{ ann.UniqueID }}" style="display:{{ ann.IsExpanded ? 'block' : 'none' }}">
+					{{ ann.BodyTruncated }}{% if ann.NeedsMore %}&nbsp;<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}">More</a>{% endif %}
+				</div>
+			</div>
+{% endfor %}
+		</div>
+
+		<div class="announcementsPaging">
+			<span class="announcementsPagingLeft">
+				Showing {{ ShowFrom }} to {{ ShowTo }} of {{ TotalAnnouncements }} post{{ TotalAnnouncements != 1 ? 's' : '' }}
+			</span>
+			<span class="announcementsPagingRight">
+{% for pg in PaginationPages %}
+{% if pg.isCurrent %}
+				{{ pg.number }}
+{% else %}
+				<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements?P={{ pg.number }}">{{ pg.number }}</a>
+{% endif %}
+{% endfor %}
+			</span>
+		</div>
+{% else %}
+		<div class="noAnnouncements">
+			{{ GroupName }} has no announcements at this time.
+		</div>
+{% endif %}
+
+	<br />
+
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

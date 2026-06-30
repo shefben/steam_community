@@ -1,0 +1,291 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_home.css?v=1384827241" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_edit.css?v=1188492278" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status -->
+			<div id="profileStatus">Profile Status: <a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/settings">Public</a></div>
+<!-- actions section -->
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+
+<!-- stats section -->
+{% include '/profile/sidebar_stats.html.twig' %}
+<!-- /stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Control Panel</h2>
+		<h1>{{ profile_username }}</h1>
+
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+		<!-- Blotter section -->
+		<div class="mainSectionHeader">Blotter Settings</div>
+		<p class="sectionText">
+			<b><a class="linkAction" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/blotteredit">Blotter Settings</a></b>
+			<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/home">View all recent</a>
+			<span class="infoBreak2">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkAction" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/home">My history</a>
+			<br>
+		</p>
+
+		<form method="post" action="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/blotteredit/save" class="smallForm">
+			<div class="blotterBlock blotterBlockWithDate"></div>
+
+			<div class="blotterBlock" style="width: 472px; margin-left: 101px;">
+
+				<div class="blotterDesc">
+
+					<div class="mainSectionHeader">A player from my friends list:</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Adds a new friend</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="friendadded" value="1"{% if Settings.friendadded == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="friendadded" value="0"{% if Settings.friendadded == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Unlocks an achievement</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="achievementunlocked" value="1"{% if Settings.achievementunlocked == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="achievementunlocked" value="0"{% if Settings.achievementunlocked == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Gets or pre-purchases a new game</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="receivednewgame" value="1"{% if Settings.receivednewgame == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="receivednewgame" value="0"{% if Settings.receivednewgame == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Joins a new group</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="joinedgroup" value="1"{% if Settings.joinedgroup == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="joinedgroup" value="0"{% if Settings.joinedgroup == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Creates a new group</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="createsgroup" value="1"{% if Settings.createsgroup == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="createsgroup" value="0"{% if Settings.createsgroup == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Adds a game to his or her wishlist</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="addedgametowishlist" value="1"{% if Settings.addedgametowishlist == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="addedgametowishlist" value="0"{% if Settings.addedgametowishlist == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Reviewed a game</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="recommendedgame" value="1"{% if Settings.recommendedgame == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="recommendedgame" value="0"{% if Settings.recommendedgame == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Uploads a screenshot</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="screenshotpublished" value="1"{% if Settings.screenshotpublished == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="screenshotpublished" value="0"{% if Settings.screenshotpublished == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Adds a video</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="videopublished" value="1"{% if Settings.videopublished == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="videopublished" value="0"{% if Settings.videopublished == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Favorites an item</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="filefavorited" value="1"{% if Settings.filefavorited == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="filefavorited" value="0"{% if Settings.filefavorited == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<br>
+
+					<div class="mainSectionHeader">A group I belong to:</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Posts an announcement</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="postedannouncement" value="1"{% if Settings.postedannouncement == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="postedannouncement" value="0"{% if Settings.postedannouncement == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Schedules an event</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="scheduledevent" value="1"{% if Settings.scheduledevent == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="scheduledevent" value="0"{% if Settings.scheduledevent == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Selects a new Player of the Week</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="selectednewpotw" value="1"{% if Settings.selectednewpotw == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="selectednewpotw" value="0"{% if Settings.selectednewpotw == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Promotes a member to admin</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="promotednewadmin" value="1"{% if Settings.promotednewadmin == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="promotednewadmin" value="0"{% if Settings.promotednewadmin == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Has a comment added</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="receivesgroupcomment" value="1"{% if Settings.receivesgroupcomment == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="receivesgroupcomment" value="0"{% if Settings.receivesgroupcomment == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<br>
+
+					<div class="mainSectionHeader">Workshop items I'm interested in:</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Greenlight item posts an announcement</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="greenlightannouncement" value="1"{% if Settings.greenlightannouncement == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="greenlightannouncement" value="0"{% if Settings.greenlightannouncement == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Workshop item posts an announcement</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="workshopannouncement" value="1"{% if Settings.workshopannouncement == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="workshopannouncement" value="0"{% if Settings.workshopannouncement == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<br>
+
+					<div class="mainSectionHeader">When a user I follow:</div>
+
+					<div class="groupBlock" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">Creates an item</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="followingpublishedugc" value="1"{% if Settings.followingpublishedugc == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="followingpublishedugc" value="0"{% if Settings.followingpublishedugc == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<br>
+
+					<div class="mainSectionHeader">When I am:</div>
+
+					<div class="groupBlockHi" style="width:475px;height:auto;">
+						<div style="float:left;width:275px;color:#8c8c8c;">In someone's screenshot</div>
+						<div style="float:right;width:190px;text-align:right;white-space:nowrap;">
+							<label style="cursor:pointer;">Show <input class="inputRadio" type="radio" name="taggedinscreenshot" value="1"{% if Settings.taggedinscreenshot == 1 %} checked{% endif %}></label>
+							&nbsp;&nbsp;
+							<label style="cursor:pointer;">Hide <input class="inputRadio" type="radio" name="taggedinscreenshot" value="0"{% if Settings.taggedinscreenshot == 0 %} checked{% endif %}></label>
+						</div>
+						<div style="clear:both;"></div>
+					</div>
+
+					<br>
+
+					<div style="float:right;">
+						<a class="btn_grey_white_innerfade btn_medium" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/home"><span>Cancel</span></a>
+						&nbsp;
+						<button type="submit" class="btn_green_white_innerfade btn_medium"><span>Save Changes</span></button>
+					</div>
+					<div style="clear: both;"></div>
+
+				</div>
+			</div>
+
+			<div class="blotterVbreak">&nbsp;</div>
+		</form>
+		<!-- /Blotter section -->
+
+		<br clear="all">
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0"></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+		Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.
+	</div>
+{% endblock %}

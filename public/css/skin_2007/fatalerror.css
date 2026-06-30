@@ -1,0 +1,95 @@
+
+#BG_top {
+	background-image:url('https://web.archive.org/web/20071014160916im_/http://steamcommunity.com/public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:820px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('https://web.archive.org/web/20071014160916im_/http://steamcommunity.com/public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	height:300px;
+	width:820px;
+}
+
+#mainContents {
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:50px;
+}
+
+#mainContents h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 24px;
+	color: #898989;
+}
+#message {
+	text-align: left;
+	padding-left: 106px;
+	padding-right:50px;
+	
+}
+#message h1 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	padding-top: 20px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 18px;
+	line-height:0.5em;
+	color: #e1e1e1;
+}
+p.sectionText {
+	color: #8c8c8c;
+	font-size: 12px;
+	margin:0;
+	padding:0;
+	padding-top:12px;
+	margin-bottom:12px;
+}
+a.linkBlue,a.linkBlue:hover,a.linkBlue:active,a.linkBlue:visited {
+	font-size: 12px;
+	color: #6f9fc8;
+}
+
+a.linkBlue:hover {
+}
+
+h3 {
+	margin:0;
+	padding:0;
+	font-size:12px;
+	font-family:tahoma, helvetica, verdana, sans-serif;
+	font-weight:bold;
+	color:#bebebe;
+}
+
+
+/*
+     FILE ARCHIVED ON 16:09:16 Oct 14, 2007 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:10:35 Feb 11, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.719
+  exclusion.robots: 0.025
+  exclusion.robots.policy: 0.012
+  esindex: 0.014
+  cdx.remote: 27.908
+  LoadShardBlock: 199.08 (3)
+  PetaboxLoader3.resolve: 193.219 (4)
+  PetaboxLoader3.datanode: 191.181 (4)
+  load_resource: 195.31
+*/

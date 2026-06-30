@@ -1,0 +1,56 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_friends_list.css?v=2875098782" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Friends</h2>
+		<h1>{{ profile_nickname }}</h1>
+{% endblock %}
+
+{% block main %}
+	<div id="bottomLinks">
+		<a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/">Return to {{ profile_nickname }}'s profile</a><br />
+	</div>
+	
+	{# todo have a management version of this page #}
+{% if FriendsList|length > 0 %}
+	<div id="memberList">
+{% for item in FriendsList %}
+{% if item.status > 0 %}
+
+{% set htmlpart = 'online' %}
+{% set textstate = 'Online' %}
+
+{% else %}
+
+{% set htmlpart = 'offline' %}
+{% set textstate = item.last_online %}
+
+{% endif %}
+		<div onclick="top.location.href='{{ BasePath }}/profiles/{{ item.steamid }}/'" class="friendBlock_{{ htmlpart }}">
+			<div class="friendBlockIcon">
+				<div class="iconHolder_{{ htmlpart }}"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ item.steamid }}/"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg"/></a></div></div>
+			</div>
+			<p><a class="linkFriend_{{ htmlpart }}" href="{{ BasePath }}/profiles/{{ item.steamid }}/">{{ item.nickname }}</a><br/>
+			<span class="friendSmallText">
+			{{ textstate }}							<br/>			
+			</span></p>
+		</div>
+{% endfor %}
+{% endif %}
+	</div>
+<br clear="all" />
+<br />
+{%- endblock %}
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="///www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

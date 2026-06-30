@@ -1,0 +1,45 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Comment Queue</div>
+<div class="adminPageSubtitle">{{ TotalComments }} total profile comments</div>
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>Author</th>
+		<th>On Profile</th>
+		<th>Comment</th>
+		<th>Date</th>
+		<th>Actions</th>
+	</tr>
+	{% for comment in Comments %}
+	<tr id="comment_{{ comment.UniqueID }}">
+		<td>{{ comment.UniqueID }}</td>
+		<td><a href="{{ BasePath }}/profiles/{{ comment.AuthorSteamID }}">{{ comment.AuthorName|default('User #' ~ comment.UserID) }}</a></td>
+		<td>{{ comment.ProfileName|default('Profile #' ~ comment.ProfileID) }}</td>
+		<td>{{ comment.Comment|slice(0, 100) }}{% if comment.Comment|length > 100 %}...{% endif %}</td>
+		<td>{{ comment.Date }}</td>
+		<td>
+			<a href="#" class="adminBtn btnSmall btnRed" onclick="adminDeleteComment({{ comment.UniqueID }}, 'profile'); return false;">Delete</a>
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="6" style="text-align:center;color:#888;">No comments found.</td></tr>
+	{% endfor %}
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}
+			<span class="active">{{ p.text|raw }}</span>
+		{% elseif p.url %}
+			<a href="{{ p.url }}">{{ p.text|raw }}</a>
+		{% else %}
+			<span>{{ p.text|raw }}</span>
+		{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

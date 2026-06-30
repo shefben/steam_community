@@ -1,0 +1,60 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Administrators</div>
+<div class="adminPageSubtitle">Manage admin access and roles</div>
+
+{% if IsSuperAdmin %}
+<div style="margin-bottom:15px;">
+	<a href="{{ BasePath }}/admin/admin_add" class="adminBtn btnGreen">+ Add Administrator</a>
+</div>
+{% endif %}
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>User</th>
+		<th>Username</th>
+		<th>Role</th>
+		<th>Added By</th>
+		<th>Added At</th>
+		<th>Last Login</th>
+		<th>Status</th>
+		<th>Actions</th>
+	</tr>
+	{% for admin in Admins %}
+	<tr>
+		<td>{{ admin.UserID }}</td>
+		<td><a href="{{ BasePath }}/profiles/{{ admin.SteamID64 }}">{{ admin.nickname|default(admin.UniqueUserName) }}</a></td>
+		<td>{{ admin.UniqueUserName|default('') }}</td>
+		<td>
+			{% if admin.Role == 1 %}
+				<span class="adminBadge badgeYellow">{{ admin.RoleName }}</span>
+			{% elseif admin.Role == 2 %}
+				<span class="adminBadge badgeBlue">{{ admin.RoleName }}</span>
+			{% else %}
+				<span class="adminBadge badgeGray">{{ admin.RoleName }}</span>
+			{% endif %}
+		</td>
+		<td>{{ admin.AddedByName }}</td>
+		<td>{{ admin.AddedAt }}</td>
+		<td>{{ admin.LastLogin|default('Never') }}</td>
+		<td>
+			{% if admin.IsActive == 1 %}
+				<span class="adminBadge badgeGreen">Active</span>
+			{% else %}
+				<span class="adminBadge badgeRed">Disabled</span>
+			{% endif %}
+		</td>
+		<td>
+			{% if IsSuperAdmin and admin.UserID != MyUserID %}
+				<a href="{{ BasePath }}/admin/admin_roles?id={{ admin.UserID }}" class="adminBtn btnSmall">Roles</a>
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminConfirm('Remove this administrator?', function() { window.location='{{ BasePath }}/admin/admin_add?remove={{ admin.UserID }}'; }); return false;">Remove</a>
+			{% elseif admin.UserID == MyUserID %}
+				<span style="color:#888;font-size:10px;">(You)</span>
+			{% endif %}
+		</td>
+	</tr>
+	{% endfor %}
+</table>
+{% endblock %}

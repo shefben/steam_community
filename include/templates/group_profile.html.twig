@@ -1,0 +1,383 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492122" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/group_functions.js"></script>
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/comment_functions.js"></script>
+<script language="javascript">
+var rgGroupMembers = new Array();
+var rgChatting = new Array();
+var rgInGame = new Array();
+{% for m in JSMemberData %}
+rgGroupMembers['{{ m.accountID }}'] = new Array('{{ m.nickname|e('js') }}', "{{ m.statusText }}", "{{ m.statusText }}");
+{% endfor %}
+</script>
+{% if IsGroupAdmin %}
+<script type="text/javascript">
+(function() {
+	function hideMenu() {
+		var m = document.getElementById('adminOptionsSelect');
+		if (m) m.style.display = 'none';
+	}
+	function toggleMenu(e) {
+		var m = document.getElementById('adminOptionsSelect');
+		if (!m) return;
+		m.style.display = (m.style.display === 'none' || m.style.display === '') ? 'block' : 'none';
+		if (e && e.stopPropagation) e.stopPropagation();
+		return false;
+	}
+	addEvent(window, 'load', function() {
+		var link = document.getElementById('adminOptionsLink');
+		if (link) addEvent(link, 'click', toggleMenu, false);
+		var row = document.getElementById('adminOptionsRow');
+		if (row) addEvent(row, 'click', function(e){ if (e.stopPropagation) e.stopPropagation(); }, false);
+		addEvent(document, 'click', hideMenu, false);
+	}, false);
+})();
+</script>
+{% endif %}
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+
+<!-- group type bit -->
+			<div id="groupStatus">
+			<div id="inCommon">
+			<div id="groupType">
+{% if GroupIsPublic %}
+				<div id="groupTypeIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconUnlock.gif" width="16" height="16" border="0" /></div>
+				<p class="orangeText">This is a public group</p>
+{% else %}
+				<div id="groupTypeIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconLock.gif" width="16" height="16" border="0" /></div>
+				<p class="orangeText">This is a private group</p>
+{% endif %}
+			</div>
+{% if IsLoggedIn %}
+You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGroup }} Friend{{ FriendsInGroup != 1 ? 's' : '' }}</a> in this group
+{% endif %}
+			</div>
+			</div>
+<!-- /group type bit -->
+
+<!-- actions section -->
+			<div class="rightSectionHeader">Actions</div>
+			<div id="rightActionBlock">
+
+{% if ActiveTheme == 'skin_2007' %}
+{# ===== 2007 THEME: All admin links shown directly ===== #}
+{% if ChatID > 0 %}
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter {{ GroupName }}'s chat room</a>
+				</div>
+{% endif %}
+{% if IsGroupAdmin %}
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/edit"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconEdit.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">{{ GroupName }}'s Profile Options</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconEvent.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an Event</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconPostAnnouncement.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an Announcement</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage Chat Bans</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconView.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a>
+				</div>
+{% endif %}
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/history"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconHistory.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group History</a>
+				</div>
+
+{% else %}
+{# ===== 2008+ THEME: Compact layout with Admin Options dropdown ===== #}
+{% if ChatID > 0 %}
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter Chat room</a>
+				</div>
+{% endif %}
+
+{% if IsGroupAdmin %}
+				<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconPostAnnouncement.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a>
+				</div>
+{% endif %}
+
+				<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/history"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a>
+				</div>
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/rss"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconRSS.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/rss">Subscribe to RSS feed</a>
+				</div>
+
+{% if IsGroupAdmin %}
+				<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+
+				<div class="actionItem" id="adminOptionsRow" style="position:relative;">
+					<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdmin.gif" width="16" height="16" border="0" /></div>
+					<a class="linkAction" href="javascript:void(0)" id="adminOptionsLink">Admin options <span style="font-size:9px;">&#9660;</span></a>
+
+					<div id="adminOptionsSelect" style="display:none;">
+						<a class="adminOptLink" href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Edit group profile</a>
+						<a class="adminOptLink" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a>
+						<a class="adminOptLink" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a>
+						<a class="adminOptLink" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a>
+					</div>
+				</div>
+{% endif %}
+{% endif %}
+
+			</div>
+			<div id="rightActionBlockFooter"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0" /></div>
+<!-- /actions section -->
+
+<!-- stats section -->
+			<div class="rightSectionHeader">Gameplay Stats</div>
+			<div class="rightStatsBlock">
+				<div class="statsItem">
+					<div class="statsItemName">Steam Rating:</div>
+					N/A
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+
+				<div class="statsItem">
+					<div class="statsItemName">Playing time:</div>
+					N/A
+				</div>
+				<div class="rightGreyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="253" height="1" border="0" /></div>
+
+				<div class="statsItem">
+					<div class="statsItemName">Member Avg:</div>
+					N/A
+				</div>
+			</div>
+			<div class="rightSectionFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rightColFootRibbon2.gif" width="254" height="2" border="0" /></div>
+<!-- /stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Steam Group</h2>
+		<h1>{{ GroupName }}</h1>
+
+<!-- profile section -->
+		<div class="mainSectionHeader">Profile <span class="underscoreColor">_</span></div>
+
+		<div id="profileBlock">
+			<div id="profileAvatar">
+				<div class="avatarHolder_default"><div class="avatarFull"><img src="{{ AvatarFull }}" /></div></div>
+			</div>
+{% if GroupHeadline != '' %}
+			<h1>"{{ GroupHeadline }}"</h1>
+{% endif %}
+			<div class="groupMemberRow"><a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ MemberCount }} Member{{ MemberCount != 1 ? 's' : '' }}</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ InGameCount }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ OnlineCount }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="hiliteTextBlue">{% if ChatID > 0 %}<a class="steamLink" href="steam://friends/joinchat/{{ ChatID }}">{{ ChattingCount }} in Chat</a>{% else %}{{ ChattingCount }} in Chat{% endif %}</span></div>
+{% if CreationDate != '' %}
+			<h2>Since {{ CreationDate }}</h2>
+{% endif %}
+{% if GroupCountry != '' %}
+			<h2>{{ GroupCountry }}&nbsp; <img style="margin-bottom:-2px" src="{{ BasePath }}/public/images/countryflags/{{ GroupCountryFlag }}.gif" border="0" /></h2>
+{% endif %}
+{% if GroupSummary != '' %}
+			<p class="sectionText">{{ GroupSummary|raw }}<br /><br /><br /></p>
+{% else %}
+			<p class="sectionText">No information given.</p>
+{% endif %}
+{% for website in Websites %}
+			<a class="linkStandard externalLink" href="{{ website.url }}" target="_blank">{{ website.title }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0" /><br />
+{% endfor %}
+		</div>
+<!-- /profile section -->
+
+		<br clear="left" />
+
+<!-- announcements section -->
+		<div class="mainSectionHeader">Announcements <span class="underscoreColor">_</span></div>
+		<div id="announcementsBlock">
+{% if LatestAnnouncements is defined and LatestAnnouncements|length > 0 %}
+{% for ann in LatestAnnouncements %}
+			<div class="announcement">
+				<div class="headline"><a class="linkTitle" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}">{{ ann.Title }}</a></div>
+				<div class="byline">Posted by {{ ann.AuthorName }} on {{ ann.dateText }}</div>
+				<div class="bodytext">{{ ann.BodyTruncated }}</div>
+			</div>
+{% endfor %}
+{% else %}
+			<div class="announcement">
+				{{ GroupName }} has no announcements at this time.
+			</div>
+{% endif %}
+			<div id="viewAllAnnouncements"><a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">View all past announcements</a></div>
+		</div>
+		<br clear="left" />
+<!-- /announcements section -->
+
+<!-- events section -->
+		<div class="mainSectionHeader">Upcoming Events <span class="underscoreColor">_</span></div>
+		<div class="eventsBlock">
+{% if UpcomingEvents is defined and UpcomingEvents|length > 0 %}
+{% for event in UpcomingEvents %}
+			<div class="eventBlock">
+				<div class="eventLeftBlock">&nbsp;</div>
+				<div class="eventBlockIcon">
+					<img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/eventIcon_{{ event.EventType }}.jpg" width="32" height="32" border="0" />
+				</div>
+				<p><a class="linkTitle" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/{{ event.UniqueID }}">{{ event.EventName }}</a><br />
+					<span class="eventSmallText">{{ event.dateText }}</span></p>
+			</div>
+{% endfor %}
+{% else %}
+			{{ GroupName }} has 0 upcoming events in the next 2 weeks
+			<br />
+{% endif %}
+		</div>
+		<div class="viewAllEvents">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/events">View all events</a>
+		</div>
+<!-- /events section -->
+
+		<br clear="left" />
+
+<!-- comments section -->
+<div class="profileCommentsSection">
+		<div class="mainSectionHeader">Comments <span class="underscoreColor">_</span></div>
+{% if IsLoggedIn %}
+		<div class="commentNotes">
+			<form class="smallForm" id="commentEditForm" name="commentEditForm" method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/addcomment">
+			<input type="hidden" name="adding" value="1" />
+			<textarea onkeyup="checkCommentInput()" onpaste="checkCommentInput()" onfocus="clearCommentInput()" onblur="restoreCommentInput()" cols="70" rows="1" name="comment" id="commentInput">Post a comment here...</textarea>
+			<div id="commentSave" style="display: none;">
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onMouseover="iSwap('imageSave','{{ ActiveTheme|default('skin_1') }}/buttonPost2Over.gif')" onMouseout="iSwap('imageSave','{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif')">
+					<img id="imageSave" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif" width="80" height="20" border="0" style="border:0;" alt="Save" />
+				</button>
+			</div>
+			</form>
+		</div>
+{% else %}
+		<div class="commentNotes">You must be logged on to add comments.</div>
+{% endif %}
+			<br />
+{% if Comments|length > 0 %}
+{% for comment in Comments %}
+				<div class="commentBlock">
+					<div class="commentBlockControl">
+{% if IsLoggedIn and (IsGroupAdmin or comment.author == MyUserID) %}
+						<form method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/delcomment" style="display:inline;"><input type="hidden" name="commentid" value="{{ comment.commentid }}" /><a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this comment?')){this.parentNode.submit();}">Delete</a></form>
+{% else %}
+						&nbsp;
+{% endif %}
+					</div>
+{% if comment.status > 0 %}
+					<div class="commentAuthorAvatar"><div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ comment.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ comment.avatar }}.jpg" /></a></div></div></div>
+{% else %}
+					<div class="commentAuthorAvatar"><div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ comment.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ comment.avatar }}.jpg" /></a></div></div></div>
+{% endif %}
+					<div class="commentContentBlock">
+						<div class="commentByline"><a class="linkStandard" href="{{ BasePath }}/profiles/{{ comment.steamid }}">{{ comment.nickname }}</a> posted on {{ comment.date }}</div>
+						<div class="commentContent">
+							{{ comment.comment }}
+						</div>
+						<div class="commentBreaker"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/darkGreyDot.gif" width="467" height="1" border="0" /></div>
+					</div>
+					<div style="clear: left;"></div>
+				</div>
+{% endfor %}
+		<br clear="left" />
+		<div class="commentNotes"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/allcomments">View all {{ TotalComments }} comment{{ TotalComments != 1 ? 's' : '' }}</a></div>
+{% else %}
+		<div class="commentNotes">There are no comments for this group.</div>
+{% endif %}
+</div>
+<!-- /comments section -->
+		<br clear="left" />
+
+<!-- members section -->
+		<div class="mainSectionHeader">Members <span class="underscoreColor">_</span></div>
+
+{% if POTWData is defined and POTWData is not null %}
+		<div class="viewAllEvents">Group Player of the Week:</div>
+		<div class="potwBlock">
+			<div class="potwLeftBlock">&nbsp;</div>
+			<div class="potwBlockIcon">
+{% if POTWData.status > 0 %}
+				<div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ POTWData.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ POTWData.avatar }}.jpg" /></a></div></div>
+{% else %}
+				<div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ POTWData.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ POTWData.avatar }}.jpg" /></a></div></div>
+{% endif %}
+			</div>
+			<p><a class="linkTitle" href="{{ BasePath }}/profiles/{{ POTWData.steamid }}">{{ POTWData.nickname }}</a><br />
+				<span class="potwSmallText">Steam Rating: (UNDEFINED 0-10)</span></p>
+		</div>
+{% endif %}
+
+		<div id="membersBlock">
+
+{% if Administrators|length > 0 %}
+			<h4><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdmin.gif" width="14" height="11" border="0" align="left" />&nbsp;Administrators:</h4>
+{% for admin in Administrators %}
+			<div class="membersBlockMember">
+				<div id="holder_{{ admin.accountID }}" class="iconHolder_{{ admin.status_class }}"><div class="avatarIcon"><a class="groupMemberLink" id="member_{{ admin.accountID }}" href="{{ BasePath }}/profiles/{{ admin.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ admin.avatar }}.jpg" /></a></div></div>
+			</div>
+{% endfor %}
+			<br clear="left" />
+{% endif %}
+
+{% if Members|length > 0 %}
+			<h4>Members:</h4>
+{% for member in Members %}
+			<div class="membersBlockMember">
+				<div id="holder_{{ member.accountID }}" class="iconHolder_{{ member.status_class }}"><div class="avatarIcon"><a class="groupMemberLink" id="member_{{ member.accountID }}" href="{{ BasePath }}/profiles/{{ member.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ member.avatar }}.jpg" /></a></div></div>
+			</div>
+{% endfor %}
+			<br clear="left" />
+{% endif %}
+
+			<div id="viewAllStatus"><a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/members">View current status of all {{ MemberCount }} member{{ MemberCount != 1 ? 's' : '' }}</a></div>
+		</div>
+<!-- /members section -->
+
+		<br clear="left" />
+	<br clear="all" />
+	</div>
+<!-- /main contents -->
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.
+	</div>
+{% endblock %}

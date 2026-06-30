@@ -1,0 +1,98 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/home.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block main %}
+<div id="mainBody">
+	<div id="mainBodyHeader">
+		<h1>The Steam Community</h1>
+		<p>The Steam Community is comprised of people who play all sorts of PC games.<br/>Now it's easy to find your friends online, organize groups, join chats, host matches and more.<br/>Best of all, it's free.</p>
+		<div id="userNumbers">
+			<!-- <span id="iAccountsInGame">{{ total_ingame }} In-Game</span> &nbsp;&nbsp;|&nbsp;&nbsp; -->
+			<span id="iAccountsOnline">{{ total_online }} Online</span>
+		</div>
+			
+	</div>
+	<div id="lowerContents">
+		<div id="lowerRightContents">
+			<div id="rightActionBlockHeader"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+			<div id="rightActionBlock">
+{% if error is defined %}
+				<p><span class="hiliteTextRed">{{ error }}</span></p><br/>
+{% endif %}
+{% if IsLoggedIn %}
+				<p><span>You are logged in as: {{ username }}<br/><a href="{{ BasePath }}/profiles/{{ steamid }}/home">Click here to goto your control panel.</a></span></p>
+{% else %}
+				<form enctype="multipart/form-data" action="{{ BasePath }}/actions/DoLogin" method="POST" name="loginForm" id="loginForm">
+				<input type="hidden" name="action" value="doLogin"/>
+				<input type="hidden" name="goto" value=""/>
+				<input type="hidden" name="qs" value=""/>
+				<input type="hidden" name="msg" value=""/>
+				<label for="steamAccountName">Steam Username:</label>
+				<input class="textField" type="text" name="steamAccountName" id="steamAccountName" maxlength="64"/><br/>
+				<label for="steamPassword">Password:</label>
+				<input class="textField" type="password" name="steamPassword" id="steamPassword" autocomplete="off" maxlength="64"/><br/>
+				<input class="subImage" type="image" id="imageLogin" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonLogin.gif" onmouseover="iSwap('imageLogin','{{ ActiveTheme|default('skin_1') }}/buttonLoginOver.gif')" onmouseout="iSwap('imageLogin','{{ ActiveTheme|default('skin_1') }}/buttonLogin.gif')" width="104" height="25" border="0"/>
+				</form>
+{% endif %}
+			</div>
+			<div id="rightActionBlockFooter"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+
+			<div class="rightLowBlockHeader"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+				<div class="rightLowBlock">
+					<h2>Join Steam for Free!</h2>
+					<p><a class="linkStandard" href="/steamtour/" onclick="window.open(this.href, null, 'width=800,height=570');return false">Take a quick tour of Steam</a></p>
+					<p><a class="linkStandard" href="#">Browse existing groups</a></p>
+					
+				</div>
+			<div class="rightLowBlockFooter"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+
+			<div class="rightLowBlockHeader"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+				<div class="rightLowBlock">
+					<p class="ulTitle">Use The Steam Community to...</p>
+					<ul>
+						<li>Create your own profile page</li>
+						<li>Create and join groups</li>
+						<li>Easily see your friends online and in-game</li>
+						<li>Schedule matches and events</li>
+						<li>Review who you've played with lately</li>
+						<li>Track gameplay stats</li>
+						<li>Chat with groups</li>
+						<li>Chat via voice in-game or out</li>
+					</ul>
+				</div>
+			<div class="rightLowBlockFooter"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0"/></div>
+
+		</div>
+		<div id="lowerLeftContents" style="background-image:url(/public/images/homeMessaging/homeMessaging_07.jpg)">
+			<div id="lowerLeftColLeft">
+				<div id="lowerLeftColRight">
+					<h2>Already have Steam?</h2>
+					<div class="halfBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/homeBoxHalfBreak.gif" width="315" height="1" border="0"/></div>
+					You're just one step away from full-fledged membership. Simply <a href="steam://open/main">log in to Steam</a> and go to the community tab to access and set up your profile page.				</div>
+				<h2>New to steam?</h2>
+				<div class="halfBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/homeBoxHalfBreak.gif" width="315" height="1" border="0"/></div>
+				<a href="/about/">Join Steam for free</a> and purchase full retail versions of games delivered straight to your desktop, complete with automatic updates and in-game community features.				<br/><br/>
+				<a href="/steamtour/" onclick="window.open(this.href, null, 'width=800,height=570');return false">Take a tour of Steam</a> to learn more.
+			</div>
+			
+		</div>
+		
+		<br/>
+		<br/>
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0"/></div>
+	<div id="footerText">
+		&copy; 2009 Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.	</div>
+{% endblock %}

@@ -1,0 +1,309 @@
+#BG_top {
+	position:relative;
+	background-image:url('../../../public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:958px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('../../../public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+	width:958px;
+	text-align:left;
+}
+#BG_top h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	padding-top:21px;
+	font-size: 26px;
+	color: #898989;
+	padding-left:17px;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:5px;
+	padding-left:17px;
+}
+#mainContents {
+	width:936px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:17px;
+	padding-top:10px;
+}
+
+.gameListLogo {
+	float:left;
+	margin-right:16px;
+}
+
+h4 {
+	padding:0;
+	margin:0;
+	padding-top:10px;
+	padding-bottom:2px;
+	color:#bebebe;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-weight:normal;
+	font-size: 12px;
+}
+
+h5 {
+	padding:0;
+	margin:0;
+	padding-top:2px;
+	padding-bottom:2px;
+	color:#898989;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-weight:normal;
+	font-size: 12px;
+}
+
+h6 {
+	color:#898989;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-weight:normal;
+	font-size:12px;
+	margin:0;
+	padding:0;
+	padding-bottom:15px;
+}
+
+.statsLink {
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-weight:normal;
+	font-size: 10px;
+}
+
+.returnLink {
+	margin:0;
+	padding:0;
+	margin-bottom:20px;
+	margin-left:3px;
+}
+
+.returnLink>a {
+	font-size:11px;
+}
+
+.games_list_tabs {
+	
+}
+
+.games_list_tab, a.games_list_tab {
+	display: block;
+	float: left;
+	color: #ffffff;
+	background-color: #3a3a3a;
+	line-height: 25px;
+	padding: 0px 12px;
+	margin-left: 9px;
+}
+
+a.games_list_tab:hover {
+	text-decoration: none;
+}
+
+.games_list_tab_content {
+	background-image: url( ../../../public/images/skin_1/gameList_tab_fade.png );
+	background-position: top;
+	background-repeat: no-repeat;
+	width: 924px;
+	padding-left: 6px;
+	padding-right: 6px;
+	margin-left: -6px;
+	padding-top: 47px;
+}
+
+.gameListRow {
+	padding-left: 208px;
+	height: 77px;
+	margin-bottom: 15px;
+	position: relative;
+}
+
+.gameListRowLogo {
+	position: absolute;
+	left: 0px;
+}
+
+.gameListRowItem {
+	height: 66px;
+	border: 1px solid #454545;	
+	padding-left: 9px;
+	font-size: 11px;
+	color: #939393;
+	padding-top: 9px;
+}
+
+.gameListRowItem h4 {
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: bold;
+	padding: 0px;
+}
+
+.gameListPriceData {
+	text-align: right;
+	width: 209px;
+	float: right;
+	padding-right: 9px;
+}
+
+.games_list_tab.active {
+	background-color: #4e4e4d;
+}
+
+
+#wishlist_sort_options {
+	text-align: right;
+	margin-top: -16px;
+	margin-bottom: 8px;
+	color: #939393;
+}
+
+#wishlist_sort_options .selected_sort {
+	color: #B0AEAC;
+}
+
+#wishlist_sort_options a {
+	text-decoration: underline;
+	color: #B0AEAC;
+	font-size: 12px;
+}
+
+
+/*
+ * DISCOUNTS & PRICES
+ */
+
+
+.price, .match_price {
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 11px;
+	color: #b0aeac;
+}
+
+.discount_block {
+	position: relative;
+	background-color: #000000;
+}
+
+.discount_pct {
+	background-color: #4c6b22;
+	color: #ffffff;
+}
+
+.discount_original_price {
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	color: #626366;
+	text-decoration: line-through;
+}
+
+.discount_final_price {
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	color: #d6d7d8;
+}
+
+.discount_block_large {
+	width: 157px;
+	height: 41px;
+}
+
+.discount_block_large .discount_pct {
+	position: absolute;
+	left: 0px;
+	width: 94px;
+	height: 41px;
+	font-size: 38px;
+	text-align: center;
+}
+
+.discount_block_large .discount_original_price {
+	position: absolute;
+	left: 102px;
+	top: 4px;
+	font-size: 12px;
+}
+
+.discount_block_large .discount_final_price {
+	position: absolute;
+	left: 102px;
+	top: 18px;
+	font-size: 16px;
+}
+
+.discount_block_inline {
+	display: inline;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	padding: 1px 0px;
+}
+
+.discount_block_inline div {
+	display: inline;
+	padding: 1px 2px;
+}
+
+
+/* cart button */
+
+.storepage_btn_ctn {
+	margin-top: 7px;
+}
+
+.btn_storepage {
+	float: right;
+	position: relative;
+	height: 34px;
+}
+
+.btn_storepage .btn_storepage_left, .btn_storepage .btn_storepage_right {
+	position: absolute;
+	width: 2px;
+	height: 34px;
+	top: 0px;
+	
+	background-image: url( ../../../public/images/storeImages/btn_storepage_corners.png );
+}
+
+.btn_storepage .btn_storepage_left {
+	background-position: left;
+	left: 0px;
+}
+
+.btn_storepage .btn_storepage_right {
+	background-position: right;
+	right: 0px;
+}
+
+.btn_storepage a.btn_storepage_content {
+	display: inline-block;
+	height: 34px;
+	
+	font-size: 11px;
+	color: #ffffff;
+	text-align: center;
+	
+	padding: 0px 11px;
+	line-height: 34px;
+	
+	background-image: url( ../../../public/images/storeImages/btn_storepage_repeat.png );
+	background-repeat: repeat-x;
+	
+	text-transform: uppercase;
+}
+
+
+.btn_storepage a.btn_storepage_content:hover {
+	text-decoration: none;
+}

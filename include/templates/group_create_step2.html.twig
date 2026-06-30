@@ -1,0 +1,196 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_edit.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_edit_functions.js"></script>
+<script type="text/javascript">
+var baseEditUrl = "{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}";
+var inClient = true;
+var BASE_URL = "{{ BasePath }}/";
+var forcePrimarySaveButton = 0;
+function OnAvatarUploaded(avatar) {
+	var cacheBust = '?t=' + new Date().getTime();
+	var full = document.getElementById('avatar_full_img');
+	var medium = document.getElementById('avatar_medium_img');
+	var icon = document.getElementById('avatar_icon_img');
+	if (full && avatar.full) full.src = avatar.full + cacheBust;
+	if (medium && avatar.medium) medium.src = avatar.medium + cacheBust;
+	if (icon && avatar.icon) icon.src = avatar.icon + cacheBust;
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+		<h2>Group Admin</h2>
+		<h1 id="headerPersonaName">{{ GroupData.name }}</h1>
+		<div class="vbreak" style="height: 35px;">
+			<br /><a style="margin-top: -19px;position: absolute;" href="/community_php/groups/group2/">Back to Group Profile</a><br /><br />
+		</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+		<div class="greyHR" style="margin-top: 29px;"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+		<form class="smallForm" id="editForm" name="editForm" method="POST" action="{{ BasePath }}/actions/GroupCreate?step=2&amp;groupName={{ groupName|url_encode }}&amp;abbreviation={{ abbreviation|url_encode }}&amp;groupLink={{ groupLink|url_encode }}&amp;bIsPublic={{ bIsPublic }}&amp;x={{ GroupID }}" style="margin-top: 25px;">
+		<input type="hidden" name="type" value="groupProfileSave" />
+		<input type="hidden" id="current_country" value="{{ GroupData.country|default('') }}" />
+		<input type="hidden" id="current_state" value="{{ GroupData.state|default('') }}" />
+		<input type="hidden" id="current_city" value="{{ GroupData.city|default('') }}" />
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> The <span class="whiteText">ID</span> of your group, which can be used to identify servers your group hosts.</div>
+			<div class="formRowFields noPadding" style="margin-top: 4px;">{{ GroupID }}</div>
+			<div class="formRowTitle">ID:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Your group abbreviation</span> is usually what you put by your name when you're playing online.</div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="abbreviation" id="abbreviation" size="30" value="{{ GroupData.abbreviated_name }}" /></div>
+			<div class="formRowTitle">Abbreviation:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="headline" id="headline" size="20" value="{{ GroupData.headLine }}" /></div>
+			<div class="formRowTitle">Headline:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Do your group members</span> live off marshmallows, cheese and grape juice? Let the world know.</div>
+			<div class="formRowFields"><textarea cols="30" rows="4" name="summary" id="summary" class="dynInput">{{ GroupData.summary|default('No information given.') }}</textarea></div>
+			<div class="formRowTitle">Summary:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">A custom URL</span> gives you an easy way to tell friends where to find your group's profile.</div>
+			<div class="formRowFields noPadding">http://steamcommunity.com/groups/<input type="text" class="dynInput inputText" name="customURL" id="customURL" value="{{ GroupData.url }}" />/</div>
+			<div class="formRowTitle">Custom URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Choosing your location</span> helps people find your group.</div>
+			<div class="formRowFields">
+			<select name="country" id="country" class="dynInput">
+{% for code, name in Countries %}
+				<option value="{{ code }}"{% if code == GroupData.country %} selected{% endif %}>{{ name }}</option>
+{% endfor %}
+			</select>
+			</div>
+			<div class="formRowTitle">Country:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow" id="stateContainer">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="state" id="state" class="dynInput">
+				<option value="" selected>(Do not display)</option>
+			</select>
+			</div>
+			<div class="formRowTitle">State/Province:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow" id="cityContainer">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+			<select name="city" id="city" class="dynInput">
+				<option value="">(Do not display)</option>
+			</select>
+			</div>
+			<div class="formRowTitle">City:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc">&nbsp;</div>
+			<div class="formRowFields">
+				<div id="avatarBlockFull"><img src="{{ AvatarFull }}" id="avatar_full_img" width="184" height="184" border="0" />
+					<p class="avatarSizeDesc">184px</p>
+				</div>
+				<div id="avatarBlockMedium"><img src="{{ AvatarMedium }}" id="avatar_medium_img" width="64" height="64" border="0" />
+					<p class="avatarSizeDesc">64px</p>
+				</div>
+				<div id="avatarBlockIcon"><img src="{{ AvatarIcon }}" id="avatar_icon_img" width="32" height="32" border="0" />
+					<p class="avatarSizeDesc">32px</p>
+				</div>
+			</div>
+			<div class="formRowTitle noPadding">Avatar:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow"><a name="avatar"></a>
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<iframe src="{{ BasePath }}/actions/FileUploader?type=group_avatar_image&amp;sId={{ GroupID }}&amp;bgColor=262627" width="400" height="30" border="0" frameborder="no"></iframe>
+				<br /></div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+
+		<br clear="all" />
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> <span class="whiteText">Does your group</span> grow Chia pets? Link them here</div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_1_title" id="weblink_1_title" size="30" value="{{ GroupData.website_title1 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_1_url" id="weblink_1_url" size="30" value="{{ GroupData.website_url1 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_2_title" id="weblink_2_title" size="30" value="{{ GroupData.website_title2 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_2_url" id="weblink_2_url" size="30" value="{{ GroupData.website_url2 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="formRow websiteTitle">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_3_title" id="weblink_3_title" size="30" value="{{ GroupData.website_title3 }}" /></div>
+			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="all" />
+		<div class="formRow websiteLink">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_3_url" id="weblink_3_url" size="30" value="{{ GroupData.website_url3 }}" /></div>
+			<div class="formRowTitle">Website URL:<br /><span class="titleSubtext"></span></div>
+		</div>
+
+		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onmouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onmouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')">
+					<img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" alt="Save" />
+				</button>
+			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+
+		</form>
+
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{%- endblock %}
+
+{% block footer %}{{ "\n" }}{% endblock %}

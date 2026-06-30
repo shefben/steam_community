@@ -1,0 +1,93 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_edit.css?v=1188492278" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript">
+var baseEditUrl = "{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}";
+var inClient = true;
+var BASE_URL = "{{ BasePath }}/";
+var THIS_URL = "{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit/settings";
+var forcePrimarySaveButton = 0;
+
+function validateFields()
+{
+	document.getElementById( 'editForm' ).submit();
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+		<h2>Edit Profile</h2>
+		<h1 id="headerPersonaName">{{ profile_username }}</h1>
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+		<form class="smallForm" id="editForm" name="editForm" method="POST" action="{{ BasePath }}/actions/EditProcess?sId={{ ProfileSteamID }}">
+		<input type="hidden" name="type" value="profileSettings" />
+
+
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> You can choose whether your profile page is viewable to the public, only to other Steam users, only to your friends to friends of friends, or set it so only you can view it.</div>
+			<div class="formRowFields">
+				<div class="darkGrey">
+				<input type="radio" class="inputRadio noPadding" name="privacySetting" value="private"{% if profile_visibility == 2 %} checked{% endif %}>
+					<span class="lightGrey">Private</span> - Only you can view your profile page</div>
+				<div class="darkGrey2">
+				<input type="radio" class="inputRadio noPadding" name="privacySetting" value="friendsonly"{% if profile_visibility == 1 %} checked{% endif %}>
+					<span class="lightGrey">Friends Only</span> - Only viewable by friends</div>
+				<div class="darkGrey2">
+				<input type="radio" class="inputRadio noPadding" name="privacySetting" value="public"{% if profile_visibility == 0 %} checked{% endif %}>
+					<span class="lightGrey">Public</span> - Viewable by anyone on the World-Wide Web</div>
+			</div>
+			<div class="formRowTitle">Profile Status:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br clear="both" />
+		<br />
+		<br />
+		<div class="formRow">
+			<div class="formRowDesc"><span class="descArrow">&#187;</span> Choose who is allowed to leave comments on your profile page - anyone, only your friends, or only you.</div>
+			<div class="formRowFields">
+				<div class="darkGrey">
+				<input type="radio" class="inputRadio noPadding" name="commentSetting" value="commentselfonly"{% if comment_permissions == 2 %} checked{% endif %}>
+					<span class="lightGrey">Private</span> - No one can leave comments except for you.</div>
+				<div class="darkGrey2">
+				<input type="radio" class="inputRadio noPadding" name="commentSetting" value="commentfriendsonly"{% if comment_permissions == 1 %} checked{% endif %}>
+					<span class="lightGrey">Friends Only</span> - Only your friends can leave comments.</div>
+				<div class="darkGrey2">
+				<input type="radio" class="inputRadio noPadding" name="commentSetting" value="commentanyone"{% if comment_permissions == 0 %} checked{% endif %}>
+					<span class="lightGrey">Public</span> - Anyone can leave comments.</div>
+			</div>
+			<div class="formRowTitle">Comment Permissions:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<br />
+		<br />
+		<br />
+		<br />
+		<div class="formRow">
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields"><a href="javascript:validateFields()" onMouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onMouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')"><img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" /></a></div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>
+
+		</form>
+		<br clear="both" />
+		<br />
+		<br />
+	</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

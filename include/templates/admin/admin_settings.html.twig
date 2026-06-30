@@ -1,0 +1,85 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Site Settings</div>
+<div class="adminPageSubtitle">General site-wide configuration</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess">Settings saved successfully.</div>
+{% endif %}
+
+<form method="POST" action="{{ BasePath }}/admin/settings" class="adminForm">
+	<input type="hidden" name="save_settings" value="1" />
+
+	<div class="adminSection">
+		<div class="adminSectionTitle">General</div>
+
+		<div class="adminFormRow">
+			<label>Site Name</label>
+			<input type="text" name="site_name" value="{{ Settings.site_name.SettingValue|default('Steam Community') }}" class="adminInput adminInputWide" />
+			<div class="adminFormHint">Displayed in page titles and headers</div>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Maintenance Mode</label>
+			<select name="maintenance_mode" class="adminSelect">
+				<option value="0"{% if Settings.maintenance_mode.SettingValue|default('0') == '0' %} selected{% endif %}>Disabled</option>
+				<option value="1"{% if Settings.maintenance_mode.SettingValue|default('0') == '1' %} selected{% endif %}>Enabled</option>
+			</select>
+			<div class="adminFormHint">When enabled, only admins can access the site</div>
+		</div>
+
+		<div class="adminFormRow">
+			<label>User Registration</label>
+			<select name="registration_enabled" class="adminSelect">
+				<option value="1"{% if Settings.registration_enabled.SettingValue|default('1') == '1' %} selected{% endif %}>Enabled</option>
+				<option value="0"{% if Settings.registration_enabled.SettingValue|default('1') == '0' %} selected{% endif %}>Disabled</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Group Creation</label>
+			<select name="group_creation_enabled" class="adminSelect">
+				<option value="1"{% if Settings.group_creation_enabled.SettingValue|default('1') == '1' %} selected{% endif %}>Enabled</option>
+				<option value="0"{% if Settings.group_creation_enabled.SettingValue|default('1') == '0' %} selected{% endif %}>Disabled</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Profile Comments</label>
+			<select name="profile_comments_enabled" class="adminSelect">
+				<option value="1"{% if Settings.profile_comments_enabled.SettingValue|default('1') == '1' %} selected{% endif %}>Enabled</option>
+				<option value="0"{% if Settings.profile_comments_enabled.SettingValue|default('1') == '0' %} selected{% endif %}>Disabled</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="adminFormRow">
+		<button type="submit" class="adminBtn btnGreen">Save Settings</button>
+	</div>
+</form>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">All Settings (Raw)</div>
+	<table class="adminTable">
+		<tr>
+			<th>Key</th>
+			<th>Value</th>
+			<th>Type</th>
+			<th>Category</th>
+			<th>Description</th>
+			<th>Updated</th>
+		</tr>
+		{% for key, setting in Settings %}
+		<tr>
+			<td style="font-family:monospace;">{{ key }}</td>
+			<td>{{ setting.SettingValue|slice(0, 60) }}</td>
+			<td>{{ setting.SettingType }}</td>
+			<td>{{ setting.Category }}</td>
+			<td>{{ setting.Description }}</td>
+			<td>{{ setting.UpdatedAt }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endblock %}

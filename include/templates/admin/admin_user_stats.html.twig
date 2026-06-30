@@ -1,0 +1,87 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Stats: {{ UserName }}</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/users">&laquo; Back to Users</a> |
+	<a href="{{ BasePath }}/admin/user_edit?id={{ EditUserID }}">Edit User</a> |
+	<a href="{{ BasePath }}/admin/user_comments?id={{ EditUserID }}">Comments</a> |
+	<a href="{{ BasePath }}/profiles/{{ EditSteamID64 }}">View Profile</a>
+</div>
+
+<div class="adminStatsGrid">
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.CommentsMade }}</div>
+		<div class="adminStatLabel">Comments Made</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.CommentsReceived }}</div>
+		<div class="adminStatLabel">Comments Received</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.FriendCount }}</div>
+		<div class="adminStatLabel">Friends</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.GroupCount }}</div>
+		<div class="adminStatLabel">Groups</div>
+	</div>
+	<div class="adminStatBox">
+		<div class="adminStatNumber">{{ Stats.PlaySessions }}</div>
+		<div class="adminStatLabel">Play Sessions</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Account Info</div>
+	<table class="adminTable">
+		<tr><td style="width:150px;color:#888;">Account ID</td><td>{{ EditUserID }}</td></tr>
+		<tr><td style="color:#888;">SteamID64</td><td>{{ EditSteamID64 }}</td></tr>
+		<tr><td style="color:#888;">Username</td><td>{{ UserData.UniqueUserName }}</td></tr>
+		<tr><td style="color:#888;">Account Age</td><td>{{ Stats.AccountAge }}</td></tr>
+		<tr><td style="color:#888;">Last Login</td><td>{{ FriendData.last_login|default('Never') }}</td></tr>
+	</table>
+</div>
+
+{% if UserGroups|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Group Memberships ({{ UserGroups|length }})</div>
+	<table class="adminTable">
+		<tr>
+			<th>Group</th>
+			<th>Role</th>
+			<th>Actions</th>
+		</tr>
+		{% for group in UserGroups %}
+		<tr>
+			<td><a href="{{ BasePath }}/admin/group_edit?id={{ group.UniqueID }}">{{ group.name }}</a></td>
+			<td>{% if group.relation == 1 %}Admin{% else %}Member{% endif %}</td>
+			<td><a href="{{ BasePath }}/groups/{{ group.url|default(group.UniqueID) }}" class="adminBtn btnSmall">View</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endif %}
+
+{% if PlayHistory|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Recent Play History</div>
+	<table class="adminTable">
+		<tr>
+			<th>Game</th>
+			<th>App ID</th>
+			<th>Started</th>
+			<th>Ended</th>
+		</tr>
+		{% for session in PlayHistory %}
+		<tr>
+			<td>{{ session.GameName|default('App #' ~ session.appID) }}</td>
+			<td>{{ session.appID }}</td>
+			<td>{{ session.start_datetime }}</td>
+			<td>{{ session.end_datetime|default('Still playing') }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endif %}
+{% endblock %}

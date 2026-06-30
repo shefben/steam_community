@@ -1,0 +1,41 @@
+			<div class="rightSectionHeader">Actions</div>
+{% for choice in ActionChoices %}
+{% if choice.logged_in_only is not defined or not choice.logged_in_only or IsLoggedIn %}
+			<div id="rightActionBlock">
+				<div class="actionItem">
+					<div class="actionItemIcon"><a href="{{ choice.link }}"><img src="{{ choice.icon }}" width="16" height="16" border="0" /></a></div>
+					<a class="{{ choice.link_class }}" href="{{ choice.link }}">{{ choice.text }}</a>
+				</div>
+			</div>
+{% endif %}
+{% endfor %}
+			<div id="rightActionBlockFooter"><img src="{{ BasePath }}/public/images/trans.gif" width="254" height="8" border="0" /></div>
+{% if MyGroupsForInvite is defined and MyGroupsForInvite|length > 0 %}
+<!-- Group Invite Modal -->
+<div id="groupInviteModalBG" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:#000000; opacity:0.6; filter:alpha(opacity=60); z-index:100;"></div>
+<div id="groupInviteModal" style="display:none; position:fixed; z-index:1000; width:340px; padding:12px; background-color:#3a3a3a; border:solid #595959 2px; top:50%; left:50%; margin-left:-182px; margin-top:-80px;">
+	<h1 style="font-size:15px; color:#e1e1e1; margin:0; padding:0; font-weight:bold; margin-bottom:8px;">Invite to join your group</h1>
+	<form id="groupInviteForm" method="POST" action="{{ BasePath }}/actions/GroupInvite">
+		<input type="hidden" name="invitee" value="{{ ProfileSteamID }}" />
+		<select name="groupID" style="width:316px; margin-bottom:10px; background-color:#1a1a1a; color:#e1e1e1; border:solid 1px #707070; font-size:12px; padding:3px;">
+{% for group in MyGroupsForInvite %}
+			<option value="{{ group.UniqueID }}">{{ group.name }}</option>
+{% endfor %}
+		</select>
+		<br />
+		<input type="submit" value="Send Invite" style="width:auto; cursor:pointer; background-color:#4a4a4a; color:#e1e1e1; border:solid 1px #707070; padding:4px 12px; font-size:11px;" />
+		<input type="button" value="Cancel" onclick="hideGroupInviteModal()" style="width:auto; cursor:pointer; background-color:#4a4a4a; color:#e1e1e1; border:solid 1px #707070; padding:4px 12px; font-size:11px;" />
+	</form>
+</div>
+<script type="text/javascript">
+function showGroupInviteModal() {
+	document.getElementById('groupInviteModalBG').style.display = 'block';
+	document.getElementById('groupInviteModal').style.display = 'block';
+}
+function hideGroupInviteModal() {
+	document.getElementById('groupInviteModalBG').style.display = 'none';
+	document.getElementById('groupInviteModal').style.display = 'none';
+}
+document.getElementById('groupInviteModalBG').onclick = hideGroupInviteModal;
+</script>
+{% endif %}

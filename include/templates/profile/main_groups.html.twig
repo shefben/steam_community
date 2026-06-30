@@ -1,0 +1,60 @@
+<div class="mainSectionHeader">Groups <span class="underscoreColor">_</span></div>
+{% set secondaryGroups = NonOfficialGroups|default([]) %}
+{% set totalGroupCount = (PrimaryGroup|default(null) is not null ? 1 : 0) + secondaryGroups|length %}
+{% if PrimaryGroup|default(null) is not null or secondaryGroups|length > 0 %}
+{% if PrimaryGroup|default(null) is not null %}
+		<div id="primaryGroupBlock">
+			<div id="primaryGroupAvatar">
+				<div class="avatarHolder_default"><div class="avatarFull"><a href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ PrimaryGroup.avatar }}_full.jpg" border="0" /></a></div></div>
+			</div>
+		<a class="linkTitle" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}">{{ PrimaryGroup.name }}</a>{% if PrimaryGroup.is_public %}<span class="pubGroup"> - Public</span>{% endif %}			<div class="memberRow"><a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}/members">{{ PrimaryGroup.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ PrimaryGroup.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ PrimaryGroup.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ PrimaryGroup.associated_chatid|default(PrimaryGroup.groupID) }}">{{ PrimaryGroup.chatting_count }} Chatting</a></div>
+			<h1></h1>
+{% if PrimaryGroup.summary %}
+			<p class="sectionText">{{ PrimaryGroup.summary|raw }}</p>
+{% else %}
+			<p class="sectionText">No information given.</p>
+{% endif %}
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ PrimaryGroup.url }}">Visit {{ PrimaryGroup.name }}'s profile</a><br />
+		</div>
+		<br clear="left" />
+{% endif %}
+{% set visibleSecondaryCount = PrimaryGroup|default(null) is not null ? 2 : 3 %}
+{% set secondaryToShow = secondaryGroups|slice(0, visibleSecondaryCount) %}
+{% for group in secondaryToShow %}
+	<div class="groupBlock clearfix" style="padding-left:0">
+		<div class="groupBlockIcon">
+			<div class="iconHolder_default"><div class="avatarIcon"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}.jpg" border="0" /></a></div></div>
+		</div>
+		<a class="linkTitle" href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>{% if group.is_public %}<span class="pubGroup"> - Public</span>{% endif %}			<div class="memberRow"><a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/members">{{ group.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ group.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ group.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ group.associated_chatid|default(group.groupID) }}">{{ group.chatting_count }} Chatting</a></div>
+	</div>
+{% endfor %}
+{% set hiddenSecondaryGroups = secondaryGroups|slice(visibleSecondaryCount) %}
+{% if hiddenSecondaryGroups|length > 0 %}
+	<div id="moreGroups" style="display:none;">
+{% for group in hiddenSecondaryGroups %}
+		<div class="groupBlock clearfix" style="padding-left:0">
+			<div class="groupBlockIcon">
+				<div class="iconHolder_default"><div class="avatarIcon"><a href="{{ BasePath }}/groups/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}.jpg" border="0" /></a></div></div>
+			</div>
+			<a class="linkTitle" href="{{ BasePath }}/groups/{{ group.url }}">{{ group.name }}</a>{% if group.is_public %}<span class="pubGroup"> - Public</span>{% endif %}			<div class="memberRow"><a class="linkStandard" href="{{ BasePath }}/groups/{{ group.url }}/members">{{ group.member_count }} Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ group.ingame_count }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ group.online_count }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><a class="linkStandard steamLink" href="steam://friends/joinchat/{{ group.associated_chatid|default(group.groupID) }}">{{ group.chatting_count }} Chatting</a></div>
+		</div>
+{% endfor %}
+	</div>
+	<p class="indentText" id="moreGroupsLink"><a class="linkStandard" href="javascript:showAllGroups()">View all {{ profile_username|default('user') }}'s groups</a></p>
+	<p class="indentText" id="lessGroupsLink" style="display:none;"><a class="linkStandard" href="javascript:hideAllGroups()">Collapse all {{ profile_username|default('user') }}'s groups</a></p>
+	<script type="text/javascript">
+	function showAllGroups() {
+		document.getElementById('moreGroups').style.display = 'block';
+		document.getElementById('moreGroupsLink').style.display = 'none';
+		document.getElementById('lessGroupsLink').style.display = 'block';
+	}
+	function hideAllGroups() {
+		document.getElementById('moreGroups').style.display = 'none';
+		document.getElementById('moreGroupsLink').style.display = 'block';
+		document.getElementById('lessGroupsLink').style.display = 'none';
+	}
+	</script>
+{% endif %}
+{% else %}
+	<p class="sectionText">No group memberships to display.</p>
+{% endif %}

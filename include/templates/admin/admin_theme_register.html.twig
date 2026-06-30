@@ -1,0 +1,53 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Register New Theme</div>
+<div class="adminPageSubtitle"><a href="{{ BasePath }}/admin/themes">&laquo; Back to Themes</a></div>
+
+{% if Errors is defined and Errors|length > 0 %}
+<div id="adminNotification" class="notifError">
+	{% for error in Errors %}
+		{{ error }}<br />
+	{% endfor %}
+</div>
+{% endif %}
+
+<div class="adminSection">
+	<form method="POST" action="{{ BasePath }}/admin/theme_register" class="adminForm">
+		<input type="hidden" name="register_theme" value="1" />
+
+		<div class="adminFormRow">
+			<label>Theme Name</label>
+			<input type="text" name="theme_name" value="{{ FormName|default('') }}" class="adminInput adminInputWide" required />
+			<div class="adminFormHint">Display name for the theme (e.g. "2010 Blue")</div>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Directory Name</label>
+			<input type="text" name="directory_name" value="{{ FormDir|default('') }}" class="adminInput adminInputMedium" required />
+			<div class="adminFormHint">Folder name under assets/community/public/css/ (e.g. "skin_2")</div>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Description</label>
+			<textarea name="description" class="adminTextarea">{{ FormDesc|default('') }}</textarea>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Duplicate From (optional)</label>
+			<select name="duplicate_from" class="adminSelect">
+				<option value="">(None - directory must already exist)</option>
+				{% for theme in ExistingThemes %}
+					<option value="{{ theme.DirectoryName }}">{{ theme.ThemeName }} ({{ theme.DirectoryName }})</option>
+				{% endfor %}
+			</select>
+			<div class="adminFormHint">Copy CSS files from an existing theme to create the new directory</div>
+		</div>
+
+		<div class="adminFormRow">
+			<button type="submit" class="adminBtn btnGreen">Register Theme</button>
+			<a href="{{ BasePath }}/admin/themes" class="adminBtn">Cancel</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

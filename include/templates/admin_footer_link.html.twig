@@ -1,0 +1,3 @@
+{% if CurrentUserIsAdmin|default(false) %}
+	<div><a href="{{ BasePath }}/admin/">Admin Panel</a></div>
+{% endif %}

@@ -1,0 +1,209 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
+<style type="text/css">
+#mainContents { position: relative; }
+#rightOverlayBox{
+	position: absolute;
+	top: 140px;
+	right: 0;
+	width: 220px;
+	padding: 10px 12px;
+	background: #2a2a2a;
+	border: 1px solid #555;
+	z-index: 9999;
+}
+#rightOverlayBox h3{ margin: 0 0 8px 0; font-size: 12px; color: #fff; }
+#rightOverlayBox a{ color: #b0d8ff; text-decoration: none; }
+#rightOverlayBox a:hover{ text-decoration: underline; }
+#permissionsUserBody{ margin:0; padding:8px 13px 1px 17px; background-image: url('{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/topContentsBG.gif'); background-repeat: repeat-y; background-size: 100% 100%; }
+#permissionsUserHeader{ height:3px; margin:0; padding:0; background-image: url('{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/lowerBlurbsHeader.gif'); background-repeat:no-repeat; background-size:100% 100%; }
+#permissionsUserFooter{ height:3px; margin:0; padding:0; background-image: url('{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/lowerBlurbsFooter.gif'); background-repeat:no-repeat; background-size:100% 100%; }
+#permissionsCenterContent{ position:relative; width:585px; margin-left:10px; margin-top: 20px}
+.permissionRow{ margin:7px 0px; }
+.permissionRow .permissionCol{ float:right; width:58px; margin-left:10px; text-align:center; }
+.permissionRow .permissionText{ padding-left:108px; font-size:13px; color:#b0b0b0; padding-bottom: 10px; }
+.permissionRow.permissionHeaderRow .permissionCol{ font-size:10px; line-height:12px; color:#b0b0b0; }
+.permissionRow.permissionHeaderRow .permissionText{ font-size:12px; color:#b0b0b0; padding-left:0px; text-align:center; }
+.sectionHeader{ border-bottom: 1px solid #4d4d4e; color:#707070; font-size:14px; font-weight:bold; padding: 10px 0 1px 0; }
+.sectionHeader.firstSection{ border-top:none; padding-top:4px; }
+.group_status_line{ font-size: 15px; color:#898989; padding-top:6px; }
+.group_status_line b{ color:#b0b0b0; }
+.group_status_line span{ color:#707070; }
+</style>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+<div id="rightOverlayBox" style="margin-right: 16px;">
+  <h3>Actions</h3>
+<div id="rightActionBlock">
+	<div class="actionItem">
+		<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a>
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}">View Group Profile</a></div>
+	</div>
+	<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Edit group profile</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAnnouncement.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconTrophy.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdminOptions.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a></div>
+	</div>
+	<div class="actionItem">
+		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAddtoGroup.gif" width="16" height="16" border="0" />
+		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a></div>
+	</div>
+</div>
+</div>
+
+		<h2>Group Admin</h2>
+		<h1 id="headerPersonaName">{{ GroupName }}</h1>
+		<div class="vbreak" style="height: 55px;margin-top: -8px;"><br /><a href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a><br /><br /></div>
+
+		<div id="tabs" style="margin-top: -37px; position: absolute;">
+			<div class="tab" id="profileTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/edit">Profile</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="chatbansTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Chat bans</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="settingsTabOn">
+				<div class="tabOnL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeft.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOn">Settings</div>
+				<div class="tabOnR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRight.gif" width="2" height="2" border="0" /></div>
+			</div>
+			<div class="tab" id="playerOfTheWeekTabOff">
+				<div class="tabOffL"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpLeftDark.gif" width="2" height="2" border="0" /></div>
+				<div class="tabOff"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Player of the Week</a></div>
+				<div class="tabOffR"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/greyCornerUpRightDark.gif" width="2" height="2" border="0" /></div>
+			</div>
+		</div>
+
+		<div class="greyHR" style="margin-top: 13px;"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
+
+{% if Errors|length > 0 %}
+<div style="color: #ff6666; padding: 5px 0; margin-top: 25px;">
+{% for error in Errors %}
+	{{ error }}<br />
+{% endfor %}
+</div>
+{% endif %}
+{% if Success %}
+<div style="color: #66ff66; padding: 5px 0; margin-top: 25px;">Permissions saved successfully.</div>
+{% endif %}
+
+<form id="permissions" name="permissions" method="POST">
+
+	<div class="formRow" style="margin-top: 25px;">
+		<div class="formRowTitle" style="position: relative; top: 2px;">Group Status:</div>
+		<div class="formRowFields" style="position: relative; margin-right: 305px; margin-top: 20px">
+			<div class="group_status_line">
+				<input type="radio" class="inputRadio" name="group_status" id="group_status_public" value="public"{% if GroupIsPublic %} checked="checked"{% endif %} />
+				<label for="group_status_public"><b>Public</b><span style="font-size: 12px;"> - Anyone can join, no one can be kicked</span></label>
+			</div>
+			<div class="group_status_line">
+				<input type="radio" class="inputRadio" name="group_status" id="group_status_invite" value="invite"{% if not GroupIsPublic %} checked="checked"{% endif %} />
+				<label for="group_status_invite"><b>Invite Only</b><span style="font-size: 12px;"> - People can only join by being invited</span></label>
+			</div>
+		</div>
+		<br clear="both" />
+	</div>
+
+	<div class="formRow" style="margin-top: 18px;">
+		<div class="formRowTitle">Permissions:</div>
+		<div class="formRowFields">
+			<div id="permissionsCenterContent" style="left: -341px;">
+				<div id="permissionsUserHeader"></div>
+				<div id="permissionsUserBody">
+
+{% macro permRow(name, text, perms) %}
+					<div class="permissionRow" >
+						<div class="permissionCol"><input type="radio" class="inputRadio" name="{{ name }}" value="all"{% if perms[name] is defined and perms[name] == 'all' %} checked="checked"{% endif %} /></div>
+						<div class="permissionCol"><input type="radio" class="inputRadio" name="{{ name }}" value="officers"{% if perms[name] is defined and perms[name] == 'officers' %} checked="checked"{% endif %} /></div>
+						<div class="permissionCol"><input type="radio" class="inputRadio" name="{{ name }}" value="owner"{% if perms[name] is defined and perms[name] == 'owner' %} checked="checked"{% endif %} /></div>
+						<div class="permissionText">{{ text }}</div>
+						<div style="clear:right;"></div>
+					</div>
+{% endmacro %}
+
+					<div class="permissionRow permissionHeaderRow">
+						<div class="permissionCol">All<br />Members</div>
+						<div class="permissionCol">Owner +<br />Officers</div>
+						<div class="permissionCol">Owner<br />Only</div>
+						<div class="permissionText" style="margin-left: 109px; position: absolute;">Choose who can:</div>
+						<div style="clear:right;"></div>
+					</div>
+
+					<div class="sectionHeader firstSection">General</div>
+					{{ _self.permRow('perm_editprops', '...edit group description and avatar?', Permissions) }}
+					{{ _self.permRow('perm_makeofficer', '...make a member an officer?', Permissions) }}
+					{{ _self.permRow('perm_events', '...create and edit group events?', Permissions) }}
+					{{ _self.permRow('perm_announcements', '...create and edit group announcements?', Permissions) }}
+					{{ _self.permRow('perm_potw', '...choose the Player of the Week?', Permissions) }}
+
+					<div class="sectionHeader">Invites</div>
+					{{ _self.permRow('perm_invites', '...invite new group members?', Permissions) }}
+					{{ _self.permRow('perm_kickmembers', '...kick members from the group?', Permissions) }}
+
+					<div class="sectionHeader">Chatroom</div>
+					{{ _self.permRow('perm_chat_publicprivate', '...make the chatroom public or private?', Permissions) }}
+					{{ _self.permRow('perm_chat_kick', '...kick users from the group chatroom?', Permissions) }}
+					{{ _self.permRow('perm_chat_ban', '...ban users from the group chatroom?', Permissions) }}
+					{{ _self.permRow('perm_chat_inviteguests', '...invite guests to group chatroom when private?', Permissions) }}
+
+					<div class="sectionHeader">Comments</div>
+					{{ _self.permRow('perm_comments_add', '...add comments?', Permissions) }}
+					{{ _self.permRow('perm_comments_delete', '...delete comments?', Permissions) }}
+
+				</div>
+				<div id="permissionsUserFooter"></div>
+			</div>
+
+<br /><br /><br /><br />
+<div class="formRowFields" style="position: relative; left: 148px; margin-top: -28px;">
+	<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSaveOver.gif')" onmouseout="iSwap('saveImage','{{ ActiveTheme|default('skin_1') }}/buttonSave.gif')"><img id="saveImage" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonSave.gif" width="104" height="25" border="0" /></button>
+</div>
+		</div>
+		<br clear="both" />
+	</div>
+
+</form>
+
+		<br clear="both" />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

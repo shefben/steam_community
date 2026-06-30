@@ -1,0 +1,38 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/what_is_vac.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block mainhead %}
+		<h2>What is VAC?</h2>
+{% endblock %}
+
+{% block main %}
+	<div id="bodyContents">
+	
+		<h1>The Valve Anti-Cheat System (VAC)</h1>
+		<hr width="100%" color="#4d4d4e" size="1" noshade="noshade"/>
+		
+		<p>Because nobody likes playing with cheaters.</p>
+		
+		<p>Playing games should be fun. In order to ensure the best possible online multiplayer experience, Valve developed a state-of-the-art anti-cheat system that automatically detects and permanently bans any player using cheats or hacks on a VAC secured server. What this means to you as a player is that you don't have to worry about annoying cheaters getting an unfair advantage and disrupting your game.</p>
+		
+		<p>The Valve Anti-Cheat system is only enabled on servers with the secured shield logo and only Valve has the ability to VAC ban a user. While server admins may choose to ban players from playing on their specific servers, they do not have the ability to VAC ban players. The VAC system is automated and contacting Steam Support to report cheaters isn't necessary. Valve has a zero-tolerance policy for cheating and will not lift VAC bans under any circumstances.</p>
+		
+		<p>For more information about VAC bans visit the <a class="supportLink" href="/support/">Steam Support page</a>.</p>
+	</div>
+
+
+<br clear="all"/>
+{%- endblock %}
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="///www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

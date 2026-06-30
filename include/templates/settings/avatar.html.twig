@@ -1,0 +1,23 @@
+		<div class="formRow">
+			<div class="formRowDesc">&nbsp;</div>
+			<div class="formRowFields">
+				<div id="avatarBlockFull"><img src="{{ BasePath }}/public/images/avatars/{{ AvatarPath }}_full.jpg" id="avatar_full_img" width="184" height="184" border="0" />
+					<p class="avatarSizeDesc">184px</p>
+				</div>
+				<div id="avatarBlockMedium"><img src="{{ BasePath }}/public/images/avatars/{{ AvatarPath }}_medium.jpg" id="avatar_medium_img" width="64" height="64" border="0" />
+					<p class="avatarSizeDesc">64px</p>
+				</div>
+				<div id="avatarBlockIcon"><img src="{{ BasePath }}/public/images/avatars/{{ AvatarPath }}.jpg" id="avatar_icon_img" width="32" height="32" border="0" />
+					<p class="avatarSizeDesc">32px</p>
+				</div>
+			</div>
+			<div class="formRowTitle noPadding">Avatar:<br /><span class="titleSubtext"></span></div>
+		</div>
+		<div class="formRow"><a name="avatar"></a>
+			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowFields">
+				<iframe id="avatarUploaderFrame" src="{{ BasePath }}/actions/FileUploader?type=player_avatar_image&sId={{ ProfileSteamID }}&bgColor=262627" width="400" height="30" border="0" frameborder="no"></iframe>
+				<br />
+				Upload an image or <a href="{{ BasePath }}/actions/GameAvatars/">choose from Official Game Avatars</a>.			</div>
+			<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+		</div>

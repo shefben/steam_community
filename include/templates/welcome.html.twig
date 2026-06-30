@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/welcome.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+	<script type="text/javascript" src="{{ BasePath }}/public/javascript/welcome.js?v=577310291&l=portuguese"></script>
+	<script language="javascript">
+		var preloads = new Array(
+			'{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/welcomeBtn_over.gif'
+		);
+	</script>
+{% endblock %}
+
+{% block main %}
+<div class="full">
+	<div id="hello">Hello {{ login_name }}</div>
+	<div id="subHead">Welcome to The Steam Community</div>
+	<div id="rightTextContainer">
+		<div id="info">
+		<h1>
+		&nbsp;		</h1>
+		<p>Setup your profile, start a group and invite some friends!</p>
+				<div class="Info_break"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/1px_welcome.gif" height="1"></div>
+		<h1>First, click this attractive button.</h1>
+		<div id="btn">
+			<a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/edit?welcomed=1" onmouseout="iSwap('welcomeButton','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/welcomeBtn.gif')" onmouseover="iSwap('welcomeButton','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/welcomeBtn_over.gif')"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/welcomeBtn.gif" name="welcomeButton" width="283" height="37" border="0" id="welcomeButton" /></a>
+			
+		</div>
+		<br />
+		<div class="Info_break"><img src="{{ BasePath }}/public/images//{{ ActiveTheme|default('skin_1') }}/1px_welcome.gif" height="1"></div>
+		<h1>And then...</h1>
+		<ul>
+			<li>Create a personalized profile</li>
+			<li>Easily play games with your friends</li>
+			<li>Create & Join groups</li>
+			<li>Use chat rooms, game lobbies and voice chat</li>
+			<li>Access Steam from within any game</li>
+			<li>Track gameplay stats</li> 
+			<li>Calendar to schedule games</li>
+		</ul>
+		</div>
+	</div>
+<div id="description">
+	<h1>Make a name for yourself. Get connected. Play.</h1>
+	<p>
+		Now you can stay connected to friends while you play. The Steam Community is your destination to check in with friends, see who's playing, start or join a game, or just hang out and chat. With more than 45 million Steam users worldwide, it's easy to meet new people and groups.	</p>
+</div>
+<br clear="left" />
+<div id="welcomeFooter"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footer_logo_a.gif" border="0" height="26" width="94" /><span id="footerNotes">&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.<br /></span></div>
+
+</div>
+{%- endblock %}
+{% block footer %}{{ "\n" }}{% endblock %}

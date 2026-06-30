@@ -1,0 +1,116 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Statistics</div>
+<div class="adminPageSubtitle">Comprehensive server statistics</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Users</div>
+	<div class="adminStatsGrid">
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalUsers }}</div>
+			<div class="adminStatLabel">Total Users</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalProfiles }}</div>
+			<div class="adminStatLabel">Profiles Created</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.OnlineUsers }}</div>
+			<div class="adminStatLabel">Online Now</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.BannedUsers }}</div>
+			<div class="adminStatLabel">Banned</div>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Social</div>
+	<div class="adminStatsGrid">
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalGroups }}</div>
+			<div class="adminStatLabel">Groups</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalGroupMembers }}</div>
+			<div class="adminStatLabel">Group Memberships</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalFriendships }}</div>
+			<div class="adminStatLabel">Friendships</div>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Content</div>
+	<div class="adminStatsGrid">
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalProfileComments }}</div>
+			<div class="adminStatLabel">Profile Comments</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalGroupComments }}</div>
+			<div class="adminStatLabel">Group Comments</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalAnnouncements }}</div>
+			<div class="adminStatLabel">Announcements</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalEvents }}</div>
+			<div class="adminStatLabel">Events</div>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Games & Activity</div>
+	<div class="adminStatsGrid">
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalGames }}</div>
+			<div class="adminStatLabel">Games in Database</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalPlaySessions }}</div>
+			<div class="adminStatLabel">Play Sessions</div>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Administration</div>
+	<div class="adminStatsGrid">
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalAdmins }}</div>
+			<div class="adminStatLabel">Administrators</div>
+		</div>
+		<div class="adminStatBox">
+			<div class="adminStatNumber">{{ Stats.TotalAuditLogs }}</div>
+			<div class="adminStatLabel">Audit Log Entries</div>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Recent Users</div>
+	<table class="adminTable">
+		<tr>
+			<th>ID</th>
+			<th>Username</th>
+			<th>Nickname</th>
+			<th>Created</th>
+		</tr>
+		{% for user in RecentUsers %}
+		<tr>
+			<td>{{ user.UniqueID }}</td>
+			<td><a href="{{ BasePath }}/admin/user_edit?id={{ user.UniqueID }}">{{ user.UniqueUserName }}</a></td>
+			<td>{{ user.nickname|default('') }}</td>
+			<td>{{ user.AccountCreationTime|default('Unknown') }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endblock %}

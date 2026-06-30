@@ -1,0 +1,112 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">IP Address Log</div>
+<div class="adminPageSubtitle">Track login IPs, detect suspicious patterns, and investigate user activity</div>
+
+{% if SuspiciousUsers|length > 0 or SuspiciousIPs|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Suspicious Activity (Last 7 Days)</div>
+	<div class="adminHealthGrid">
+		{% if SuspiciousUsers|length > 0 %}
+		<div class="adminHealthItem" style="flex:2;">
+			<div class="adminHealthLabel">Users with 5+ IPs</div>
+			{% for su in SuspiciousUsers %}
+			<div style="margin-top:4px;">
+				<a href="{{ BasePath }}/admin/ip_logging?user_id={{ su.UserID }}" style="color:#c5c53c !important;font-size:11px;">{{ su.nickname }}</a>
+				<span style="color:#888;font-size:10px;"> &mdash; {{ su.ip_count }} distinct IPs</span>
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+		{% if SuspiciousIPs|length > 0 %}
+		<div class="adminHealthItem" style="flex:2;">
+			<div class="adminHealthLabel">IPs used by 3+ users</div>
+			{% for si in SuspiciousIPs %}
+			<div style="margin-top:4px;">
+				<a href="{{ BasePath }}/admin/ip_logging?ip={{ si.IPAddress }}" style="color:#c5c53c !important;font-size:11px;">{{ si.IPAddress }}</a>
+				<span style="color:#888;font-size:10px;"> &mdash; {{ si.user_count }} users</span>
+			</div>
+			{% endfor %}
+		</div>
+		{% endif %}
+	</div>
+</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Filters</div>
+	<form method="get" action="{{ BasePath }}/admin/ip_logging">
+		<div class="adminFilters">
+			<label>User ID:
+				<input type="text" name="user_id" value="{{ FilterUser > 0 ? FilterUser : '' }}" class="adminInput" style="width:60px;" />
+			</label>
+			<label>IP Address:
+				<input type="text" name="ip" value="{{ FilterIP }}" class="adminInput" style="width:120px;" placeholder="partial match" />
+			</label>
+			<label>Action:
+				<select name="action_type" class="adminSelect">
+					<option value="">All</option>
+					{% for at in ActionTypes %}
+					<option value="{{ at }}"{% if FilterAction == at %} selected{% endif %}>{{ at }}</option>
+					{% endfor %}
+				</select>
+			</label>
+			<label>From:
+				<input type="date" name="date_from" value="{{ FilterDateFrom }}" class="adminInput" />
+			</label>
+			<label>To:
+				<input type="date" name="date_to" value="{{ FilterDateTo }}" class="adminInput" />
+			</label>
+			<button type="submit" class="adminBtn btnGreen">Filter</button>
+			<a href="{{ BasePath }}/admin/ip_logging" class="adminBtn">Clear</a>
+		</div>
+	</form>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">IP Log ({{ TotalRows }} entries)</div>
+
+	{% if Entries|length > 0 %}
+	<table class="adminTable">
+		<tr>
+			<th>Date</th>
+			<th>User</th>
+			<th>IP Address</th>
+			<th>Action</th>
+			<th>Country</th>
+			<th>User Agent</th>
+		</tr>
+		{% for entry in Entries %}
+		<tr>
+			<td class="adminLogDate">{{ entry.CreatedAt }}</td>
+			<td>
+				<a href="{{ BasePath }}/admin/user_edit?id={{ entry.UserID }}">{{ entry.nickname|default(entry.UniqueUserName)|default('User #' ~ entry.UserID) }}</a>
+			</td>
+			<td>
+				<a href="{{ BasePath }}/admin/ip_logging?ip={{ entry.IPAddress }}" style="font-family:monospace;font-size:10px;">{{ entry.IPAddress }}</a>
+			</td>
+			<td><span class="adminLogAction">{{ entry.Action }}</span></td>
+			<td>{{ entry.Country|default('') }}{% if entry.City %}, {{ entry.City }}{% endif %}</td>
+			<td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#666;">{{ entry.UserAgent|default('')|slice(0, 80) }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+
+	{% if Pages|length > 0 %}
+	<div class="adminPagination">
+		{% for p in Pages %}
+			{% if p.url %}
+				{% if p.active %}<span class="active">{{ p.text|raw }}</span>
+				{% else %}<a href="{{ p.url|raw }}">{{ p.text|raw }}</a>{% endif %}
+			{% else %}
+				<span>{{ p.text|raw }}</span>
+			{% endif %}
+		{% endfor %}
+	</div>
+	{% endif %}
+	{% else %}
+	<p style="color:#888;font-size:11px;">No IP log entries found{% if FilterIP or FilterUser > 0 or FilterAction %} matching your filters{% endif %}.</p>
+	{% endif %}
+</div>
+{% endblock %}

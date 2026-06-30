@@ -1,0 +1,56 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_ogg_avatar_preview.css" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<!-- top content -->
+<div id="BG_top">
+	<h2>Avatars</h2>
+	<h1>{{ GroupName }}</h1>
+</div>
+<!-- /top content -->
+<!-- main body -->
+<div id="main">
+<div id="mainBodySingle" style="padding-left:17px; padding-top:10px;">
+	<p class="returnLink"><a href="{{ BasePath }}/games/{{ GroupUrl }}/">Back to {{ GroupName }} Official Group</a></p>
+
+	<div class="formRow">
+		Click on any of the images below to make it your new profile avatar.
+	</div>
+
+	{% if Avatars|length == 0 %}
+		<div class="formRow" style="padding-top:20px;">There are no avatars in this group yet.</div>
+	{% else %}
+		{% for avatar in Avatars %}
+			<div class="avatarBucket" onclick="window.location='{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ loop.index0 }}'" style="cursor:pointer;">
+				<div id="avatarBlockFull">
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ loop.index0 }}">
+						<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_full.jpg" id="avatar_full_img" width="184" height="184" border="0" />
+					</a>
+					<p class="avatarSizeDesc">184px</p>
+				</div>
+				<div id="avatarBlockMedium">
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ loop.index0 }}">
+						<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_medium.jpg" id="avatar_medium_img" width="64" height="64" border="0" />
+					</a>
+					<p class="avatarSizeDesc">64px</p>
+				</div>
+				<div id="avatarBlockIcon">
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ loop.index0 }}">
+						<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}.jpg" id="avatar_icon_img" width="32" height="32" border="0" />
+					</a>
+					<p class="avatarSizeDesc">32px</p>
+				</div>
+			</div>
+			{% if loop.index is even %}<br clear="all" />{% endif %}
+		{% endfor %}
+		<br clear="all" />
+	{% endif %}
+</div>
+</div>
+{% endblock %}

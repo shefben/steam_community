@@ -1,0 +1,74 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Game Group Avatars</div>
+<div class="adminPageSubtitle">
+	Upload and manage pre-made avatars users can pick from on the
+	<a href="{{ BasePath }}/actions/GameAvatars/" target="_blank">Game Avatars page</a>.
+	&nbsp;|&nbsp;
+	<a href="{{ BasePath }}/admin/official_groups">Add or manage games &raquo;</a>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Select Game Group</div>
+	{% if GameGroups|length == 0 %}
+		<p style="color:#aaa;font-size:11px;margin-top:8px;">
+			No official game groups exist yet.
+			<a href="{{ BasePath }}/admin/official_groups" class="adminBtn btnGreen" style="margin-left:8px;">Create one &raquo;</a>
+		</p>
+	{% else %}
+		<form method="GET" action="{{ BasePath }}/admin/game_avatars" style="margin-top:8px;">
+			<select name="group" style="background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;padding:4px;">
+				<option value="0">-- Select Group --</option>
+				{% for g in GameGroups %}
+					<option value="{{ g.UniqueID }}"{% if g.UniqueID == SelectedGroup %} selected{% endif %}>{{ g.name }}{% if g.game_appid %} (AppID: {{ g.game_appid }}){% endif %}</option>
+				{% endfor %}
+			</select>
+			<button type="submit" class="adminBtn">Load</button>
+			{% if SelectedGroup > 0 %}
+				<a href="{{ BasePath }}/admin/group_edit?id={{ SelectedGroup }}" class="adminBtn" style="margin-left:8px;">Edit Game Profile</a>
+			{% endif %}
+		</form>
+	{% endif %}
+</div>
+
+{% if SelectedGroup > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Upload New Avatar for {{ SelectedGroupName }}</div>
+	<form method="POST" action="{{ BasePath }}/actions/AdminGameAvatarManage" enctype="multipart/form-data" style="margin-top:8px;">
+		<input type="hidden" name="action" value="upload" />
+		<input type="hidden" name="group_id" value="{{ SelectedGroup }}" />
+		<input type="file" name="avatar" accept="image/*" style="color:#ccc;" />
+		<button type="submit" class="adminBtn btnGreen">Upload Avatar</button>
+	</form>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Current Avatars ({{ Avatars|length }})</div>
+	{% if Avatars|length == 0 %}
+		<p style="color:#aaa;font-size:11px;">No avatars uploaded yet.</p>
+	{% else %}
+		<div style="margin-top:10px;">
+		{% for avatar in Avatars %}
+			<div style="display:inline-block;background:#1a1a1a;border:1px solid #3a3a3a;padding:8px;margin:4px;text-align:center;vertical-align:top;">
+				<div style="margin-bottom:4px;">
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_full.jpg" width="92" height="92" style="border:1px solid #333;" />
+				</div>
+				<div>
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_medium.jpg" width="32" height="32" />
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}.jpg" width="16" height="16" />
+				</div>
+				<div style="margin-top:6px;font-size:10px;color:#666;">Order: {{ avatar.SortOrder }}</div>
+				<form method="POST" action="{{ BasePath }}/actions/AdminGameAvatarManage" style="margin-top:4px;">
+					<input type="hidden" name="action" value="delete" />
+					<input type="hidden" name="avatar_id" value="{{ avatar.UniqueID }}" />
+					<input type="hidden" name="group_id" value="{{ SelectedGroup }}" />
+					<button type="submit" class="adminBtn btnRed" style="font-size:10px;" onclick="return confirm('Delete this avatar?')">Delete</button>
+				</form>
+			</div>
+		{% endfor %}
+		</div>
+	{% endif %}
+</div>
+{% endif %}
+{% endblock %}

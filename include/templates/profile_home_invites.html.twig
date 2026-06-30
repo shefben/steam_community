@@ -1,0 +1,141 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_home.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/profile_home_functions.js?v=3"></script>
+<script type="text/javascript" language="javascript">
+var processURL = '{{ BasePath }}/profiles/{{ ProfileSteamID }}/home_process';
+var cgroupinvites = {{ TotalGroupInvites }};
+var cplayerinvites = {{ TotalFriendInvites }};
+var ckicks = 0;
+</script>
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents" class="clearfix">
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status -->
+			<div id="profileStatus">Profile Status: <a href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/edit/settings">Public</a></div>
+<!-- actions section -->
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+
+<!-- stats section -->
+{% include '/profile/sidebar_stats.html.twig' %}
+<!-- /stats section -->
+
+		</div>
+<!-- /right side contents -->
+
+		<h2>Control Panel</h2>
+		<h1>{{ profile_username }}</h1>
+
+		<div class="vbreak">&nbsp;</div>
+
+		<div id="tabs">
+{% include '/settings/tab.html.twig' %}
+		</div>
+
+
+<!-- invites section -->
+	<div class="mainSectionHeader">Invites</div>
+{% if TotalFriendInvites > 0 %}
+	<p class="sectionText">
+		<span id="pinvites_singular" style="display:{% if TotalFriendInvites == 1 %}inline{% else %}none{% endif %};">You have 1 friend invite</span>
+		<span id="pinvites_plural" class="inviteHeader"{% if TotalFriendInvites == 1 %} style="display:none;"{% endif %}>You have <span id="pinvites_count">{{ TotalFriendInvites }}</span> friend invites</span>
+		<span id="pinvites_ignoreall"><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkStandard" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/home_process?action=ignoreAll&type=friends">Ignore All</a></span>
+	</p>
+{% for invite in PendingFriendInvites %}
+		<div id="invite__{{ invite.accountID }}_">
+		<div class="leftBlockExtendedDetails">
+			<div class="inviterBlock">
+				<div class="acceptDeclineBlock"><a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'accept' )">Accept</a>&nbsp;&nbsp;
+					<a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'ignore' )">Ignore</a>&nbsp;&nbsp;
+					<a class="linkStandard" href="javascript:FriendAccept( '{{ invite.accountID }}', 'block' )">Block</a>
+				</div>
+				<div class="inviterBlockIcon">
+					<div class="iconHolder_default"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ invite.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ invite.avatar }}.jpg" alt=""></a></div></div>
+				</div>
+				<div class="eventTitle"><a class="linkTitle" href="{{ BasePath }}/profiles/{{ invite.steamid }}">{{ invite.nickname }}</a></div>
+				<div class="leftLongInviterSmallText">
+					{{ invite.common_text }}
+				</div>
+			</div>
+		</div>
+		</div>
+	<div style="clear: left; margin-bottom: 1px;"></div>
+{% endfor %}
+{% else %}
+	<p class="sectionText">
+		<span id="pinvites_singular" style="display:none;">You have 1 friend invite</span>
+		<span id="pinvites_plural" class="inviteHeader">You have <span id="pinvites_count">0</span> friend invites</span>
+		<span id="pinvites_ignoreall" style="display:none;"><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkStandard" href="#">Ignore All</a></span>
+	</p>
+{% endif %}
+
+{% if TotalGroupInvites > 0 %}
+	<p class="sectionText">
+		<span id="ginvites_singular" style="display:{% if TotalGroupInvites == 1 %}inline{% else %}none{% endif %};">You have 1 group invite</span>
+		<span id="ginvites_plural" class="inviteHeader"{% if TotalGroupInvites == 1 %} style="display:none;"{% endif %}>You have <span id="ginvites_count">{{ TotalGroupInvites }}</span> group invites</span>
+		<span id="ginvites_ignoreall"><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkStandard" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/home_process?action=ignoreAll&type=groups">Ignore All</a></span>
+	</p>
+{% for invite in PendingGroupInvites %}
+		<div id="invite__{{ invite.groupID }}_">
+		<div class="leftBlockExtendedDetails">
+			<div class="inviterBlock">
+				<div class="acceptDeclineBlock">
+					<a class="linkStandard" href="javascript:GroupAccept( '{{ invite.groupID }}', 'accept' )">Accept</a>&nbsp;&nbsp;
+					<a class="linkStandard" href="javascript:GroupAccept( '{{ invite.groupID }}', 'ignore' )">Ignore</a>
+				</div>
+				<div class="inviterBlockMedium">
+					<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ invite.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ invite.avatar }}_medium.jpg" /></a></div></div>
+				</div>
+				<p><a class="linkTitle" href="{{ BasePath }}/groups/{{ invite.url }}">{{ invite.name }}</a>{% if not invite.is_public %} - Private{% else %}<span class="pubGroup"> - Public</span>{% endif %}<br />
+				<div class="memberRow">
+					<a class="linkStandard" href="{{ BasePath }}/groups/{{ invite.url }}/members/">{{ invite.member_count }}&nbsp;Members</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>In-Game ({{ invite.ingame_count }})<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">Online ({{ invite.online_count }})</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>In Chat ({{ invite.chatting_count }})
+				</div>
+{% if invite.invited_by_name %}
+				<div class="memberRow">Invited by <a class="linkStandard" href="{{ BasePath }}/profiles/{{ invite.invited_by_steamid }}">{{ invite.invited_by_name }}</a>
+{% if invite.friends_in_group > 0 %}
+					<span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span>You have {{ invite.friends_in_group }} Friend{{ invite.friends_in_group > 1 ? 's' : '' }} in this group
+{% endif %}
+				</div>
+{% endif %}
+				</p>
+			</div>
+		</div>
+		<div style="clear: left; margin-bottom: 15px;"></div>
+		</div>
+{% endfor %}
+{% else %}
+	<p class="sectionText">
+		<span id="ginvites_singular" style="display:none;">You have 1 group invite</span>
+		<span id="ginvites_plural" class="inviteHeader">You have <span id="ginvites_count">0</span> group invites</span>
+		<span id="ginvites_ignoreall" style="display:none;"><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span> <a class="linkStandard" href="#">Ignore All</a></span>
+	</p>
+{% endif %}
+
+<!-- /invites section -->
+
+	<br clear="all" />
+
+	</div>
+</div>
+{%- endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

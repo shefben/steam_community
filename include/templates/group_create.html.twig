@@ -1,0 +1,156 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_list.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript" src="{{ BasePath }}/public/javascript/prototype-1.6.0.2.js"></script>
+<script type="text/javascript">
+var avail_groupName = false;
+var avail_abbreviation = false;
+var avail_groupLink = false;
+
+function checkAvail(field) {
+	var el = document.getElementById(field);
+	if (!el) return;
+	var value = el.value.strip();
+	if (value === '') return;
+
+	var resultsEl = document.getElementById(field + '_results');
+	if (!resultsEl) return;
+
+	var url = '{{ BasePath }}/actions/GroupCreate?checkAvail=1&field=' + encodeURIComponent(field) + '&value=' + encodeURIComponent(value);
+
+	new Ajax.Request(url, {
+		method: 'get',
+		onSuccess: function(transport) {
+			var json = transport.responseText.evalJSON();
+			if (json.available) {
+				var msg = '';
+				if (field === 'groupName') {
+					msg = 'The group name, ' + value.escapeHTML() + ', is available!';
+				} else if (field === 'abbreviation') {
+					msg = 'Group abbreviation is OK.';
+				} else if (field === 'groupLink') {
+					msg = 'The group link, ' + value.escapeHTML() + ', is available!';
+				}
+				resultsEl.innerHTML = '<b style="color:#ffffff;">' + msg + '</b>';
+				window['avail_' + field] = true;
+			} else {
+				var msg = '';
+				if (field === 'groupName') {
+					msg = value.escapeHTML() + ' is already taken, choose another name';
+				} else if (field === 'abbreviation') {
+					msg = 'Group abbreviation is in use! Please use a different abbreviation.';
+				} else if (field === 'groupLink') {
+					msg = 'The group link, ' + value.escapeHTML() + ', is taken! Please select a different group link.';
+				}
+				resultsEl.innerHTML = '<span style="color:#ff0000;">' + msg + '</span>';
+				window['avail_' + field] = false;
+			}
+		},
+		onFailure: function() {
+			resultsEl.innerHTML = '<span style="color:#ff0000;">Error checking availability</span>';
+		}
+	});
+}
+
+function validateFields() {
+	var groupName = $F('groupName').strip();
+	var abbreviation = $F('abbreviation').strip();
+	var groupLink = $F('groupLink').strip();
+	var bIsPublic = $('bIsPublicTrue') && $('bIsPublicTrue').checked ? '1' : '0';
+
+	if (groupName === '' || abbreviation === '' || groupLink === '') {
+		alert('Please fill in all fields.');
+		return;
+	}
+
+	if (!avail_groupName || !avail_abbreviation || !avail_groupLink) {
+		alert('Please check availability for all fields before creating the group.');
+		return;
+	}
+
+	window.location.href = '{{ BasePath }}/actions/GroupCreate?step=1'
+		+ '&groupName=' + encodeURIComponent(groupName)
+		+ '&abbreviation=' + encodeURIComponent(abbreviation)
+		+ '&groupLink=' + encodeURIComponent(groupLink)
+		+ '&bIsPublic=' + bIsPublic;
+}
+</script>
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Create a Group</h2>
+{% endblock %}
+
+{% block main %}
+	<div style="margin-right: 136px; margin-left: 136px; color: #959595; font-size: 12px; margin-bottom: 8px;">
+{% if Error == 'taken' %}
+		<div style="color: #ff0000; margin-bottom: 12px;">One or more of the values you chose are already taken. Please try again.</div>
+{% elseif Error == 'db' %}
+		<div style="color: #ff0000; margin-bottom: 12px;">A database error occurred. Please try again.</div>
+{% endif %}
+		Create groups to simplify talking to your friends, coordinating times to play together, even making plans for lunch! Groups are as casual or competitive as you want them to be &ndash; you don't have to play matches or compete in tournaments &ndash; make groups for your different groups of friends, to meet new people, or organize get-togethers in your area.
+		<br /><br /><br />
+		<div class="form" style="margin-left: 80px;">
+			<div class="formRow" style="margin-left: 25px;">
+				Group Name:&nbsp;&nbsp;
+				<input type="text" class="dynInput inputText" name="groupName" id="groupName" size="20" value="" onchange="avail_groupName=false" />
+				<input type="button" value="Check Availability" onclick="checkAvail('groupName')" />
+			</div>
+			<div id="groupName_results" style="margin-left: 25px; margin-top: 4px;"></div>
+			<br /><br /><br /><br />
+
+			<div class="formRow" style="margin-left: 29px;">
+				Abbreviation:&nbsp;&nbsp;
+				<input type="text" class="dynInput inputText" name="abbreviation" id="abbreviation" size="20" value="" onchange="avail_abbreviation=false" />
+				<input type="button" value="Check Availability" onclick="checkAvail('abbreviation')" />
+			</div>
+			<a style="margin-left: -11px; display: block; font-size: 10px; color: #bdbdbd; text-decoration: none;" href="#">What is an abbreviation?</a>
+			<div id="abbreviation_results" style="margin-left: 29px; margin-top: 4px;"></div>
+			<br /><br /><br /><br />
+
+			<div class="formRow" style="margin-left: 36px;">
+				Group Link:&nbsp;
+				http://steamcommunity.com/groups/
+				<input type="text" class="dynInput inputText" name="groupLink" id="groupLink" value="" onchange="avail_groupLink=false" />
+				<input type="button" value="Check Availability" onclick="checkAvail('groupLink')" />
+			</div>
+			<a href="#" style="margin-left: 5px; display: block; text-align: justify; font-size: 10px; color: #bdbdbd; text-decoration: none;">What is a group link?</a>
+			<div id="groupLink_results" style="margin-left: 36px; margin-top: 4px;"></div>
+			<br /><br /><br /><br />
+
+			<div class="formRow" style="margin-left: 24px;">
+				Public Group?&nbsp;&nbsp;&nbsp;
+				<table border="0" cellspacing="0" cellpadding="0" style="display: inline-table; border: 1px solid #111; background: #1b1b1b; border-collapse: separate; border-spacing: 0;">
+				<tr>
+					<td style="border: 1px solid #bfbfbf; padding: 1px 1px 3px 1px; width: 16px; height: 16px; background: #1b1b1b;">
+						<input type="checkbox" name="bIsPublic" id="bIsPublicTrue" value="1" style="top: 1px; left: 2px; display: block; margin: 0; width: 12px; height: 12px;" />
+					</td>
+				</tr>
+				</table>
+			</div>
+			<a href="#" style="margin-left: -5px; display: block; font-size: 10px; color: #bdbdbd; text-decoration: none;">What is a public group?</a>
+			<br /><br /><br /><br />
+
+			<div class="formRow" style="margin-left: -6px;">
+				<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+				<div class="formRowFields">
+					<a onmouseout="iSwap('createImage','{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif')" onmouseover="iSwap('createImage','{{ ActiveTheme|default('skin_1') }}/buttonCreateOver.gif')" href="javascript:validateFields()">
+						<img border="0" height="25" width="104" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif" id="createImage" />
+					</a>
+				</div>
+				<div class="formRowTitle">&nbsp;<span class="titleSubtext"></span></div>
+			</div>
+		</div>
+	</div>
+
+	<br clear="all" />
+	<br />
+{% endblock %}
+
+{% block footer %}{{ "\n" }}{% endblock %}

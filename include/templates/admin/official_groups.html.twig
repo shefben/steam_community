@@ -1,0 +1,99 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Official Groups</div>
+<div class="adminPageSubtitle">Manage official game groups and their properties</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Create New Official Group</div>
+	<form method="POST" action="{{ BasePath }}/admin/official_groups" style="margin-top:10px;">
+		<input type="hidden" name="og_action" value="create_official" />
+		<table style="border-spacing:8px;">
+			<tr>
+				<td style="color:#ccc;font-size:11px;text-align:right;">Name:</td>
+				<td><input type="text" name="name" style="width:300px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;" required /></td>
+			</tr>
+			<tr>
+				<td style="color:#ccc;font-size:11px;text-align:right;">Abbreviation:</td>
+				<td><input type="text" name="abbreviation" style="width:120px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;" /></td>
+			</tr>
+			<tr>
+				<td style="color:#ccc;font-size:11px;text-align:right;">Custom URL:</td>
+				<td><input type="text" name="url" style="width:200px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;" /></td>
+			</tr>
+			<tr>
+				<td style="color:#ccc;font-size:11px;text-align:right;">Game AppID:</td>
+				<td><input type="number" name="game_appid" value="0" style="width:100px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;" /></td>
+			</tr>
+			<tr>
+				<td style="color:#ccc;font-size:11px;text-align:right;">Game Logo Hash:</td>
+				<td><input type="text" name="game_logo_hash" style="width:340px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;" /></td>
+			</tr>
+			<tr>
+				<td></td>
+				<td><button type="submit" class="adminBtn btnGreen">Create Official Group</button></td>
+			</tr>
+		</table>
+	</form>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Official Groups ({{ OfficialGroups|length }})</div>
+
+	{% if OfficialGroups|length == 0 %}
+		<p style="color:#aaa;font-size:11px;">No official groups yet.</p>
+	{% else %}
+		<table class="adminTable" style="width:100%;margin-top:10px;">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Name</th>
+					<th>URL</th>
+					<th>AppID</th>
+					<th>Members</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+			{% for group in OfficialGroups %}
+				<tr>
+					<td>{{ group.UniqueID }}</td>
+					<td>
+						<a href="{{ BasePath }}/groups/{{ group.url|default(group.UniqueID) }}" target="_blank" style="color:#8bc53f;">{{ group.name }}</a>
+						{% if group.abbreviated_name %} ({{ group.abbreviated_name }}){% endif %}
+					</td>
+					<td style="color:#aaa;">{{ group.url|default('—') }}</td>
+					<td>{{ group.game_appid|default(0) }}</td>
+					<td>{{ group.member_count }}</td>
+					<td>
+						<a href="{{ BasePath }}/admin/group_edit?id={{ group.UniqueID }}" class="adminBtn" style="font-size:10px;">Edit</a>
+						<a href="{{ BasePath }}/admin/group_moderation?id={{ group.UniqueID }}" class="adminBtn" style="font-size:10px;">Moderate</a>
+						<a href="{{ BasePath }}/admin/game_avatars?group={{ group.UniqueID }}" class="adminBtn" style="font-size:10px;">Avatars</a>
+						<a href="{{ BasePath }}/admin/game_art?group={{ group.UniqueID }}" class="adminBtn" style="font-size:10px;">Art</a>
+						<form method="POST" action="{{ BasePath }}/admin/official_groups" style="display:inline;">
+							<input type="hidden" name="og_action" value="toggle_official" />
+							<input type="hidden" name="group_id" value="{{ group.UniqueID }}" />
+							<input type="hidden" name="new_state" value="0" />
+							<button type="submit" class="adminBtn btnRed" style="font-size:10px;" onclick="return confirm('Remove official status?')">Remove Official</button>
+						</form>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="6" style="padding:4px 10px;border-top:none;">
+						<form method="POST" action="{{ BasePath }}/admin/official_groups" style="display:inline;">
+							<input type="hidden" name="og_action" value="update_game" />
+							<input type="hidden" name="group_id" value="{{ group.UniqueID }}" />
+							<span style="color:#aaa;font-size:10px;">AppID:</span>
+							<input type="number" name="game_appid" value="{{ group.game_appid|default(0) }}" style="width:80px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;font-size:10px;" />
+							<span style="color:#aaa;font-size:10px;">Logo Hash:</span>
+							<input type="text" name="game_logo_hash" value="{{ group.game_logo_hash|default('') }}" style="width:250px;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;font-size:10px;" />
+							<button type="submit" class="adminBtn" style="font-size:10px;">Update Game Info</button>
+						</form>
+					</td>
+				</tr>
+			{% endfor %}
+			</tbody>
+		</table>
+	{% endif %}
+</div>
+{% endblock %}

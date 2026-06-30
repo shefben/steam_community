@@ -1,0 +1,89 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_comments.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script language="javascript" type="text/javascript" src="{{ BasePath }}/public/javascript/comment_functions.js"></script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents">
+		<div id="topGroupAvatar">
+			<div class="mediumHolder_default"><div class="avatarMedium"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ GroupMediumAvatar }}" /></a></div></div>
+		</div>
+		<h2>Comments</h2>
+		<h1><a id="topNameLink" href="{{ BasePath }}/groups/{{ GroupUrl }}">{{ GroupName }}</a></h1>
+
+		<br />
+		<br />
+
+{% if IsLoggedIn %}
+		<div class="commentNotes">
+			<form class="smallForm" id="commentEditForm" name="commentEditForm" method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/addcomment">
+			<input type="hidden" name="adding" value="1" />
+			<textarea onkeyup="checkCommentInput()" onpaste="checkCommentInput()" onfocus="clearCommentInput()" onblur="restoreCommentInput()" cols="70" rows="1" name="comment" id="commentInput">Post a comment here...</textarea>
+			<div id="commentSave" style="display: none;">
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onMouseover="iSwap('imageSave','{{ ActiveTheme|default('skin_1') }}/buttonPost2Over.gif')" onMouseout="iSwap('imageSave','{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif')">
+					<img id="imageSave" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif" width="80" height="20" border="0" style="border:0;" alt="Save" />
+				</button>
+			</div>
+			</form>
+		</div>
+{% else %}
+		<div class="commentNotes">You must be logged on to add comments.</div>
+{% endif %}
+		<br />
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}			</div>
+			<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalComments }} Comments</p>
+		</div>
+		<br />
+{% for comment in Comments %}
+		<div class="commentBlock">
+			<div class="commentBlockControl">
+{% if IsLoggedIn and (IsGroupAdmin or comment.author == MyUserID) %}
+				<form method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/delcomment" style="display:inline;"><input type="hidden" name="commentid" value="{{ comment.commentid }}" /><a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this comment?')){this.parentNode.submit();}">Delete</a></form>
+{% else %}
+				&nbsp;
+{% endif %}
+			</div>
+{% if comment.status > 0 %}
+			<div class="commentAuthorAvatar"><div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ comment.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ comment.avatar }}.jpg" /></a></div></div></div>
+{% else %}
+			<div class="commentAuthorAvatar"><div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ comment.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ comment.avatar }}.jpg" /></a></div></div></div>
+{% endif %}
+			<div class="commentContentBlock">
+				<div class="commentByline"><a class="linkStandard" href="{{ BasePath }}/profiles/{{ comment.steamid }}">{{ comment.nickname }}</a> posted on {{ comment.date }}</div>
+				<div class="commentContent">
+					{{ comment.comment }}
+					<br />
+				</div>
+				<div class="commentBreaker"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/darkGreyDot.gif" width="567" height="1" border="0" /></div>
+			</div>
+		</div>
+{% endfor %}
+
+		<br clear="left" />
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}			</div>
+			<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalComments }} Comments</p>
+		</div>
+		<br clear="all" />
+		<br clear="all" />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}

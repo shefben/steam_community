@@ -1,0 +1,136 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Edit User #{{ EditUserID }}</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/users">&laquo; Back to Users</a> |
+	<a href="{{ BasePath }}/profiles/{{ EditSteamID64 }}">View Profile</a> |
+	<a href="{{ BasePath }}/admin/user_stats?id={{ EditUserID }}">User Stats</a> |
+	<a href="{{ BasePath }}/admin/user_comments?id={{ EditUserID }}">Comments</a>
+</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess">Profile saved successfully.</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Account Info</div>
+	<table class="adminTable">
+		<tr><td style="width:150px;color:#888;">Account ID</td><td>{{ EditUserID }}</td></tr>
+		<tr><td style="color:#888;">SteamID64</td><td>{{ EditSteamID64 }}</td></tr>
+		<tr><td style="color:#888;">Username</td><td>{{ UserData.UniqueUserName }}</td></tr>
+		<tr><td style="color:#888;">Email</td><td>{{ UserData.Email|default('Not set') }}</td></tr>
+		<tr><td style="color:#888;">Created</td><td>{{ UserData.AccountCreationTime|default('Unknown') }}</td></tr>
+		<tr><td style="color:#888;">Banned</td><td>
+			{% if UserData.IsBanned == 1 %}
+				<span class="adminBadge badgeRed">Banned</span>
+				<a href="#" class="adminBtn btnSmall btnGreen" onclick="adminBanUser({{ EditUserID }}, 'unban'); return false;">Unban</a>
+			{% else %}
+				<span class="adminBadge badgeGreen">Active</span>
+				<a href="#" class="adminBtn btnSmall btnRed" onclick="adminBanUser({{ EditUserID }}, 'ban'); return false;">Ban</a>
+			{% endif %}
+		</td></tr>
+		<tr><td style="color:#888;">Status</td><td>
+			{% if FriendData.status > 0 %}<span class="adminBadge badgeGreen">Online</span>{% else %}<span class="adminBadge badgeGray">Offline</span>{% endif %}
+		</td></tr>
+		<tr><td style="color:#888;">Last Login</td><td>{{ FriendData.last_login|default('Never') }}</td></tr>
+	</table>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Profile</div>
+	<div style="margin-bottom:10px;">
+		<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ AvatarPath }}_medium.jpg" style="vertical-align:middle;" />
+	</div>
+
+	<form method="POST" action="{{ BasePath }}/admin/user_edit?id={{ EditUserID }}" class="adminForm">
+		<input type="hidden" name="save_profile" value="1" />
+
+		<div class="adminFormRow">
+			<label>Nickname</label>
+			<input type="text" name="nickname" value="{{ FriendData.nickname|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Real Name</label>
+			<input type="text" name="real_name" value="{{ ProfileData.real_name|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Headline</label>
+			<input type="text" name="headLine" value="{{ ProfileData.headLine|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Summary</label>
+			<textarea name="summary" class="adminTextarea">{{ ProfileData.summary|default('') }}</textarea>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Custom URL</label>
+			<input type="text" name="profile_url" value="{{ ProfileData.profile_url|default('') }}" class="adminInput adminInputWide" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Country</label>
+			<select name="country" class="adminSelect">
+				<option value="">(None)</option>
+				{% for code, name in Countries %}
+					<option value="{{ code }}"{% if ProfileData.country is defined and ProfileData.country == code %} selected{% endif %}>{{ name }}</option>
+				{% endfor %}
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>State</label>
+			<input type="text" name="state" value="{{ ProfileData.state|default('') }}" class="adminInput adminInputMedium" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>City</label>
+			<input type="text" name="city" value="{{ ProfileData.city|default('') }}" class="adminInput adminInputMedium" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Website 1 Title / URL</label>
+			<input type="text" name="website_title1" value="{{ ProfileData.website_title1|default('') }}" class="adminInput adminInputMedium" placeholder="Title" />
+			<input type="text" name="website_url1" value="{{ ProfileData.website_url1|default('') }}" class="adminInput adminInputMedium" placeholder="URL" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Website 2 Title / URL</label>
+			<input type="text" name="website_title2" value="{{ ProfileData.website_title2|default('') }}" class="adminInput adminInputMedium" placeholder="Title" />
+			<input type="text" name="website_url2" value="{{ ProfileData.website_url2|default('') }}" class="adminInput adminInputMedium" placeholder="URL" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Website 3 Title / URL</label>
+			<input type="text" name="website_title3" value="{{ ProfileData.website_title3|default('') }}" class="adminInput adminInputMedium" placeholder="Title" />
+			<input type="text" name="website_url3" value="{{ ProfileData.website_url3|default('') }}" class="adminInput adminInputMedium" placeholder="URL" />
+		</div>
+
+		<div class="adminFormRow">
+			<label>Profile Visibility</label>
+			<select name="profile_visibility" class="adminSelect">
+				<option value="0"{% if ProfileData.profile_visibility is defined and ProfileData.profile_visibility == 0 %} selected{% endif %}>Public</option>
+				<option value="1"{% if ProfileData.profile_visibility is defined and ProfileData.profile_visibility == 1 %} selected{% endif %}>Friends Only</option>
+				<option value="2"{% if ProfileData.profile_visibility is defined and ProfileData.profile_visibility == 2 %} selected{% endif %}>Private</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<label>Comment Permissions</label>
+			<select name="comment_permissions" class="adminSelect">
+				<option value="0"{% if ProfileData.comment_permissions is defined and ProfileData.comment_permissions == 0 %} selected{% endif %}>Public</option>
+				<option value="1"{% if ProfileData.comment_permissions is defined and ProfileData.comment_permissions == 1 %} selected{% endif %}>Friends Only</option>
+				<option value="2"{% if ProfileData.comment_permissions is defined and ProfileData.comment_permissions == 2 %} selected{% endif %}>Disabled</option>
+			</select>
+		</div>
+
+		<div class="adminFormRow">
+			<button type="submit" class="adminBtn btnGreen">Save Changes</button>
+			<a href="{{ BasePath }}/admin/users" class="adminBtn">Cancel</a>
+		</div>
+	</form>
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+# Capture the profile ID and the action
+
+# Cache site assets for a more seamless experience.
+<FilesMatch "\.(?i:gif|jpe?g|png|ico|swf)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "max-age=172800, public, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+RewriteEngine On
+
+# PROFILE VIEW
+RewriteRule ^profiles/([a-z0-9]+)$ profile.php?id=$1&action=view [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/$ profile.php?id=$1&action=view [QSA,L]
+
+# PROFILE HOME
+RewriteRule ^profiles/([a-z0-9]+)/home$ profile.php?id=$1&action=home [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/home/invites$ profile.php?id=$1&action=home_invites [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/home/groups$ profile.php?id=$1&action=home_groups [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/home2$ profile.php?id=$1&action=home2 [QSA,L]
+
+# PROFILE EDIT
+RewriteRule ^profiles/([a-z0-9]+)/edit$ profile.php?id=$1&action=edit [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/edit/settings$ profile.php?id=$1&action=settings [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/edit/groups$ profile.php?id=$1&action=groups [QSA,L]
+
+# BLOTTER SETTINGS
+RewriteRule ^profiles/([a-z0-9]+)/blotteredit$ profile.php?id=$1&action=blotteredit [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/blotteredit/save$ profile.php?id=$1&action=blotteredit_save [QSA,L]
+
+# PROFILE HISTORY
+RewriteRule ^profiles/([a-z0-9]+)/myhistory$ profile.php?id=$1&action=myhistory [QSA,L]
+
+# PROFILE HOME PROCESS
+RewriteRule ^profiles/([a-z0-9]+)/home_process$ actions/homeprocess.php?id=$1 [QSA,L]
+
+# GAME GROUP PAGES
+RewriteRule ^games/([A-Za-z0-9_-]+)/?$ gamegroup.php?url=$1&action=view [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/members/?$ gamegroup.php?url=$1&action=members [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/allcomments/?$ gamegroup.php?url=$1&action=allcomments [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/Avatar/List/?$ gamegroup.php?url=$1&action=avatarlist [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/Avatar/Preview/([0-9]+)/?$ gamegroup.php?url=$1&action=avatarpreview&idx=$2 [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/GameArt/?$ gamegroup.php?url=$1&action=gameart [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/announcements/?$ gamegroup.php?url=$1&action=announcements [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/announcements/detail/([0-9]+)/?$ gamegroup.php?url=$1&action=announcementdetail&gid=$2 [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/events/?$ gamegroup.php?url=$1&action=events [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/events/([0-9]+)/?$ gamegroup.php?url=$1&action=eventdetail&gid=$2 [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/join$ gamegroup.php?url=$1&action=join [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/leave$ gamegroup.php?url=$1&action=leave [QSA,L]
+RewriteRule ^games/([A-Za-z0-9_-]+)/addcomment$ gamegroup.php?url=$1&action=addcomment [QSA,L]
+
+# GROUP PROFILE
+RewriteRule ^groups/([A-Za-z0-9_-]+)$ group.php?url=$1&action=view [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/$ group.php?url=$1&action=view [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/members$ group.php?url=$1&action=members [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/members/$ group.php?url=$1&action=members [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/allcomments$ group.php?url=$1&action=allcomments [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/announcements/create/?$ group.php?url=$1&action=createannouncement [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/announcements/detail/([0-9]+)/?$ group.php?url=$1&action=announcementdetail&gid=$2 [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/announcements/?$ group.php?url=$1&action=announcements [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/events/create$ group.php?url=$1&action=createevent [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/events$ group.php?url=$1&action=events [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/rss/?$ group.php?url=$1&action=rss [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/history$ group.php?url=$1&action=history [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/edit$ group.php?url=$1&action=edit [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/addcomment$ group.php?url=$1&action=addcomment [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/delcomment$ group.php?url=$1&action=delcomment [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/friendsingroup$ group.php?url=$1&action=friendsingroup [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/events/([0-9]+)/?$ group.php?url=$1&action=eventdetail&gid=$2 [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/announcements/edit/([0-9]+)/?$ group.php?url=$1&action=editannouncement&gid=$2 [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/announcements/delete/([0-9]+)/?$ group.php?url=$1&action=deleteannouncement&gid=$2 [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/eventEdit$ group.php?url=$1&action=eventedit [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/membersManage$ group.php?url=$1&action=membersmanage [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/members/manage$ group.php?url=$1&action=membersmanage [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/permissions$ group.php?url=$1&action=permissions [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/permissionsEdit$ group.php?url=$1&action=permissions [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/pemissions$ group.php?url=$1&action=permissions [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/pemissionsEdit$ group.php?url=$1&action=permissions [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/chatBanManage$ group.php?url=$1&action=chatbans [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/managebans$ group.php?url=$1&action=chatbans [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/potwEdit$ group.php?url=$1&action=potwedit [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/settings$ group.php?url=$1&action=settings [QSA,L]
+RewriteRule ^groups/([A-Za-z0-9_-]+)/edit/profile$ group.php?url=$1&action=edit [QSA,L]
+
+# PROFILE MISC
+RewriteRule ^profiles/([a-z0-9]+)/friends$ profile.php?id=$1&action=friends [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/allcomments$ profile.php?id=$1&action=allcomments [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/addcomment$ profile.php?id=$1&action=addcomment [QSA,L]
+RewriteRule ^profiles/([a-z0-9]+)/delcomment$ profile.php?id=$1&action=delcomment [QSA,L]
+
+# PROFILE WELCOME
+RewriteRule ^profiles/([a-z0-9]+)/welcome$ profile.php?id=$1&action=welcome [QSA,L]
+
+
+# community public api
+RewriteRule ^actions/InitializeSession$ actions/initializesession.php [QSA,L]
+RewriteRule ^actions/FileUploader$ actions/fileupload.php [QSA,L]
+RewriteRule ^actions/Search$ actions/search.php [QSA,L]
+RewriteRule ^actions/EditProcess$ actions/editprocess.php [QSA,L]
+RewriteRule ^actions/WhatIsVAC$ actions/whatisvac.php [QSA,L]
+RewriteRule ^actions/WhatIsGameBan$ actions/whatisgameban.php [QSA,L]
+RewriteRule ^actions/GroupCreate$ actions/groupcreate.php [QSA,L]
+RewriteRule ^actions/GroupList$ actions/grouplist.php [QSA,L]
+RewriteRule ^actions/ReportAbuse$ actions/reportabuse.php [QSA,L]
+RewriteRule ^actions/GroupEvents$ actions/groupevents.php [QSA,L]
+RewriteRule ^actions/GetOwnedApps$ actions/getownedapps.php [QSA,L]
+RewriteRule ^actions/DoLogin$ actions/dologin.php [QSA,L]
+RewriteRule ^actions/GameAvatars/?$ actions/gameavatars.php [QSA,L]
+RewriteRule ^actions/GroupInvite$ actions/groupinvite.php [QSA,L]
+
+# ADMIN PANEL
+RewriteRule ^admin/?$ admin/index.php?action=dashboard [QSA,L]
+RewriteRule ^admin/([a-z_]+)$ admin/index.php?action=$1 [QSA,L]
+RewriteRule ^admin/([a-z_]+)/([a-z0-9_]+)$ admin/index.php?action=$1&subaction=$2 [QSA,L]
+
+# ADMIN AJAX ENDPOINTS
+RewriteRule ^actions/AdminSearchUsers$ actions/admin/search_users.php [QSA,L]
+RewriteRule ^actions/AdminBanUser$ actions/admin/ban_user.php [QSA,L]
+RewriteRule ^actions/AdminDeleteComment$ actions/admin/delete_comment.php [QSA,L]
+RewriteRule ^actions/AdminBulkAction$ actions/admin/bulk_action.php [QSA,L]
+RewriteRule ^actions/AdminUpdateSetting$ actions/admin/update_setting.php [QSA,L]
+RewriteRule ^actions/AdminSwitchTheme$ actions/admin/switch_theme.php [QSA,L]
+RewriteRule ^actions/AdminSearchGroups$ actions/admin/search_groups.php [QSA,L]
+RewriteRule ^actions/AdminExportLog$ actions/admin/export_log.php [QSA,L]
+RewriteRule ^actions/AdminRole$ actions/admin/admin_role.php [QSA,L]
+RewriteRule ^actions/AdminDeleteContent$ actions/admin/delete_content.php [QSA,L]
+RewriteRule ^actions/AdminGameAvatarManage$ actions/admin/game_avatar_manage.php [QSA,L]
+RewriteRule ^actions/AdminGameArtManage$ actions/admin/game_art_manage.php [QSA,L]
+
+# Below are standard rewrites.
+
+# Default avatars
+RewriteRule ^steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full\.jpg$ assets/ugc/avatars/default_full.jpg [L]
+RewriteRule ^steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_medium\.jpg$ assets/ugc/avatars/default_medium.jpg [L]
+RewriteRule ^steamcommunity/public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb\.jpg$ assets/ugc/avatars/default.jpg [L]
+
+RewriteRule ^public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full\.jpg$ assets/ugc/avatars/default_full.jpg [L]
+RewriteRule ^public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_medium\.jpg$ assets/ugc/avatars/default_medium.jpg [L]
+RewriteRule ^public/images/avatars/fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb\.jpg$ assets/ugc/avatars/default.jpg [L]
+
+RewriteRule ^public/images/avatars/(.*)$ assets/ugc/avatars/$1 [L]
+RewriteRule ^steamcommunity/public/images/avatars/(.*)$ assets/ugc/avatars/$1 [L]
+RewriteRule ^public/(.*)$ assets/community/public/$1 [L]
+
+# app icon/header assets etc.
+RewriteRule ^steamcommunity/public/images/apps/(.*)$ assets/shared/apps/$1 [L]
+
+# Deny access to the vendor directory
+RewriteRule ^vendor/ - [R=404,L]
+
+# Deny access to the composer directory (if it exists)
+RewriteRule ^composer/ - [R=404,L]
+
+# Deny access to composer.json and composer.lock files
+RewriteRule ^composer\.(json|lock)$ - [R=404,L]
+
+# Deny access to geodata CSV files (only used server-side for import)
+RewriteRule ^public/geodata/ - [R=404,L]

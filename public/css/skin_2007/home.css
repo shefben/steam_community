@@ -1,0 +1,462 @@
+
+#mainBody {
+	width:820px;
+	margin:0;
+	padding:0;
+	text-align:left;
+}
+
+#mainBodyHeader {
+	width:820px;
+	height:7px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/mainBodyHeader.gif');
+}
+
+#topContents {
+	width:820px;
+	margin:0;
+	padding:0;
+	padding-top:8px;
+	padding-bottom:10px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/topContentsBG.gif');
+}
+
+#topContents h1 {
+	margin:0;
+	padding:0;
+	font-family:arial, tahoma, trebuchet ms, helvetica, sans-serif;
+	font-size:24px;
+	font-weight:bold;
+	color:#e1e1e1;
+	padding-left:24px;
+	padding-bottom:4px;
+}
+
+#topContents p {
+	margin:0;
+	padding:0;
+	padding-right:140px;
+	font-family: tahoma, arial, trebuchet ms, helvetica, sans-serif;
+	font-size:12px;
+	color:#898989;
+	line-height:16px;
+	padding-left:24px;
+	padding-bottom:4px;
+}
+
+#lowerContents {
+	margin:0;
+	padding:0;
+	width:820px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerContentsBG.gif');
+	padding-top:10px;
+}
+
+#lowerContentsImage {
+	padding-left:16px;
+}
+
+#lowerRightContents {
+	float:right;
+	width:254px;
+	margin:0;
+	padding:0;
+}
+
+#lowerRightContents h1 {
+	margin:0;
+	padding:0;
+	font-size:11px;
+	color:#e1e1e1;
+	font-weight:normal;
+}
+
+#rightActionBlockHeader {
+	width:254px;
+	height:9px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightActionBlockHeader.gif');
+}
+#rightActionBlockFooter {
+	width:254px;
+	height:9px;
+	margin:0;
+	margin-bottom:20px;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightActionBlockFooter.gif');
+}
+#rightActionBlock {
+	width:254px;
+	margin:0;
+	padding:0;
+	padding-bottom:6px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightActionBlockBG.gif');
+	background-repeat:repeat-y;
+}
+
+#rightActionBlock label {
+	display:block;
+	color:#898989;
+	font-size:12px;
+	margin:0;
+	padding:0;
+	padding-left:12px;
+}
+
+#rightActionBlock label.checkboxLabel {
+	display:inline;
+	color:#898989;
+	font-size:12px;
+	margin:0;
+	padding:0;
+	padding-left:5px;
+}
+
+#rightActionBlock h2 {
+	margin:0;
+	padding:0;
+	font-size:11px;
+	font-weight:bold;
+	color:#ff0000;
+	padding-left:12px;
+	padding-top:5px;
+}
+
+#rightActionBlock p{
+	margin:0;
+	padding:0;
+	padding-top:12px;
+	padding-bottom:2px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 11px;
+	color: #7c7c7c;
+	padding-left:12px;
+	padding-right:10px;
+}
+
+#rightSetupBlockHeader {
+	width:254px;
+	height:8px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockHeader.gif');
+}
+#rightSetupBlockFooter {
+	width:254px;
+	height:8px;
+	margin:0;
+	margin-bottom:8px;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockFooter.gif');
+}
+#rightSetupBlock {
+	width:254px;
+	height:78px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockBG.gif');
+	background-repeat:repeat-y;
+}
+
+#rightSetupBlock p{
+	margin:0;
+	padding:0;
+	padding-bottom:0px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 11px;
+	color: #7c7c7c;
+	padding-left:12px;
+	padding-right:10px;
+}
+
+#rightLowBlockHeader {
+	width:254px;
+	height:8px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockHeader.gif');
+}
+#rightLowBlockFooter {
+	width:254px;
+	height:8px;
+	margin:0;
+	margin-bottom:12px;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockFooter.gif');
+}
+#rightLowBlock {
+	width:254px;
+	margin:0;
+	padding:0;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/rightStatsBlockBG.gif');
+	background-repeat:repeat-y;
+}
+
+#rightLowBlock p{
+	margin:0;
+	padding:0;
+	padding-bottom:0px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 12px;
+	color: #7c7c7c;
+	padding-left:12px;
+	padding-right:10px;
+	padding-bottom:6px;
+	
+}
+
+.boldWhite {
+	font-weight:bold;
+	color:#bebebe;
+}	
+
+#rightLowBlock h2 {
+	margin:0;
+	padding:0;
+	font-size: 13px;
+	font-weight:bold;
+	color: #8bc53f;
+	font-family: tahoma, Arial, Helvetica, sans-serif;
+	padding-left:10px;
+	padding-right:10px;
+}	
+
+#rightTakeTour {
+	width:254px;
+	margin:0;
+	padding:0;
+	padding-left:12px;
+	color:#bebebe;
+	font-size:12px;
+}
+
+#dashBreak {
+	margin:0;
+	padding:0;
+	margin-top:5px;
+	margin-bottom:12px;
+	margin-left:10px;
+}
+
+input.textField {
+	margin-top:-2px;
+	margin-bottom:6px;
+	padding:2px;
+}
+input.textField,input.subImage {
+	margin-left:12px;
+}
+input.checkField {
+	margin-left:20px;
+	margin-bottom:4px;
+}
+input.subImage {
+	margin-top:6px;
+	border:0;
+}
+
+#lowerFeatures {
+	padding:0;
+	margin:0;
+	margin-left:16px;
+	padding-top:8px;
+	background-image:url(https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerFeaturesBG.gif);
+	background-repeat:repeat-y;
+	width:525px;
+}
+
+#lowerFeaturesTitle {
+	margin:0;
+	padding:0;
+	font-size: 13px;
+	font-weight:bold;
+	color: #8bc53f;
+	font-family: tahoma, Arial, Helvetica, sans-serif;
+	padding-left:10px;
+	padding-right:10px;
+}
+
+#lowerFeaturesLeft {
+	margin:0;
+	padding:0;
+	margin-left:10px;
+	width:276px;
+	float:left;
+}
+
+#lowerFeaturesRight {
+	margin:0;
+	padding:0;
+	width:220;
+	align:right;
+	padding-bottom:4px;
+}
+
+#lowerFeatures ul {
+	margin:0;
+	padding:0;
+	margin-left:20px;
+	padding-top:4px;
+	padding-bottom:4px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 12px;
+	line-height:20px;
+	color: #bebebe;
+	padding-left:10px;
+	padding-right:10px;
+	list-style-image: url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/bulletArrow.gif');
+}
+
+#lowerFeaturesHeader {
+	padding:0;
+	margin:0;
+	margin-left:16px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerContentsHeader.gif');
+	width:525px;
+	height:3px;
+}
+
+#lowerFeaturesFooter {
+	padding:0;
+	margin:0;
+	margin-left:16px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerContentsFooter.gif');
+	width:525px;
+	height:3px;
+	margin-bottom:8px;
+}
+
+#lowerBlurbsHeader {
+	padding:0;
+	margin:0;
+	margin-top:8px;
+	margin-left:16px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerBlurbsHeader.gif');
+	width:525px;
+	height:7px;
+}
+
+#lowerBlurbsFooter {
+	padding:0;
+	margin:0;
+	margin-left:16px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerBlurbsFooter.gif');
+	width:525px;
+	height:7px;
+}
+
+#lowerBlurbs {
+	padding:0;
+	margin:0;
+	margin-left:16px;
+	padding-top:2px;
+	background-image:url('https://web.archive.org/web/20071011084741im_/https://steamcommunity.com/public/images/skin_1/lowerBlurbsBG.gif');
+	width:525px;
+	height:160px;
+}
+
+#lowerBlurbsLeft {
+	margin:0;
+	padding:0;
+	width:260px;
+	float:left;
+}
+
+#lowerBlurbsRight {
+	margin:0;
+	padding:0;
+	width:260px;
+	float:left;
+}
+
+#lowerContents h1 {
+	margin:0;
+	padding:0;
+	font-family:arial, tahoma, trebuchet ms, helvetica, sans-serif;
+	font-size:24px;
+	font-weight:bold;
+	color:#e1e1e1;
+	padding-left:8px;
+	padding-bottom:4px;
+}
+
+#lowerBlurbs h2 {
+	margin:0;
+	padding:0;
+	font-size: 13px;
+	font-weight:bold;
+	color: #8bc53f;
+	font-family: tahoma, Arial, Helvetica, sans-serif;
+	padding-left:10px;
+	padding-right:10px;
+}	
+
+#lowerBlurbs p {
+	margin:0;
+	padding:0;
+	padding-top:4px;
+	padding-bottom:4px;
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 12px;
+	color: #7c7c7c;
+	padding-left:10px;
+	padding-right:10px;
+}
+
+a.linkBlue,a.linkBlue:Hover,a.linkBlue:visited,a.linkBlue:active {
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 12px;
+}
+
+.blurbsGreyHR {
+	margin:0;
+	padding:0;
+	height:1px;
+	margin-top:8px;
+	margin-bottom:8px;
+	margin-left:10px;
+	margin-right:10px;
+	background-color:#383839;
+}
+
+#setupButton {
+	padding-top:8px;
+	padding-left:5px;
+}
+
+#loggedInText {
+	font-family:tahoma, helvetica, arial, trebuchet ms, sans-serif;
+	font-size: 12px;
+	color: #bebebe;
+	padding-left:10px;
+	line-height:18px;
+}
+
+#loggedInName {
+	font-weight:bold;
+	font-size: 12px;
+	color: #bebebe;
+}
+/*
+     FILE ARCHIVED ON 08:47:41 Oct 11, 2007 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:10:09 Feb 11, 2026.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.658
+  exclusion.robots: 0.021
+  exclusion.robots.policy: 0.01
+  esindex: 0.013
+  cdx.remote: 7.119
+  LoadShardBlock: 240.214 (3)
+  PetaboxLoader3.datanode: 264.532 (4)
+  PetaboxLoader3.resolve: 46.549 (2)
+  load_resource: 78.207
+*/

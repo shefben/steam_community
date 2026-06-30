@@ -1,0 +1,106 @@
+  
+
+#BG_top {
+	position:relative;
+	background-image:url('/public/images/skin_2008/bg_top.gif');
+	background-repeat:no-repeat;
+	width:958px;
+	height:98px;
+	text-align: left;
+}
+#BG_bottom {
+	background-image:url('/public/images/skin_2008/bg_bottom.gif');
+	background-repeat:repeat-y;
+	width:958px;
+	text-align:left;
+}
+#BG_top h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	padding-top:29px;
+	font-size: 26px;
+	color: #898989;
+}
+#BG_top h1 {
+	font-weight:normal;
+	font-size: 24px;
+	line-height:1em;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:5px;
+	padding-bottom:13px;
+}
+#mainContents {
+	width:936px;
+	min-width:936px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:17px;
+	padding-top:24px;
+}
+
+#bodyContents {
+	width:628px;
+	padding-left:60px;
+	padding-top:40px;
+	color:#6a6a6a;
+	font-size:15px;
+	font-weight:bold;
+}
+
+#bodyContents>h1 {
+	font-size:15px;
+	font-weight:bold;
+	color:#898989;
+}
+
+#bodyContents>p {
+	margin:0;
+	padding:0;
+	padding-bottom:8px;
+	padding-top:8px;
+}
+
+.supportLink,.supportLink:hover,.supportLink:active,.supportLink:visited {
+	font-size:15px;
+	font-weight:bold;
+	text-decoration:none;
+}
+
+#bottomLinks {
+	position:relative;
+	width:894px;
+	margin:0;
+	padding:0;
+	margin-left:23px;
+	border:solid #252525 4px;
+}
+
+#bottomRightLinks {
+	float:right;
+}
+
+
+/*
+     FILE ARCHIVED ON 13:31:01 Apr 09, 2018 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 12:16:49 Jun 08, 2024.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 1.213
+  exclusion.robots: 0.16
+  exclusion.robots.policy: 0.14
+  esindex: 0.019
+  cdx.remote: 6.816
+  LoadShardBlock: 72.059 (3)
+  PetaboxLoader3.datanode: 68.628 (4)
+  PetaboxLoader3.resolve: 260.868 (2)
+  load_resource: 259.831
+*/

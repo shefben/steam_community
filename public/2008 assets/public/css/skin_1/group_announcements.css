@@ -1,0 +1,377 @@
+
+body {
+	background-color:#486069;
+	background-image:url('http://steamcommunity.com/public/images/skin_1/background.gif');
+	background-repeat:repeat-y;
+	background-position:center;
+	font-family:arial, Helvetica, tahoma, sans-serif;		
+	padding:0px;
+	margin:0px;
+	color: #939393;
+}
+#mainBody {
+	width:958px;
+	margin:0;
+	padding:0;
+	background-image: url('http://steamcommunity.com/public/images/skin_1/bg_bottom.gif');
+	background-repeat:repeat-y;
+}
+
+#mainContents {
+	background-image:url('http://steamcommunity.com/public/images/skin_1/bg_top.gif');
+	background-repeat:no-repeat;
+	width:936px;
+	min-width:936px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:17px;
+	padding-right:5px;
+	padding-top:21px;
+	position:relative;
+}
+
+#mainContents h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #898989;
+}
+
+#mainContents h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:20px;
+}
+
+#announcementArea {
+	padding-left:00px;
+}
+
+.announcementsPaging
+{
+	background-color:#161616;
+	color:#8c8c8c;
+	font-size:11px;
+	margin:0;
+	margin-left:0px;
+	padding:4px;
+	width:792px;
+	height:12px;
+}
+
+.announcementsPaging .announcementsPagingLeft
+{
+	float: left;
+	width: 175px;
+}
+
+.announcementsPaging .announcementsPagingRight
+{
+	font-weight:bold;
+	color:#939393;
+	float: right;
+	width: 225px;
+	text-align: right;
+	height: 12px;
+	margin:0;
+	padding:0;
+}
+
+textarea {
+	width:296px;
+	background-color:#1d1d1d;
+	border:solid 1px #777777;
+	color:#e1e1e1;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:13px;
+	padding-left: 4px;
+	
+}
+
+fieldset.editRow_text,fieldset.editRow_textID,fieldset.editRow_textarea,fieldset.editRow_select {
+	display:block;
+	width:541px;
+	margin-top:6px;
+	padding:0;
+	border:0;
+}
+
+fieldset.editRow_textarea {
+	margin-top:8px;
+}
+
+fieldset.editRow_textarea input {
+	margin-left:117px;
+	margin-bottom:6px;
+}
+
+fieldset.editRow_text label,fieldset.editRow_textID label,fieldset.editRow_textarea label,fieldset.editRow_select label {
+	float:left;
+	display:block;
+	text-align:right;
+	width:107px;
+	padding:0;
+	margin:0;
+	padding-right:10px;
+	padding-top:9px;
+	color: #8c8c8c;
+}
+
+fieldset.editRow_text label,fieldset.editRow_textID label {
+	padding-top:7px;
+}
+
+fieldset.editRow_select label,fieldset.editRow_selectCountry label,fieldset.editRow_selectState label  {
+	padding-top:3px;
+}
+
+fieldset.editRow_textarea label {
+	padding-top:3px;
+}
+
+
+.subImage
+{
+	background:transparent;
+	padding:0px;
+	margin:0px;
+	border:0px;
+	
+}
+
+#postImage, #updateImage
+{
+	width:104px;
+	height:25px;
+	margin-left:318px;
+}
+
+#announcementsContainer
+{
+	width:800px;
+	padding:0;
+	padding-top:8px;
+	padding-bottom:8px;
+}
+
+.announcementEdit 
+{
+	float:left;
+	width:114px;
+	text-align:center;
+	color:#4d4d4d;
+	font-size:11px;
+	padding-top:2px;
+}
+
+.announcementContent {
+	float:left;
+	width:676px;
+}
+
+.announcement 
+{
+	width:790px;
+	margin:0;
+	padding:8px 5px 5px 5px;
+}
+
+.announcementDetailLinks 
+{
+	padding-right:0px;
+	padding-top:5px;
+	padding-bottom:5px;
+}
+
+.announcementDetailLinks div
+{
+	padding:0px;
+	padding-top:1px;
+	padding-bottom:1px;
+}
+
+.announcementDetailLinks a:link,
+.announcementDetailLinks a:hover,
+.announcementDetailLinks a:active,
+.announcementDetailLinks a:visited
+{
+	font-size:11px;
+}
+
+
+.announcement .headline 
+{
+	font-size:15px;
+	font-weight:bold;
+	color:#bebebe;
+	width:676px;
+}
+
+
+
+.announcement .headline a:link,
+.announcement .headline a:hover,
+.announcement .headline a:active,
+.announcement .headline a:visited
+{
+	font-size:15px;
+	font-weight:bold;
+	color:#ebebeb;
+	text-decoration:none;
+}
+
+.announcement .headline a:hover
+{
+	color:#ffffff;
+}
+
+.announcementToggleIcon
+{
+	border:0;
+	margin:0;
+	padding:0;
+	margin-left:2px;
+	cursor:pointer;
+	cursor:hand; /* hand is not valid, but some browsers use it instead of pointer anyway */
+}
+
+.announcement .byline
+{
+	color:#8c8c8c;
+	font-size:11px;
+	padding:0;
+	padding-top:3px;
+	padding-bottom:8px;
+}
+
+.announcement .bodytext
+{
+	margin:0;
+	padding:0;
+	color:#8c8c8c;
+}
+
+.greyHR {
+	width:800px;
+}
+
+.mainSectionHeader {
+	height:17px;
+	width:661px;
+	background-color:#161616;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:11px;
+	padding:0;
+	margin:0;
+	padding-top:2px;
+	padding-left:8px;
+	margin-left:59px;
+	margin-bottom:10px;
+}
+
+#commentArea {
+}
+
+.commentBlock {
+	width:669px;
+	clear:left;
+}
+
+.commentContentBlock {
+	width:467px;
+	padding-bottom:15px;
+	float:left;
+}
+
+.commentByline {
+	color:#666666;
+	font-size:11px;
+	margin-bottom:5px;
+}
+
+.commentContent {
+	width:620px;
+	color:#939393;
+	font-size:11px;
+	overflow:auto;
+}
+
+.commentBreaker {
+	margin-top:10px;
+}
+
+.commentAuthorAvatar {
+	float:left;
+	width:40px;
+	margin-right:10px;
+}
+
+.commentBlockControl {
+	float:left;
+	width:109px;
+	padding-top:10px;
+	padding-right:10px;
+	text-align:right;
+}
+
+.commentNotes {
+	padding-left:169px;
+	color:#959595;
+	font-family:arial, helvetica, sans-serif;
+	font-size:11px;
+}
+
+#commentInput {
+	background-color:#000000;
+	color:#666666;
+	font-family:arial, helvetica, sans-serif;
+	font-size:11px;
+	overflow:auto;
+	border:solid #666666 1px;
+	height:auto;
+}
+
+#commentSave {
+	display:none;
+}
+
+.pageLinks {
+	float:right;
+	margin-right:8px;
+	padding-top:2px;
+	font-size:11px;
+	color:#959595;
+}
+
+.pageLinks>a,.pageLinks>a:hover,.pageLinks>a:visisted,.pageLinks>a:active {
+	font-size:11px;
+}
+
+.infoBar {
+	position:relative;
+	width:669px;
+	height:17px;
+	background-color:#000000;
+	margin:0;
+	padding:0;
+	margin-left:119px;
+	margin-bottom:10px;
+}
+
+.infoBar p {
+	margin:0;
+	padding:0;
+	margin-left:8px;
+	padding-top:2px;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size:11px;
+	color:#959595;
+}

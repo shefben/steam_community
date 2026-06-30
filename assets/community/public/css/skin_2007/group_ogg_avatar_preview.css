@@ -1,0 +1,164 @@
+/* Game Avatars: index, list and preview pages (skin_2007). */
+
+#mainBodySingle {
+	width:936px;
+	margin:0;
+	padding:0;
+}
+
+.formRow {
+	width:936px;
+	margin-bottom:10px;
+	color:#3c4956;
+	font-size:11px;
+}
+
+.formRow a {
+	color:#436484;
+}
+
+.returnLink {
+	margin:0 0 18px 3px;
+	color:#3c4956;
+	font-size:11px;
+}
+
+.returnLink>a, .returnLink a {
+	font-size:11px;
+	color:#436484;
+}
+
+.avatarBlock {
+	margin:0;
+	padding:0;
+	padding-left:204px;
+	padding-bottom:15px;
+	color:#3c4956;
+	font-size:11px;
+}
+
+.avatarRow { margin:0; padding:0; }
+
+.oggAvatar {
+	float:left;
+	padding:4px 8px 8px 4px;
+}
+
+#avatarViewAll, .avatarViewAll {
+	padding-left:204px;
+	padding-bottom:8px;
+	font-size:11px;
+}
+
+#avatarViewAll a, .avatarViewAll a {
+	color:#436484;
+}
+
+.avatarBucket {
+	float:left;
+	margin-left:100px;
+	margin-top:20px;
+	padding:5px;
+}
+
+.avatarBucket #avatarBlockFull,
+.avatarBucket #avatarBlockMedium,
+.avatarBucket #avatarBlockIcon {
+	float:left;
+	padding-right:6px;
+}
+
+.avatarBucket #avatarBlockMedium { padding-top:120px; }
+.avatarBucket #avatarBlockIcon { padding-top:152px; }
+
+.avatarBucket .avatarSizeDesc,
+.avatarBucket p.avatarSizeDesc {
+	margin:0;
+	padding:0;
+	font-size:10px;
+	color:#3c4956;
+	text-align:center;
+}
+
+.avatarBucket img { border:0; display:block; }
+
+#avatarPreviewWrap { width:936px; padding:20px 0 30px 0; }
+
+.avatarPreviewBlock {
+	float:left;
+	width:230px;
+	margin-left:30px;
+	padding:10px;
+}
+
+.avatarPreviewBlock h3 {
+	color:#3c4956;
+	font-size:12px;
+	font-weight:normal;
+	margin:0 0 8px 0;
+}
+
+.avatarPreviewProfile {
+	float:left;
+	width:600px;
+	background:#dde4eb;
+	border:1px solid #b6bfc8;
+	padding:12px;
+	color:#3c4956;
+	font-size:12px;
+}
+
+.avatarPreviewProfile .pAvatar { float:left; width:184px; margin-right:14px; }
+.avatarPreviewProfile .pAvatar img { border:1px solid #b6bfc8; display:block; }
+.avatarPreviewProfile .pInfo { float:left; width:380px; }
+.avatarPreviewProfile .pInfo h2 { font-size:18px; margin:0 0 4px 0; font-weight:normal; }
+.avatarPreviewProfile .pInfo .pNick { font-size:11px; margin-bottom:10px; }
+.avatarPreviewProfile .pInfo .pSummary { font-size:11px; line-height:14px; }
+
+.avatarPreviewActions {
+	clear:both;
+	padding:18px 0 10px 0;
+	text-align:center;
+}
+
+.avatarPreviewActions .saveButton,
+.avatarPreviewActions .cancelButton {
+	display:inline-block;
+	font-size:12px;
+	padding:6px 18px;
+	margin:0 6px;
+	cursor:pointer;
+	text-decoration:none;
+	border:1px solid #436484;
+	background:#436484;
+	color:#fff;
+}
+
+.avatarPreviewActions .saveButton:hover { background:#5577a0; }
+
+.avatarPreviewActions .cancelButton {
+	background:#aab4bd;
+	border:1px solid #6c7780;
+	color:#000;
+}
+
+.avatarPreviewNav {
+	clear:both;
+	text-align:center;
+	padding:10px 0;
+	font-size:11px;
+}
+
+.avatarPreviewNav a { color:#436484; margin:0 12px; }
+
+.avatarSavedNotice {
+	clear:both;
+	margin:10px auto;
+	padding:8px 14px;
+	width:300px;
+	background:#e3eed5;
+	color:#3a4f1a;
+	border:1px solid #92b367;
+	font-size:12px;
+	text-align:center;
+}

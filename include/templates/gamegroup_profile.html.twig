@@ -1,0 +1,187 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<style type="text/css">
+	#oggLogoHolder { width:452px; height:216px; background:#000; margin:0 auto 15px; overflow:hidden; text-align:center; }
+	#oggLogoHolder img { max-width:452px; max-height:216px; }
+	.oggAvatar { display:inline-block; margin:4px; }
+	.oggAvatar img { border:1px solid #333; }
+	.screenshot { display:inline-block; margin:4px; }
+	.screenshot img { border:1px solid #333; max-width:200px; max-height:150px; }
+	#profileBlock { margin-bottom:15px; }
+	#avatarBlock, #announcementsBlock, #eventsBlock, #screenshotsBlock { margin-bottom:15px; padding:10px; background:#1a1a2e; border:1px solid #2a2a3a; }
+	#avatarBlock h3, #announcementsBlock h3, #eventsBlock h3, #screenshotsBlock h3 { color:#8bc53f; font-size:13px; margin:0 0 8px; }
+	.groupStatLabel { color:#8f98a0; font-size:11px; }
+	.groupStatValue { color:#ffffff; font-weight:bold; }
+	.announcementItem { padding:8px 0; border-bottom:1px solid #2a2a3a; }
+	.announcementItem:last-child { border-bottom:none; }
+	.announcementTitle { color:#8bc53f; font-size:12px; }
+	.announcementMeta { color:#666; font-size:10px; margin-top:2px; }
+	.announcementBody { color:#aaa; font-size:11px; margin-top:4px; }
+	.eventItem { padding:6px 0; }
+	.oggActions a { display:block; color:#8bc53f; font-size:11px; padding:3px 0; }
+	.oggActions a:hover { color:#fff; }
+	</style>
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+	<script type="text/javascript" src="{{ BasePath }}/public/javascript/comment_functions.js"></script>
+{% endblock %}
+
+{% block main %}
+<div id="mainContents" class="clearfix">
+
+	<div id="rightContents" style="float:right;width:200px;padding-left:15px;">
+		<div style="background:#1a1a2e;border:1px solid #2a2a3a;padding:10px;margin-bottom:10px;">
+			<div style="color:#666;font-size:10px;text-transform:uppercase;">Official Game Group</div>
+			<div style="color:#8bc53f;font-size:11px;margin-top:4px;">{{ MemberCount }} Members</div>
+			<div style="color:#8f98a0;font-size:10px;">{{ OnlineCount }} Online, {{ InGameCount }} In-Game{% if ChattingCount > 0 %}, {{ ChattingCount }} In Chat{% endif %}</div>
+		</div>
+
+		<div class="oggActions" style="background:#1a1a2e;border:1px solid #2a2a3a;padding:10px;margin-bottom:10px;">
+			{% if IsLoggedIn %}
+				{% if not IsGroupMember %}
+					<a href="{{ BasePath }}/games/{{ GroupUrl }}/join?sessionID=1">Join this group</a>
+				{% else %}
+					<form method="POST" action="{{ BasePath }}/games/{{ GroupUrl }}/leave" style="display:inline;">
+						<a href="#" onclick="this.parentNode.submit();return false;">Leave this group</a>
+					</form>
+				{% endif %}
+			{% endif %}
+			{% if ChatID > 0 %}
+				<a href="steam://friends/joinchat/{{ ChatID }}">Enter group chat</a>
+			{% endif %}
+			{% if GameAppID > 0 %}
+				<a href="steam://store/{{ GameAppID }}">Visit the Store page</a>
+				<a href="steam://run/{{ GameAppID }}">Play now</a>
+			{% endif %}
+			<a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements">View Announcements</a>
+			<a href="{{ BasePath }}/games/{{ GroupUrl }}/events">View Events</a>
+			<a href="{{ BasePath }}/games/{{ GroupUrl }}/members">View all members</a>
+		</div>
+
+		{% if Websites|length > 0 %}
+		<div style="background:#1a1a2e;border:1px solid #2a2a3a;padding:10px;margin-bottom:10px;">
+			<div style="color:#666;font-size:10px;text-transform:uppercase;margin-bottom:6px;">Links</div>
+			{% for site in Websites %}
+				<a href="{{ site.url }}" target="_blank" style="display:block;color:#8bc53f;font-size:11px;padding:2px 0;">{{ site.title }}</a>
+			{% endfor %}
+		</div>
+		{% endif %}
+	</div>
+
+	<div id="leftContents" style="margin-right:225px;">
+		<h2 style="color:#666;font-size:12px;margin:0;">Official Game Group</h2>
+		<h1 style="color:#fff;font-size:24px;margin:0 0 15px;">{{ GroupName }}</h1>
+
+		<div id="profileBlock">
+			{% if GameLogoHash %}
+			<div id="oggLogoHolder">
+				<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ GameLogoHash[:2] }}/{{ GameLogoHash }}_full.jpg" alt="{{ GroupName }}" />
+			</div>
+			{% endif %}
+
+			{% if GroupHeadline %}
+				<div style="color:#c7d5e0;font-size:13px;margin-bottom:8px;">{{ GroupHeadline }}</div>
+			{% endif %}
+
+			{% if GroupSummary %}
+				<div style="color:#8f98a0;font-size:12px;line-height:1.5;margin-bottom:10px;">{{ GroupSummary|nl2br }}</div>
+			{% endif %}
+
+			<div style="margin-top:10px;">
+				<span class="groupStatLabel">Members:</span> <span class="groupStatValue">{{ MemberCount }}</span> &nbsp;
+				<span class="groupStatLabel">In-Game:</span> <span class="groupStatValue" style="color:#8bc53f;">{{ InGameCount }}</span> &nbsp;
+				<span class="groupStatLabel">Online:</span> <span class="groupStatValue" style="color:#57cbde;">{{ OnlineCount }}</span>
+			</div>
+		</div>
+
+		{% if TotalGameAvatars > 0 %}
+		<div id="avatarBlock">
+			<h3>Avatars</h3>
+			{% for avatar in GameAvatars %}
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/Preview/{{ loop.index0 }}" class="oggAvatar">
+					<img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ avatar.AvatarHash[:2] }}/{{ avatar.AvatarHash }}_medium.jpg" width="64" height="64" />
+				</a>
+			{% endfor %}
+			{% if TotalGameAvatars > 5 %}
+				<div style="margin-top:8px;"><a href="{{ BasePath }}/games/{{ GroupUrl }}/Avatar/List" style="color:#8bc53f;font-size:11px;">View all {{ TotalGameAvatars }} avatars &raquo;</a></div>
+			{% endif %}
+		</div>
+		{% endif %}
+
+		{% if LatestAnnouncements|length > 0 %}
+		<div id="announcementsBlock">
+			<h3>Announcements</h3>
+			{% for ann in LatestAnnouncements %}
+			<div class="announcementItem">
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements/detail/{{ ann.UniqueID }}" class="announcementTitle">{{ ann.Title }}</a>
+				<div class="announcementMeta">{{ ann.dateText }} - {{ ann.AuthorName }}</div>
+				<div class="announcementBody">{{ ann.BodyTruncated }}</div>
+			</div>
+			{% endfor %}
+			<div style="margin-top:8px;"><a href="{{ BasePath }}/games/{{ GroupUrl }}/announcements" style="color:#8bc53f;font-size:11px;">View all past announcements &raquo;</a></div>
+		</div>
+		{% endif %}
+
+		{% if TotalUpcomingEvents > 0 %}
+		<div id="eventsBlock">
+			<h3>Upcoming Events ({{ TotalUpcomingEvents }})</h3>
+			{% for evt in UpcomingEvents %}
+			<div class="eventItem">
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/events/{{ evt.UniqueID }}" style="color:#8bc53f;font-size:11px;">{{ evt.EventName }}</a>
+				<span style="color:#666;font-size:10px;"> — {{ evt.dateText }}</span>
+			</div>
+			{% endfor %}
+			<div style="margin-top:8px;"><a href="{{ BasePath }}/games/{{ GroupUrl }}/events" style="color:#8bc53f;font-size:11px;">View all events &raquo;</a></div>
+		</div>
+		{% endif %}
+
+		{% if TotalGameArt > 0 %}
+		<div id="screenshotsBlock">
+			<h3>Game Art</h3>
+			{% for art in GameArt %}
+				<a href="{{ BasePath }}/assets/ugc/gameart/{{ art.ImageHash }}.jpg" target="_blank" class="screenshot">
+					<img src="{{ BasePath }}/assets/ugc/gameart/{{ art.ImageHash }}_thumb.jpg" />
+				</a>
+			{% endfor %}
+			{% if TotalGameArt > 6 %}
+				<div style="margin-top:8px;"><a href="{{ BasePath }}/games/{{ GroupUrl }}/GameArt" style="color:#8bc53f;font-size:11px;">View all {{ TotalGameArt }} images &raquo;</a></div>
+			{% endif %}
+		</div>
+		{% endif %}
+
+		{# Comments Section #}
+		<div class="profileCommentsSection" style="margin-top:15px;padding:10px;background:#1a1a2e;border:1px solid #2a2a3a;">
+			<h3 style="color:#8bc53f;font-size:13px;margin:0 0 8px;">Comments ({{ TotalComments }})</h3>
+			{% if TotalComments > 6 %}
+				<a href="{{ BasePath }}/games/{{ GroupUrl }}/allcomments" style="color:#8bc53f;font-size:11px;">View all {{ TotalComments }} comments &raquo;</a>
+			{% endif %}
+
+			{% if IsLoggedIn %}
+			<form method="POST" action="{{ BasePath }}/games/{{ GroupUrl }}/addcomment" style="margin:10px 0;">
+				<textarea name="comment" rows="3" style="width:95%;background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;"></textarea><br>
+				<input type="submit" value="Post Comment" style="margin-top:4px;background:#1d1d1d;color:#8bc53f;border:1px solid #707070;cursor:pointer;" />
+			</form>
+			{% endif %}
+
+			{% for comment in Comments %}
+			<div style="padding:8px 0;border-top:1px solid #2a2a3a;" class="clearfix">
+				<div style="float:left;width:32px;margin-right:8px;">
+					<a href="{{ BasePath }}/profiles/{{ comment.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ comment.avatar }}.jpg" width="32" height="32" /></a>
+				</div>
+				<div style="margin-left:40px;">
+					<a href="{{ BasePath }}/profiles/{{ comment.steamid }}" style="color:#8bc53f;font-size:11px;">{{ comment.nickname }}</a>
+					<span style="color:#666;font-size:10px;">{{ comment.date }}</span>
+					<div style="color:#aaa;font-size:11px;margin-top:2px;">{{ comment.comment }}</div>
+				</div>
+			</div>
+			{% endfor %}
+		</div>
+
+	</div>
+</div>
+{% endblock %}

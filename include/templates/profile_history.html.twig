@@ -1,0 +1,109 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_history.css?v=1628765241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block main %}
+<!-- main contents -->
+	<div id="mainContents">
+		<!-- top content -->
+		<h2>Profile History</h2>
+		<h1>{{ profile_username }}</h1>
+		<!-- /top content -->
+		<!-- main body -->
+
+		<div id="bottomLinks">
+			<a class="linkStandard" href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/home">Return to {{ profile_username }}'s profile</a><br />
+		</div>
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page: 
+{{ CurrentPage + 1 }}			</div>
+			<p>{{ StartItem }} - {{ EndItem }} of {{ TotalItems }} History Items</p>
+		</div>
+
+{% if BlotterData|length > 0 %}
+{% for event in BlotterData %}
+{% if loop.first %}
+			<div class="blotterBlock1">
+{% else %}
+		<div class="blotterBlock">
+{% endif %}
+			<div class="blotterDate">&nbsp;{{ event.DateLabel }}</div>
+			<div class="blotterIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/{{ event.Icon }}" width="24" height="24" border="0" /></div>
+			<div class="blotterDesc">
+{% if event.Type in ['postedannouncement', 'scheduledevent', 'selectednewpotw'] %}
+					<div class="friendBlockIcon_default">
+						<div class="iconHolder_default" style="float:left; margin-right: 4px;"><div class="avatarIcon"><a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ event.info.TargetAvatar|default('fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb') }}.jpg" /></a></div></div>
+					</div>
+{% else %}
+					<div class="friendBlockIcon_online">
+						<div class="iconHolder_online" style="float:left; margin-right: 4px;"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ event.info.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ event.info.Avatar|default('fe/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb') }}.jpg" /></a></div></div>
+					</div>
+{% endif %}
+{% if event.Type == 'comment' %}
+You added a comment to <a href="{{ BasePath }}/profiles/{{ event.info.TargetID }}">a profile</a>.
+{% elseif event.Type == 'friendadded' %}
+You are now friends with <a href="{{ BasePath }}/profiles/{{ event.info.ExtraData.friendSteamID|default(ProfileSteamID) }}">{{ event.info.ExtraData.friendName|default('a friend') }}</a>.
+{% elseif event.Type == 'achievementunlocked' %}
+Achieved <a href="http://store.steampowered.com/app/{{ event.info.ExtraData.appID|default(400) }}">{{ event.info.ExtraData.gameName|default('a game') }}</a>: {{ event.info.ExtraData.achievementName|default('an achievement') }}
+{% elseif event.Type == 'receivednewgame' %}
+You now own <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a new game') }}</a>.
+{% elseif event.Type == 'joinedgroup' %}
+You joined the group <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'createsgroup' %}
+You created a new group: <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'addedgametowishlist' %}
+You added <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a game') }}</a> to your wishlist.
+{% elseif event.Type == 'recommendedgame' %}
+You reviewed <a href="steam://store/{{ event.info.TargetID|default(0) }}">{{ event.info.TargetName|default('a game') }}</a>.
+{% elseif event.Type == 'screenshotpublished' %}
+You published a <a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/screenshots">Screenshot</a>{% if event.info.TargetName %} in {{ event.info.TargetName }}{% endif %}.
+{% elseif event.Type == 'videopublished' %}
+You added a <a href="{{ BasePath }}/profiles/{{ ProfileSteamID }}/videos">Video</a>{% if event.info.TargetName %} in {{ event.info.TargetName }}{% endif %}.
+{% elseif event.Type == 'filefavorited' %}
+You favorited {{ event.info.TargetName|default('an item') }}.
+{% elseif event.Type == 'postedannouncement' %}
+You posted an announcement in <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>: {{ event.info.ExtraData.title|default('') }}
+{% elseif event.Type == 'scheduledevent' %}
+You scheduled a new event for <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>: {{ event.info.ExtraData.title|default('') }}
+{% elseif event.Type == 'selectednewpotw' %}
+You selected a new Player of the Week for <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'promotednewadmin' %}
+You promoted a member to admin in <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% elseif event.Type == 'receivesgroupcomment' %}
+You added a comment to <a href="{{ BasePath }}/groups/{{ event.info.ExtraData.groupUrl|default(event.info.TargetID) }}">{{ event.info.TargetName|default('a group') }}</a>.
+{% else %}
+You {{ event.Type }}{% if event.info.TargetName %}: {{ event.info.TargetName }}{% endif %}.
+{% endif %}</div>
+		</div>
+		<br clear="left" />
+{% endfor %}
+{% else %}
+		<div class="blotterBlock">
+			<div class="blotterDate">&nbsp;</div>
+			<div class="blotterDesc">No history items found.</div>
+		</div>
+		<br clear="left" />
+{% endif %}
+		<div class="infoBar">
+			<div class="pageLinks">
+ Page: 
+{{ CurrentPage + 1 }}			</div>
+			<p>{{ StartItem }} - {{ EndItem }} of {{ TotalItems }} History Items</p>
+		</div>
+
+		<br clear="all" />
+		<!-- /main body -->
+	</div>
+{% endblock %}
+
+{% block footer %}
+<div id="footer">
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.	</div>
+</div>
+{% endblock %}

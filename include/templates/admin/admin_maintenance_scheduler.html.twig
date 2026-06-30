@@ -1,0 +1,135 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Maintenance Scheduler</div>
+<div class="adminPageSubtitle">Schedule future maintenance windows with automatic enable/disable and user countdown</div>
+
+{% if Saved %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Maintenance window scheduled successfully.</div>
+{% endif %}
+{% if Cancelled %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Scheduled maintenance cancelled.</div>
+{% endif %}
+{% if Toggled %}
+<div id="adminNotification" class="notifSuccess" style="display:block;">Maintenance mode toggled.</div>
+{% endif %}
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Current Status</div>
+	<div class="adminHealthGrid">
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">Maintenance Mode</div>
+			<div class="adminHealthValue {% if CurrentMaintenance %}adminHealthBad{% else %}adminHealthOk{% endif %}">
+				{% if CurrentMaintenance %}ENABLED{% else %}Disabled{% endif %}
+			</div>
+		</div>
+		<div class="adminHealthItem">
+			<div class="adminHealthLabel">Active Schedules</div>
+			<div class="adminHealthValue">{{ UpcomingSchedules|length }}</div>
+		</div>
+		<div class="adminHealthItem">
+			<form method="post" action="{{ BasePath }}/admin/maintenance_scheduler" style="margin:0;">
+				<input type="hidden" name="toggle_maintenance" value="1" />
+				<div class="adminHealthLabel">Quick Toggle</div>
+				{% if CurrentMaintenance %}
+				<button type="submit" class="adminBtn btnGreen btnSmall" style="margin-top:4px;">Disable Now</button>
+				{% else %}
+				<button type="submit" class="adminBtn btnRed btnSmall" style="margin-top:4px;">Enable Now</button>
+				{% endif %}
+			</form>
+		</div>
+	</div>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Schedule Maintenance Window</div>
+	<form method="post" action="{{ BasePath }}/admin/maintenance_scheduler" class="adminForm">
+		<input type="hidden" name="schedule_maintenance" value="1" />
+		<div class="adminFormRow">
+			<label>Start Date *</label>
+			<input type="date" name="start_date" class="adminInput" required />
+			<input type="time" name="start_time" class="adminInput" value="00:00" />
+			<div class="adminFormHint">When maintenance mode should automatically enable</div>
+		</div>
+		<div class="adminFormRow">
+			<label>End Date (optional)</label>
+			<input type="date" name="end_date" class="adminInput" />
+			<input type="time" name="end_time" class="adminInput" value="00:00" />
+			<div class="adminFormHint">When maintenance mode should automatically disable. Leave empty for manual disable.</div>
+		</div>
+		<div class="adminFormRow">
+			<label>Reason / Message</label>
+			<textarea name="reason" class="adminTextarea" placeholder="Describe the maintenance work..."></textarea>
+		</div>
+		<div class="adminFormRow">
+			<label>
+				<input type="checkbox" name="show_countdown" value="1" checked class="adminCheckbox" />
+				Show countdown to users before maintenance starts
+			</label>
+		</div>
+		<button type="submit" class="adminBtn btnGreen">Schedule Maintenance</button>
+	</form>
+</div>
+
+{% if UpcomingSchedules|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Active / Upcoming Schedules</div>
+	<table class="adminTable">
+		<tr>
+			<th>Start</th>
+			<th>End</th>
+			<th>Reason</th>
+			<th>Countdown</th>
+			<th>Created By</th>
+			<th>Status</th>
+			<th>Actions</th>
+		</tr>
+		{% for schedule in UpcomingSchedules %}
+		<tr>
+			<td>{{ schedule.StartDateTime }}</td>
+			<td>{{ schedule.EndDateTime|default('Manual') }}</td>
+			<td>{{ schedule.Reason|default('')|slice(0, 60) }}</td>
+			<td>{% if schedule.ShowCountdown %}<span class="adminBadge badgeGreen">Yes</span>{% else %}<span class="adminBadge badgeGray">No</span>{% endif %}</td>
+			<td>{{ schedule.CreatedByName|default('Unknown') }}</td>
+			<td>
+				{% if schedule.StartDateTime <= "now"|date("Y-m-d H:i:s") %}
+					<span class="adminBadge badgeRed">Active</span>
+				{% else %}
+					<span class="adminBadge badgeYellow">Pending</span>
+				{% endif %}
+			</td>
+			<td>
+				<form method="post" action="{{ BasePath }}/admin/maintenance_scheduler" style="display:inline;margin:0;">
+					<input type="hidden" name="cancel_schedule" value="1" />
+					<input type="hidden" name="schedule_id" value="{{ schedule.UniqueID }}" />
+					<button type="submit" class="adminBtn btnRed btnSmall" onclick="return confirm('Cancel this scheduled maintenance?');">Cancel</button>
+				</form>
+			</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endif %}
+
+{% if PastSchedules|length > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Past Schedules</div>
+	<table class="adminTable adminLogTable">
+		<tr>
+			<th>Start</th>
+			<th>End</th>
+			<th>Reason</th>
+			<th>Created By</th>
+		</tr>
+		{% for schedule in PastSchedules %}
+		<tr>
+			<td>{{ schedule.StartDateTime }}</td>
+			<td>{{ schedule.EndDateTime|default('Manual') }}</td>
+			<td>{{ schedule.Reason|default('')|slice(0, 80) }}</td>
+			<td>{{ schedule.CreatedByName|default('Unknown') }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</div>
+{% endif %}
+{% endblock %}

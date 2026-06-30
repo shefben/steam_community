@@ -1,0 +1,143 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link rel="stylesheet" type="text/css" href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile.css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+	<!--<script type="text/javascript" language="javascript" src="{{ BasePath }}/public/javascript/profile_functions.js"></script>-->
+	<script language="javascript" src="{{ BasePath }}/public/javascript/comment_functions.js"></script>
+	<script type="text/javascript" language="javascript">var avatar_base_url = "{{ BasePath }}/steamcommunity/public/images/avatars/";</script>
+<script type="text/javascript">
+function iSwap( imgID, newImg )
+{
+	newImgPath = "../../" + newImg;
+	setImage( imgID, newImgPath );
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+
+<!-- right side contents -->
+		<div id="rightContents">
+<!-- profile status bit -->
+{% if ProfileWelcomed %}
+{% include '/profile/status_box.html.twig' %}
+{% endif %}
+
+<!-- /profile status bit -->
+<!-- actions section -->
+<br />
+{% include '/profile/sidebar_actions.html.twig' %}
+<!-- /actions section -->
+
+{% if ProfileWelcomed %}
+<!-- stats section -->
+{% include '/profile/sidebar_stats.html.twig' %}
+<!-- /stats section -->
+<!-- friends section -->
+{% include '/profile/sidebar_friends.html.twig' %}
+<!-- /friends section -->
+{% endif %}
+		</div>
+<!-- /right side contents -->
+
+{% if ProfileWelcomed %}
+		<h2>Steam Profile</h2>
+		<h1>{{ profile_username }}</h1>
+<!--		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div> -->
+
+<!-- profile section -->
+		<div class="mainSectionHeader">Profile <span class="underscoreColor">_</span></div>
+
+		<div id="profileBlock" class="clearfix">
+			<div id="profileAvatar">
+				<div class="avatarHolder_default"><div class="avatarFull"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ AvatarPath }}_full.jpg" /></div></div>
+			</div>
+			<h1></h1>
+{% if headLine is defined %}
+			<h1>{{ headLine|raw }}</h1>
+{% endif %}
+{% if real_name is defined %}
+			<h2>{{ real_name|raw }}</h2>
+{% endif %}
+{% if country is defined %}
+{% if country != '' %}
+			<h2>{{ profile_country }} <img style="margin-bottom:-2px" src="{{ BasePath }}/public/images/countryflags/{{ profile_flag }}.gif" border="0" /></h2>
+{% endif %}
+{% endif %}
+{% if summary != '' %}
+			<p class="sectionText">{{ summary|raw }}</p>
+{% else %}
+			<p class="sectionText">No information given.</p>
+{% endif %}
+{% if website_url1 %}
+{% if website_title1 %}
+			<a class="linkBlue externalLink" href="{{ website_url1 }}" target="_blank">{{ website_title1 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% else %}
+			<a class="linkBlue externalLink" href="{{ website_url1 }}" target="_blank">{{ website_url1 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% endif %}
+{% endif %}
+{% if website_url2 %}
+{% if website_title2 %}
+			<a class="linkBlue externalLink" href="{{ website_url2 }}" target="_blank">{{ website_title2 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% else %}
+			<a class="linkBlue externalLink" href="{{ website_url2 }}" target="_blank">{{ website_url2 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% endif %}
+{% endif %}
+{% if website_url3 %}
+{% if website_title3 %}
+			<a class="linkBlue externalLink" href="{{ website_url3 }}" target="_blank">{{ website_title3 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% else %}
+			<a class="linkBlue externalLink" href="{{ website_url3 }}" target="_blank">{{ website_url3 }}</a> <img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconExternalLink.gif" width="8" height="8" border="0">
+			<br />
+{% endif %}
+{% endif %}
+<!-- /profile section -->
+
+		<br clear="left" />
+<!-- comments section -->
+<div class="profileCommentsSection">
+{% include '/profile/main_comments.html.twig' %}
+</div>
+<!-- /comments section -->
+		<br clear="left" />
+
+<!-- groups section -->
+{% include '/profile/main_groups.html.twig' %}
+<!-- /groups section -->
+		<br clear="left" />
+
+<!-- official groups section -->
+{% include '/profile/main_official_groups.html.twig' %}
+<!-- /official groups section -->
+		<br clear="left" />
+{% else %}
+<br/>
+<div id="profileBlock" class="clearfix">
+
+<p class="errorPrivate">This user has not yet set up their Steam Community profile.<br>If you know them encourage him/her to set up their profile and join in on the gaming!</p>
+<!-- /profile section -->
+
+		<br clear="left">
+{% endif %}
+
+
+
+
+	<br clear="all" />
+	</div>
+</div>
+{% endblock %}
+{% block footer %}
+{% include 'footer1.html.twig' %}
+{% endblock %}

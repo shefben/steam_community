@@ -1,0 +1,16 @@
+{% if ReportTypeID is defined and ReportTypeID %}
+			<div id="reportAbuse">
+				<div id="reporter"><form method="post" onSubmit="checkAbuseSub();return false" action="{{ BasePath }}/actions/ReportAbuse" id="abuseForm"><input type="hidden" name="abuseID" value="{{ ReportTypeID }}" /><input type="hidden" name="pageType" value="{{ ReportPageType|default('Player') }}" />
+					I feel this page violates policy for:<br />
+					<input class="abuseRadio" type="radio" name="contentType" id="contentType4" value="4" />User misconduct<br />
+					<input class="abuseRadio" type="radio" name="contentType" id="contentType2" value="2" />Offensive imagery<br />
+					<input class="abuseRadio" type="radio" name="contentType" id="contentType3" value="3" />Offensive text<br /><br />
+					Description of problem:<br />
+					<textarea name="abuseDescription" id="abuseDescriptionArea" rows="4" cols="26"></textarea><br />
+					<input type="submit" value="Submit" /></form>
+				</div>
+				<div id="rALeft"><img src="{{ BasePath }}/public/images/header/reportAbuseLeft.gif" width="3" height="20" border="0" /></div>
+				<div id="rAText"><nobr><a id="abuseReportLink" href="javascript:toggleAbuse()">Report Violation &nbsp; <img src="{{ BasePath }}/public/images/header/reportAbuseArrow.gif" width="9" height="7" border="0" /></a></nobr></div>
+				<div id="rARight"><img src="{{ BasePath }}/public/images/header/reportAbuseRight.gif" width="3" height="20" border="0" /></div>
+			</div>
+{% endif %}

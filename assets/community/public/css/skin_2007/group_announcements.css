@@ -1,0 +1,294 @@
+#mainBody {
+	width:820px;
+	margin:0;
+	padding:0;
+	background-image: url('../../../public/images/skin_2007/bg_bottom.gif');
+	background-repeat:repeat-y;
+}
+
+#mainContents {
+	background-image:url('../../../public/images/skin_2007/bg_top.gif');
+	background-repeat:no-repeat;
+	width:808px;
+	min-width:808px;
+	margin:0;
+	padding:0;
+	text-align:left;
+	padding-left:12px;
+	padding-top:21px;
+}
+
+#rightContents {
+	float:right;
+	width:254px;
+	margin:0;
+	padding:0;
+	padding-left:10px;
+	padding-top:55px;
+}
+
+#mainContents h2 {
+	font-weight:normal;
+	margin:0;
+	padding:0;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #898989;
+}
+
+#mainContents h1 {
+	font-weight:normal;
+	font-family: arial, helvetica, tahoma, trebuchet ms, sans-serif;
+	font-size: 26px;
+	color: #e1e1e1;
+	margin:0;
+	padding:0;
+	padding-top:0px;
+	padding-bottom:5px;
+}
+
+/* Paging bar */
+.announcementsPaging {
+	background-color:#161616;
+	color:#8c8c8c;
+	font-size:11px;
+	margin:0;
+	margin-left:114px;
+	padding:4px;
+	width:540px;
+	height:12px;
+}
+
+.announcementsPaging .announcementsPagingLeft {
+	float:left;
+	width:250px;
+}
+
+.announcementsPaging .announcementsPagingRight {
+	font-weight:bold;
+	color:#e1e1e1;
+	float:right;
+	width:250px;
+	text-align:right;
+	height:12px;
+	margin:0;
+	padding:0;
+}
+
+.announcementsPagingRight a:link,
+.announcementsPagingRight a:hover,
+.announcementsPagingRight a:active,
+.announcementsPagingRight a:visited {
+	font-size:11px;
+	padding:0 3px;
+}
+
+/* Create announcement link */
+.createAnnouncementLink {
+	padding-bottom:12px;
+	padding-left:114px;
+	font-size:11px;
+}
+
+/* Announcements container */
+#announcementsContainer {
+	width:620px;
+	padding:0;
+	padding-top:8px;
+	padding-bottom:8px;
+}
+
+/* Individual announcement */
+.announcement {
+	width:620px;
+	margin:0;
+	padding:5px;
+}
+
+/* Edit column (left indent) */
+.announcementEdit {
+	clear:left;
+	float:left;
+	width:114px;
+}
+
+.announcementEdit a:link, .announcementEdit a:hover, .announcementEdit a:visited, .announcementEdit a:active {
+	font-size:11px;
+}
+
+/* Headline */
+.announcement .headline {
+	color:#e1e1e1;
+	font-size:13px;
+	padding:0;
+	float:left;
+	clear:right;
+	width:496px;
+}
+
+.announcement .headline a:link,
+.announcement .headline a:hover,
+.announcement .headline a:active,
+.announcement .headline a:visited {
+	color:#e1e1e1;
+	font-size:15px;
+	font-weight:bold;
+}
+
+/* Toggle icon */
+.announcementToggleIcon {
+	border:0;
+	margin:0;
+	padding:0;
+	margin-left:2px;
+	cursor:pointer;
+	cursor:hand;
+}
+
+/* Byline */
+.announcement .byline {
+	color:#8c8c8c;
+	font-size:11px;
+	padding:0;
+	padding-top:3px;
+	padding-bottom:8px;
+	padding-left:114px;
+}
+
+.announcement .byline a:link,
+.announcement .byline a:hover,
+.announcement .byline a:active,
+.announcement .byline a:visited {
+	font-size:11px;
+}
+
+/* Body text */
+.announcement .bodytext {
+	margin:0;
+	padding:0;
+	padding-left:114px;
+	color:#8c8c8c;
+	font-size:11px;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	line-height:16px;
+}
+
+.announcement .bodytext a:link,
+.announcement .bodytext a:hover,
+.announcement .bodytext a:active,
+.announcement .bodytext a:visited {
+	font-size:11px;
+}
+
+.announcement .bodytext blockquote.bbcodeQuote {
+	border-left:2px solid #4a4a4a;
+	padding-left:8px;
+	margin:4px 0 4px 8px;
+	color:#7a7a7a;
+}
+
+.announcement .bodytext pre.bbcodeCode {
+	background-color:#1a1a1a;
+	border:1px solid #3a3a3a;
+	padding:4px 8px;
+	margin:4px 0;
+	font-family: monospace;
+	font-size:11px;
+}
+
+/* Announcement detail page - block wrapper */
+#announcementsBlock {
+	padding:0;
+	padding-top:8px;
+	padding-bottom:8px;
+}
+
+/* Detail links (go back) */
+.announcementDetailLinks {
+	padding-right:0px;
+	padding-top:5px;
+	padding-bottom:5px;
+	padding-left:114px;
+}
+
+.announcementDetailLinks div {
+	padding:0px;
+	padding-top:1px;
+	padding-bottom:1px;
+}
+
+.announcementDetailLinks a:link,
+.announcementDetailLinks a:hover,
+.announcementDetailLinks a:active,
+.announcementDetailLinks a:visited {
+	font-size:11px;
+}
+
+/* No announcements message */
+.noAnnouncements {
+	padding:12px 114px;
+	color:#8c8c8c;
+	font-size:11px;
+}
+
+/* Create form styles (shared with events) */
+.createFormContainer {
+	width:700px;
+	padding:12px 24px;
+}
+
+.formErrors {
+	background-color:#3a1a1a;
+	border:1px solid #6a2a2a;
+	padding:8px 12px;
+	margin-bottom:12px;
+	color:#e06050;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+}
+
+.formRow {
+	padding-bottom:12px;
+}
+
+.formLabel {
+	display:block;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	font-weight:bold;
+	color:#c1c1c1;
+	padding-bottom:4px;
+}
+
+.formInput {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:3px;
+	width:400px;
+}
+
+.formTextarea {
+	background-color:#000000;
+	color:#c1c1c1;
+	border:1px solid #666666;
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:11px;
+	padding:3px;
+	width:400px;
+	resize:vertical;
+}
+
+.formHint {
+	font-family: arial, helvetica, tahoma, sans-serif;
+	font-size:10px;
+	color:#666666;
+	padding-top:4px;
+}
+
+.formActions {
+	padding-top:8px;
+	font-size:11px;
+}

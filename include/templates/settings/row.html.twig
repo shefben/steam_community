@@ -1,0 +1,31 @@
+{% set container_id = '' %}
+{% for item in row %}
+{% if item.row_id is defined %}{% set container_id = item.row_id %}{% endif %}
+{% endfor %}
+		<div class="formRow"{% if container_id %} id="{{ container_id }}"{% endif %}>
+{% for item in row %}
+{% if item.type == "description" %}
+			<div class="formRowDesc">{{ item.value|raw }}</div>
+{% elseif item.type == "input_text" %}
+			<div class="formRowFields"><input type="text" class="dynInput inputText" name="{{ item.name }}" id="{{ item.name }}" size="30" value="{{ item.value }}" /></div>
+{% elseif item.type == "title" %}
+			<div class="formRowTitle">{{ item.value }}<br /><span class="titleSubtext"></span></div>
+{% elseif item.type == "input_textarea" %}
+			<div class="formRowFields"><textarea cols="30" rows="4" name="{{ item.name }}" id="{{ item.name }}" class="dynInput">{{ item.value }}</textarea></div>
+{% elseif item.type == "input_dropdown" %}
+			<div class="formRowFields">
+			<select name="{{ item.name }}" id="{{ item.name }}" class="dynInput">
+{% for selection in item.value %}
+{% if selection.selected %}
+				<option value="{{selection.value}}" selected>{{selection.name}}</option>
+{% else %}
+				<option value="{{selection.value}}">{{selection.name}}</option>
+{% endif %}
+{% endfor %}
+			</select>
+			</div>
+{% elseif item.type == "custom" %}
+{{ item.value|raw }}
+{% endif %}
+{% endfor %}
+		</div>

@@ -1,0 +1,53 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Members of {{ GroupData.name }}</div>
+<div class="adminPageSubtitle">
+	<a href="{{ BasePath }}/admin/groups">&laquo; Back to Groups</a> |
+	<a href="{{ BasePath }}/admin/group_edit?id={{ GroupID }}">Edit Group</a> |
+	{{ Members|length }} members
+</div>
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>User</th>
+		<th>Username</th>
+		<th>Role</th>
+		<th>Status</th>
+		<th>Actions</th>
+	</tr>
+	{% for member in Members %}
+	<tr>
+		<td>{{ member.friendRegistryID }}</td>
+		<td><a href="{{ BasePath }}/profiles/{{ member.SteamID64 }}">{{ member.nickname|default(member.UniqueUserName) }}</a></td>
+		<td>{{ member.UniqueUserName|default('') }}</td>
+		<td>
+			{% if member.relation == 1 %}
+				<span class="adminBadge badgeYellow">{{ member.RelationName }}</span>
+			{% elseif member.relation == 3 %}
+				<span class="adminBadge badgeGreen">{{ member.RelationName }}</span>
+			{% else %}
+				<span class="adminBadge badgeGray">{{ member.RelationName }}</span>
+			{% endif %}
+		</td>
+		<td>
+			{% if member.status > 0 %}<span class="adminBadge badgeGreen">Online</span>{% else %}<span class="adminBadge badgeGray">Offline</span>{% endif %}
+		</td>
+		<td>
+			<form method="POST" action="{{ BasePath }}/admin/group_members?id={{ GroupID }}" style="display:inline;">
+				<input type="hidden" name="member_id" value="{{ member.friendRegistryID }}" />
+				<select name="new_relation" class="adminSelect" onchange="this.form.submit()">
+					<option value="1"{% if member.relation == 1 %} selected{% endif %}>Admin</option>
+					<option value="3"{% if member.relation == 3 %} selected{% endif %}>Member</option>
+				</select>
+			</form>
+			<a href="{{ BasePath }}/admin/group_members?id={{ GroupID }}&remove={{ member.friendRegistryID }}" class="adminBtn btnSmall btnRed" onclick="return confirm('Remove this member?');">Remove</a>
+			<a href="{{ BasePath }}/admin/user_edit?id={{ member.friendRegistryID }}" class="adminBtn btnSmall">User Edit</a>
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="6" style="text-align:center;color:#888;">No members in this group.</td></tr>
+	{% endfor %}
+</table>
+{% endblock %}

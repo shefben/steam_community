@@ -1,0 +1,55 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Game Group Art</div>
+<div class="adminPageSubtitle">Upload and manage game art images for game groups</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Select Game Group</div>
+	<form method="GET" action="{{ BasePath }}/admin/game_art" style="margin-top:8px;">
+		<select name="group" style="background:#1d1d1d;color:#e1e1e1;border:1px solid #707070;padding:4px;">
+			<option value="0">-- Select Group --</option>
+			{% for g in GameGroups %}
+				<option value="{{ g.UniqueID }}"{% if g.UniqueID == SelectedGroup %} selected{% endif %}>{{ g.name }}{% if g.game_appid %} (AppID: {{ g.game_appid }}){% endif %}</option>
+			{% endfor %}
+		</select>
+		<button type="submit" class="adminBtn">Load</button>
+	</form>
+</div>
+
+{% if SelectedGroup > 0 %}
+<div class="adminSection">
+	<div class="adminSectionTitle">Upload New Art for {{ SelectedGroupName }}</div>
+	<form method="POST" action="{{ BasePath }}/actions/AdminGameArtManage" enctype="multipart/form-data" style="margin-top:8px;">
+		<input type="hidden" name="action" value="upload" />
+		<input type="hidden" name="group_id" value="{{ SelectedGroup }}" />
+		<input type="file" name="artwork" accept="image/*" style="color:#ccc;" />
+		<button type="submit" class="adminBtn btnGreen">Upload Art</button>
+	</form>
+</div>
+
+<div class="adminSection">
+	<div class="adminSectionTitle">Current Art ({{ Artworks|length }})</div>
+	{% if Artworks|length == 0 %}
+		<p style="color:#aaa;font-size:11px;">No art uploaded yet.</p>
+	{% else %}
+		<div style="margin-top:10px;">
+		{% for art in Artworks %}
+			<div style="display:inline-block;background:#1a1a1a;border:1px solid #3a3a3a;padding:8px;margin:4px;text-align:center;vertical-align:top;">
+				<div style="margin-bottom:4px;">
+					<img src="{{ BasePath }}/assets/ugc/gameart/{{ art.ImageHash }}_thumb.jpg" style="max-width:200px;max-height:150px;border:1px solid #333;" />
+				</div>
+				<div style="margin-top:4px;font-size:10px;color:#666;">Order: {{ art.SortOrder }}</div>
+				<form method="POST" action="{{ BasePath }}/actions/AdminGameArtManage" style="margin-top:4px;">
+					<input type="hidden" name="action" value="delete" />
+					<input type="hidden" name="art_id" value="{{ art.UniqueID }}" />
+					<input type="hidden" name="group_id" value="{{ SelectedGroup }}" />
+					<button type="submit" class="adminBtn btnRed" style="font-size:10px;" onclick="return confirm('Delete this art?')">Delete</button>
+				</form>
+			</div>
+		{% endfor %}
+		</div>
+	{% endif %}
+</div>
+{% endif %}
+{% endblock %}

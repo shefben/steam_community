@@ -1,0 +1,41 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/what_is_vac.css?v=1384827241" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block mainhead %}
+		<h2>What is a Game Ban?</h2>
+{% endblock %}
+
+{% block main %}
+
+	<div id="bodyContents">
+	
+		<h1>Banned by Game Developer (Game Ban)</h1>
+		<hr width="100%" color="#4d4d4e" size="1" noshade="noshade"/>
+		
+		<p>Because nobody likes playing with cheaters.</p>
+		
+		<p>Playing games should be fun. In order to ensure the best possible online multiplayer experience, Valve allows developers to implement their own systems that detect and permanently ban any disruptive players, such as those using cheats.</p>
+		
+		<p>Game developers inform Valve when a disruptive player has been detected in their game, and Valve applies the game ban to the account.  The game developer is solely responsible for the decision to apply a game ban.  Valve only enforces the game ban as instructed by the game developer.</p>
+		
+		<p>For more information about a game ban in a specific game, please contact the developer of that game.</p>
+
+		<p>You can read our Steam Support FAQ about Game Bans <a href="/support/">here</a>.</p>
+	</div>
+
+
+<br clear="all"/>
+{%- endblock %}
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="///www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

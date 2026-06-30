@@ -1,0 +1,85 @@
+{% extends 'base3.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/profile_comments.css?v=557373797" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript">
+function iSwap( imgID, newImg )
+{
+	newImgPath = "../../" + newImg;
+	setImage( imgID, newImgPath );
+}
+</script>
+{% endblock %}
+
+{% block mainhead %}
+		<h2>Profile Comments</h2>
+		<h1>{{ profile_username }}</h1>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents">
+<!-- right side contents -->
+		<div id="rightContents">
+		&nbsp;
+		</div>
+<!-- /right side contents -->
+	<div id="bottomLinks">
+		<a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/">Return to {{ profile_username }}'s profile</a><br />
+	</div>
+	<br />
+{% if IsLoggedIn %}
+			<div class="commentNotes">
+				<form class="smallForm" id="commentEditForm" name="commentEditForm" method="POST" action="{{ BasePath }}/profiles/{{ ProfileSteamID }}/addcomment?t=2"><input type="hidden" id="formSubURL" name="subURL" value="../../id/user1/addcomment" /><input type="hidden" name="adding" value="1" />
+				<textarea cols="70" rows="1" name="comment" id="commentInput" placeholder="Post a comment here..."></textarea>
+				<br />
+				<button type="submit" style="border: none; background: none; padding: 0; cursor: pointer;" onMouseover="iSwap('imageSave','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2Over.gif')" onMouseout="iSwap('imageSave','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif')">
+					<img id="imageSave" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonPost2.gif" width="80" height="20" border="0" alt="Save" />
+				</button>
+				</form>
+			</div>
+{% else %}
+			<div class="commentNotes">You must be logged on to add comments.</div>
+{% endif %}
+	<br />
+{% include '/settings/paginator_bar_comments.html.twig' %}
+	<br />
+{% if searchdata|length > 0 %}
+{% for item in searchdata %}
+			<div class="commentBlock">
+{% if MyUserID == item.author or MySteamID == ProfileSteamID %}
+			<div class="commentBlockControl"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ ProfileSteamID }}/delcomment?commentid={{ item.commentid }}&t=2">Delete</a></div>
+{% else %}
+			<div class="commentBlockControl"></div>
+{% endif %}
+{% if item.status > 0 %}
+						<div class="commentAuthorAvatar"><div class="iconHolder_online"><div class="avatarIcon"><a href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}/"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg" /></a></div></div></div>
+{% else %}
+						<div class="commentAuthorAvatar"><div class="iconHolder_offline"><div class="avatarIcon"><a href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}/"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ item.avatar }}.jpg" /></a></div></div></div>
+{% endif %}
+				<div class="commentContentBlock">
+					<div class="commentByline"><a class="linkStandard" href="{{ BasePath }}/{{ ProfileAlias }}/{{ item.steamid }}/">{{ item.nickname }}</a> posted on {{ item.date }}</div>
+					<div class="commentContent">
+					{{ item.comment }}
+					</div>
+					<div class="commentBreaker"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/darkGreyDot.gif" width="467" height="1" border="0" /></div>
+				</div>
+			</div>
+{% endfor %}
+{% else %}
+			<div class="commentNotes">There are no comments on this account.</div>
+{% endif %}
+	<br clear="left" />
+{% include '/settings/paginator_bar_comments.html.twig' %}
+	<br clear="all" />
+	</div>
+{%- endblock %}
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="///www.geonames.org/">geonames.org</a>.	</div>
+{% endblock %}

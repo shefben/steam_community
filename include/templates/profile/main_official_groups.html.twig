@@ -1,0 +1,15 @@
+{% set displayOfficialGroups = OfficialGroups|default([]) %}
+{% if displayOfficialGroups|length > 0 %}
+		<div class="mainSectionHeader">Official Groups <span class="underscoreColor">_</span></div>
+{% for group in displayOfficialGroups %}
+		<div class="groupBlockOGG">
+{% if group.game_logo_hash and group.game_appid %}
+			<div class="groupBlockOGGLogo"><a href="{{ BasePath }}/games/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/apps/{{ group.game_appid }}/{{ group.game_logo_hash }}.jpg" border="0" /></a></div>
+{% else %}
+			<div class="groupBlockOGGLogo"><a href="{{ BasePath }}/games/{{ group.url }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ group.avatar }}_full.jpg" border="0" /></a></div>
+{% endif %}
+			<p><a class="linkTitle" href="{{ BasePath }}/games/{{ group.url }}">{{ group.name }}</a>{% if group.abbreviated_name %}<br /><span class="listOGGTag">{{ group.abbreviated_name }}</span>{% endif %}</p>
+		</div>
+{% endfor %}
+		<br clear="left" />
+{% endif %}

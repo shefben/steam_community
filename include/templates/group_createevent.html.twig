@@ -1,0 +1,126 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_events.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+<script type="text/javascript">
+function toggleTimeFields() {
+	var specific = document.getElementById('timeFieldsSpecific');
+	var radios = document.getElementsByName('timeChoice');
+	for (var i = 0; i < radios.length; i++) {
+		if (radios[i].checked && radios[i].value == 'specific') {
+			specific.style.display = 'block';
+			return;
+		}
+	}
+	specific.style.display = 'none';
+}
+</script>
+{% endblock %}
+
+{% block main %}
+	<div id="mainContents" class="clearfix">
+		<h2>Steam Group</h2>
+		<h1>{{ GroupName }}</h1>
+
+		<div class="eventsPageHeader">
+			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/events">&lt; Back to Events</a>
+		</div>
+
+		<div class="mainSectionHeader">Create Event <span class="underscoreColor">_</span></div>
+
+		<div class="createFormContainer">
+{% if Errors|length > 0 %}
+			<div class="formErrors">
+{% for error in Errors %}
+				<p>{{ error }}</p>
+{% endfor %}
+			</div>
+{% endif %}
+
+			<form method="POST" action="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">
+				<div class="formRow">
+					<label class="formLabel">Event Name:</label>
+					<input type="text" name="eventName" class="formInput" maxlength="255" value="" />
+				</div>
+
+				<div class="formRow">
+					<label class="formLabel">Event Type:</label>
+					<select name="eventType" class="formSelect">
+{% for key, label in EventTypes %}
+						<option value="{{ key }}">{{ label }}</option>
+{% endfor %}
+					</select>
+				</div>
+
+				<div class="formRow">
+					<label class="formLabel">Description:</label>
+					<textarea name="description" class="formTextarea" rows="6" cols="50"></textarea>
+				</div>
+
+				<div class="formRow">
+					<label class="formLabel">Start Time:</label>
+					<div class="formRadioGroup">
+						<label class="formRadioLabel"><input type="radio" name="timeChoice" value="specific" checked="checked" onclick="toggleTimeFields()" /> Specific date and time:</label>
+						<div id="timeFieldsSpecific" class="timeFieldsRow">
+							<select name="eventMonth" class="formSelectSmall">
+{% for m in 1..12 %}
+								<option value="{{ m }}"{% if m == CurrentMonth %} selected="selected"{% endif %}>{{ m }}</option>
+{% endfor %}
+							</select> /
+							<select name="eventDay" class="formSelectSmall">
+{% for d in 1..31 %}
+								<option value="{{ d }}"{% if d == CurrentDay %} selected="selected"{% endif %}>{{ d }}</option>
+{% endfor %}
+							</select> /
+							<select name="eventYear" class="formSelectSmall">
+{% for y in CurrentYear..(CurrentYear + 2) %}
+								<option value="{{ y }}"{% if y == CurrentYear %} selected="selected"{% endif %}>{{ y }}</option>
+{% endfor %}
+							</select>
+							&nbsp;&nbsp;
+							<select name="eventHour" class="formSelectSmall">
+{% for h in 1..12 %}
+								<option value="{{ h }}">{{ h }}</option>
+{% endfor %}
+							</select> :
+							<select name="eventMinute" class="formSelectSmall">
+								<option value="0">00</option>
+								<option value="15">15</option>
+								<option value="30">30</option>
+								<option value="45">45</option>
+							</select>
+							<select name="eventAmPm" class="formSelectSmall">
+								<option value="AM">AM</option>
+								<option value="PM" selected="selected">PM</option>
+							</select>
+						</div>
+						<label class="formRadioLabel"><input type="radio" name="timeChoice" value="now" onclick="toggleTimeFields()" /> Right now</label>
+					</div>
+				</div>
+
+				<div class="formActions">
+					<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/events">Cancel</a>
+					&nbsp;&nbsp;
+					<button type="submit" style="border:none;background:none;padding:0;cursor:pointer;" onmouseover="iSwap('btnCreate','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCreateOver.gif')" onmouseout="iSwap('btnCreate','{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif')">
+						<img id="btnCreate" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/buttonCreate.gif" width="80" height="20" border="0" alt="Create Event" />
+					</button>
+				</div>
+			</form>
+		</div>
+
+		<br clear="all" />
+	</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. Some geospatial data on this website is provided by <a href="http://www.geonames.org/">geonames.org</a>.
+	</div>
+{% endblock %}

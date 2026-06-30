@@ -1,0 +1,74 @@
+{% extends 'admin/admin_base.html.twig' %}
+
+{% block admin_content %}
+<div class="adminPageTitle">Report Queue</div>
+<div class="adminPageSubtitle">{{ TotalReports }} reports ({{ Filter }})</div>
+
+<div class="adminFilters">
+	<label>Filter:</label>
+	<a href="{{ BasePath }}/admin/reports?filter=all" class="adminBtn btnSmall{% if Filter == 'all' %} btnGreen{% endif %}">All</a>
+	<a href="{{ BasePath }}/admin/reports?filter=pending" class="adminBtn btnSmall{% if Filter == 'pending' %} btnGreen{% endif %}">Pending</a>
+	<a href="{{ BasePath }}/admin/reports?filter=reviewed" class="adminBtn btnSmall{% if Filter == 'reviewed' %} btnGreen{% endif %}">Reviewed</a>
+	<a href="{{ BasePath }}/admin/reports?filter=resolved" class="adminBtn btnSmall{% if Filter == 'resolved' %} btnGreen{% endif %}">Resolved</a>
+</div>
+
+<table class="adminTable">
+	<tr>
+		<th>ID</th>
+		<th>Reporter</th>
+		<th>Type</th>
+		<th>Target</th>
+		<th>Abuse Type</th>
+		<th>Description</th>
+		<th>Status</th>
+		<th>Date</th>
+		<th>Actions</th>
+	</tr>
+	{% for report in Reports %}
+	<tr>
+		<td>{{ report.UniqueID }}</td>
+		<td>{{ report.ReporterName|default('User #' ~ report.ReporterUserID) }}</td>
+		<td>{{ report.PageType }}</td>
+		<td>{{ report.TypeID }}</td>
+		<td>{{ report.AbuseType|default('') }}</td>
+		<td>{{ report.AbuseDescription|default('')|slice(0, 80) }}</td>
+		<td>
+			{% if report.Status == 0 %}
+				<span class="adminBadge badgeYellow">Pending</span>
+			{% elseif report.Status == 1 %}
+				<span class="adminBadge badgeBlue">Reviewed</span>
+			{% elseif report.Status == 2 %}
+				<span class="adminBadge badgeGreen">Resolved</span>
+			{% endif %}
+		</td>
+		<td>{{ report.CreatedAt }}</td>
+		<td>
+			{% if report.Status == 0 %}
+			<form method="POST" action="{{ BasePath }}/admin/reports?filter={{ Filter }}" style="display:inline;">
+				<input type="hidden" name="report_id" value="{{ report.UniqueID }}" />
+				<input type="hidden" name="new_status" value="1" />
+				<button type="submit" class="adminBtn btnSmall">Mark Reviewed</button>
+			</form>
+			{% endif %}
+			{% if report.Status < 2 %}
+			<form method="POST" action="{{ BasePath }}/admin/reports?filter={{ Filter }}" style="display:inline;">
+				<input type="hidden" name="report_id" value="{{ report.UniqueID }}" />
+				<input type="hidden" name="new_status" value="2" />
+				<button type="submit" class="adminBtn btnSmall btnGreen">Resolve</button>
+			</form>
+			{% endif %}
+		</td>
+	</tr>
+	{% else %}
+	<tr><td colspan="9" style="text-align:center;color:#888;">No reports found.</td></tr>
+	{% endfor %}
+</table>
+
+{% if Paginator|length > 0 %}
+<div class="adminPagination">
+	{% for p in Paginator %}
+		{% if p.active %}<span class="active">{{ p.text|raw }}</span>{% elseif p.url %}<a href="{{ p.url }}">{{ p.text|raw }}</a>{% else %}<span>{{ p.text|raw }}</span>{% endif %}
+	{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

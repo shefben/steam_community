@@ -1,0 +1,69 @@
+{% extends 'base2.html.twig' %}
+
+{% block css %}
+	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_members_list.css?v=1" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+{% block javascript %}
+	{{ parent() }}
+{% endblock %}
+
+{% block main %}
+<div id="BG_top">
+	<div id="mainContents">
+		<h2>Member List</h2>
+		<h1>{{ GroupName }}</h1>
+	</div>
+</div>
+<div id="BG_bottom">
+	<div id="bottomLinks">
+		<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}">Back to Group Profile</a><br />
+	</div>
+
+	<div class="infoBar">
+		<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}		</div>
+		<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalMembers }} Members</p>
+	</div>
+	<br clear="all" />
+<div id="memberList">
+{% for member in MemberList %}
+		<div onclick="top.location.href='{{ BasePath }}/profiles/{{ member.steamid }}'" class="friendBlock_{{ member.status_class }}{% if member.isOfficer %} officerBlock{% endif %}">
+{% if member.isOfficer %}
+			<img class="officerIcon" src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/rankIconOfficer.gif" width="21" height="21" border="0" />
+{% endif %}
+			<div class="friendBlockIcon">
+				<div class="iconHolder_{{ member.status_class }}"><div class="avatarIcon"><a href="{{ BasePath }}/profiles/{{ member.steamid }}"><img src="{{ BasePath }}/steamcommunity/public/images/avatars/{{ member.avatar }}.jpg" /></a></div></div>
+			</div>
+			<p><a class="linkFriend_{{ member.status_class }}" href="{{ BasePath }}/profiles/{{ member.steamid }}">{{ member.nickname }}</a><br />
+			<span class="friendSmallTextO">{{ member.status_text }}</span></p>
+		</div>
+{% if member.needsClear %}
+		<br clear="all" />
+{% endif %}
+{% endfor %}
+
+		<br clear="all" />
+		<br clear="all" />
+	</div>
+
+	<div class="infoBar">
+		<div class="pageLinks">
+ Page:
+{{ Paginator|raw }}		</div>
+		<p>{{ ShowFrom }} - {{ ShowTo }} of {{ TotalMembers }} Members</p>
+	</div>
+
+<br clear="all" />
+
+</div>
+{% endblock %}
+
+{% block footer %}
+	<div id="footerLogo"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/footerLogo.gif" width="94" height="26" border="0" /></div>
+	<div id="footerText">
+		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
+	</div>
+{% endblock %}
