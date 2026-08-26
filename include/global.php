@@ -5,15 +5,15 @@ session_start();
 // ============= Configuration shit below =============\\
 
 // Set this to your timezone for now I guess.
-date_default_timezone_set('Europe/London');
+date_default_timezone_set('UTC');
 
 // Don't touch this.
 $default_avatar = 'fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb';
 
-$host = 'localhost:3306'; // Your database domain/ip
+$host = 'localhost:3336'; // Your database domain/ip
 $dbname = 'stmserver'; // Your database name
-$username = 'root'; // Your database username
-$password = ''; // Your database password
+$username = 'stmserver'; // Your database username
+$password = 'Na3JsMdN'; // Your database password
 
 // Disables seamless login, probably would keep this as true until ben fixes onetimepassword overflow bugs.  ( users will be greeted by a login page on start )
 $DisableAutoLogin = true;

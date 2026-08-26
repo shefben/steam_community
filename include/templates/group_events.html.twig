@@ -2,6 +2,10 @@
 
 {% block css %}
 	{{ parent() }}
+	<style type="text/css">
+	#mainBody { background-image: url('{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/contentBG_fill.gif') !important; background-repeat: repeat-y !important; min-height: 800px; }
+	.mainSectionHeader { width: 541px !important; }
+	</style>
 	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492121" rel="stylesheet" type="text/css" />
 	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_events.css?v=1" rel="stylesheet" type="text/css" />
 {% endblock %}
@@ -19,8 +23,10 @@ var groupUrl = '{{ GroupUrl|e('js') }}';
 
 {% block main %}
 	<div id="mainContents" class="clearfix">
+		<h2>Steam Group</h2>
+		<h1>{{ GroupName }}</h1>
 
-		<div id="calendarSidebar">
+		<div id="rightContents">
 			<div class="calendarBox" id="calendarBox">
 				<div class="monthRow" id="monthRow">
 					<a href="javascript:void(0)" onclick="calChangeMonth('cal', {{ PrevMonth }}, {{ PrevYear }})" class="monthNav monthBack" onmouseover="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOn.gif'" onmouseout="this.getElementsByTagName('img')[0].src='{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOff.gif'"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/monthBackOff.gif" width="11" height="11" border="0" /></a>
@@ -50,11 +56,9 @@ var groupUrl = '{{ GroupUrl|e('js') }}';
 			</div>
 		</div>
 
-		<h2>Steam Group</h2>
-		<h1>{{ GroupName }}</h1>
-
-		<div class="eventsPageHeader">
-			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/">&lt; Back to Group Profile</a>
+		<br />
+		<div id="options" style="margin-top: 10px;">
+			<a href="{{ BasePath }}/groups/{{ GroupUrl }}/">&lt; Back to group profile</a>
 		</div>
 
 		<div class="mainSectionHeader">Events <span class="underscoreColor">_</span></div>

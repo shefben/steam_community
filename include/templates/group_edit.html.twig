@@ -2,22 +2,10 @@
 
 {% block css %}
 	{{ parent() }}
+	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group.css?v=2540492122" rel="stylesheet" type="text/css" />
 	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_edit.css?v=1" rel="stylesheet" type="text/css" />
 <style type="text/css">
 #mainContents { position: relative; }
-#rightOverlayBox{
-	position: absolute;
-	top: 140px;
-	right: 0;
-	width: 220px;
-	padding: 10px 12px;
-	background: #2a2a2a;
-	border: 1px solid #555;
-	z-index: 9999;
-}
-#rightOverlayBox h3{ margin: 0 0 8px 0; font-size: 12px; color: #fff; }
-#rightOverlayBox a{ color: #b0d8ff; text-decoration: none; }
-#rightOverlayBox a:hover{ text-decoration: underline; }
 </style>
 {% endblock %}
 
@@ -44,7 +32,7 @@ function OnAvatarUploaded(avatar) {
 addEvent(window, 'load', function() {
 	var countryEl = document.getElementById('country');
 	if (countryEl) {
-		addEvent(countryEl, 'change', function() {
+		var toggleStateCity = function() {
 			var sc = document.getElementById('stateContainer');
 			var cc = document.getElementById('cityContainer');
 			if (!sc || !cc) return;
@@ -55,7 +43,9 @@ addEvent(window, 'load', function() {
 				sc.style.display = 'block';
 				cc.style.display = 'block';
 			}
-		}, false);
+		};
+		addEvent(countryEl, 'change', toggleStateCity, false);
+		toggleStateCity();
 	}
 }, false);
 </script>
@@ -63,50 +53,7 @@ addEvent(window, 'load', function() {
 
 {% block main %}
 	<div id="mainContents" class="clearfix">
-<div id="rightOverlayBox" style="margin-right: 16px;">
-  <h3>Actions</h3>
-<div id="rightActionBlock">
-	<div class="actionItem">
-		<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconView.gif" width="16" height="16" border="0" /></a>
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}">View Group Profile</a></div>
-	</div>
-	<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
-{% if ChatID > 0 %}
-	<div class="actionItem">
-		<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconChat.gif" width="16" height="16" border="0" /></a>
-		<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter chat room</div>
-	</div>
-{% endif %}
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEvent.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/events/create">Schedule an event</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAnnouncement.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post an announcement</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconEdit.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/chatBanManage">Manage chat bans</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconTrophy.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/history">View group history</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAdminOptions.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/permissions">Edit group permissions</a></div>
-	</div>
-	<div class="actionItem">
-		<div class="actionItemIcon"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconAddtoGroup.gif" width="16" height="16" border="0" />
-		<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/members/manage">Manage group members</a></div>
-	</div>
-</div>
-</div>
+
 
 		<h2>Group Admin</h2>
 		<h1 id="headerPersonaName">{{ GroupName }}</h1>
@@ -153,12 +100,12 @@ addEvent(window, 'load', function() {
 		<input type="hidden" id="current_state" value="{{ GroupData.state|default('') }}" />
 		<input type="hidden" id="current_city" value="{{ GroupData.city|default('') }}" />
 		<div class="formRow">
-			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowDesc"><span class="descArrow">&raquo;</span> The <b>ID</b> of your group, which can be used to identify servers your group hosts.</div>
 			<div class="formRowFields noPadding" style="margin-top: 4px;">{{ GroupID }}</div>
 			<div class="formRowTitle">ID:<br /><span class="titleSubtext"></span></div>
 		</div>
 		<div class="formRow">
-			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowDesc"><span class="descArrow">&raquo;</span> <b>Your group abbreviation</b> is usually what you put by your name when you're playing online.</div>
 			<div class="formRowFields"><input type="text" class="dynInput inputText" name="abbreviation" id="abbreviation" size="30" value="{{ GroupData.abbreviated_name|default('') }}" /></div>
 			<div class="formRowTitle">Abbreviation:<br /><span class="titleSubtext"></span></div>
 		</div>
@@ -168,7 +115,7 @@ addEvent(window, 'load', function() {
 			<div class="formRowTitle">Headline:<br /><span class="titleSubtext"></span></div>
 		</div>
 		<div class="formRow">
-			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowDesc"><span class="descArrow">&raquo;</span> <b>Do your group members</b> live off marshmallows, cheese and grape juice? Let the world know.</div>
 			<div class="formRowFields"><textarea cols="30" rows="4" name="summary" id="summary" class="dynInput">{{ GroupData.summary|default('No information given.') }}</textarea></div>
 			<div class="formRowTitle">Summary:<br /><span class="titleSubtext"></span></div>
 		</div>
@@ -177,7 +124,7 @@ addEvent(window, 'load', function() {
 		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
 
 		<div class="formRow">
-			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
+			<div class="formRowDesc"><span class="descArrow">&raquo;</span> <b>A custom URL</b> gives you an easy way to tell friends where to find your profile.</div>
 			<div class="formRowFields noPadding">/groups/<input type="text" class="dynInput inputText" name="customURL" id="customURL" value="{{ GroupData.url|default('') }}" />/</div>
 			<div class="formRowTitle">Custom URL:<br /><span class="titleSubtext"></span></div>
 		</div>
@@ -185,9 +132,7 @@ addEvent(window, 'load', function() {
 		<div class="greyHR"><img src="{{ BasePath }}/public/images/trans.gif" width="541" height="1" border="0" /></div>
 
 		<div class="formRow">
-			<div class="formRowDesc"><span class="whiteText">&nbsp;</span></div>
-			<div class="formRowFields">
-			<select name="country" id="country" class="dynInput">
+			<div class="formRowDesc"><span class="descArrow">&raquo;</span> <b>Choosing your location</b> helps people find your group.</div><div class="formRowFields"><select name="country" id="country" class="dynInput">
 {% for c in CountryOptions %}
 				<option value="{{ c.code }}"{% if GroupData.country is defined and GroupData.country == c.code %} selected="selected"{% endif %}>{{ c.name }}</option>
 {% endfor %}
@@ -246,7 +191,7 @@ addEvent(window, 'load', function() {
 
 {% for i in 1..3 %}
 		<div class="formRow websiteTitle">
-			<div class="formRowDesc"><span class="descArrow">&nbsp;</span></div>
+			<div class="formRowDesc">{% if i == 1 %}<span class="descArrow">&raquo;</span> <b>Does your group</b> grow Chia pets? Link them here{% else %}<span class="whiteText">&nbsp;</span>{% endif %}</div>
 			<div class="formRowFields"><input type="text" class="dynInput" name="weblink_{{ i }}_title" id="weblink_{{ i }}_title" size="30" value="{{ attribute(GroupData, 'website_title' ~ i)|default('') }}" /></div>
 			<div class="formRowTitle">Website Title:<br /><span class="titleSubtext"></span></div>
 		</div>
@@ -280,3 +225,5 @@ addEvent(window, 'load', function() {
 		&copy; Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.
 	</div>
 {% endblock %}
+
+

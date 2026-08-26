@@ -2,6 +2,13 @@
 
 {% block css %}
 	{{ parent() }}
+	<style type="text/css">
+	.announcementsPaging { margin-left: 0 !important; width: auto !important; }
+	.announcementDetailLinks { padding-left: 0 !important; }
+	.announcementHeadline { padding-left: 0 !important; }
+	.announcement .bodytext { padding-left: 0 !important; }
+	#announcementsContainer { width: auto !important; }
+	</style>
 	<link href="{{ BasePath }}/public/css/{{ ActiveTheme|default('skin_1') }}/group_announcements.css?v=3" rel="stylesheet" type="text/css" />
 {% endblock %}
 
@@ -26,18 +33,22 @@ function toggleAnnouncementBody(id) {
 
 {% block main %}
 	<div id="mainContents">
-		<div id="rightContents">
-			<img src="{{ BasePath }}/public/images/trans.gif" width="254" height="1" border="0" />
-		</div>
-
 		<h2>Announcements</h2>
 		<h1>{{ GroupName }}</h1>
 
-{% if IsGroupAdmin %}
-		<div class="createAnnouncementLink">
-			<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post a new announcement</a>
+		<div id="rightContents">
+			<img src="{{ BasePath }}/public/images/trans.gif" width="254" height="1" border="0" />
 		</div>
+		
+		<br />
+		<div id="options" style="margin-top: 10px;">
+{% if IsGroupAdmin %}
+			<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements/create">Post a new announcement</a>
+{% else %}
+			&nbsp;
 {% endif %}
+		</div>
+		<br clear="all" />
 
 {% if TotalAnnouncements > 0 %}
 		<div class="announcementsPaging">

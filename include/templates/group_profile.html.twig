@@ -61,7 +61,11 @@ rgGroupMembers['{{ m.accountID }}'] = new Array('{{ m.nickname|e('js') }}', "{{ 
 {% endif %}
 			</div>
 {% if IsLoggedIn %}
+{% if FriendsInGroup > 0 %}
 You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGroup }} Friend{{ FriendsInGroup != 1 ? 's' : '' }}</a> in this group
+{% else %}
+You have no Friends in this group
+{% endif %}
 {% endif %}
 			</div>
 			</div>
@@ -73,12 +77,10 @@ You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGrou
 
 {% if ActiveTheme == 'skin_2007' %}
 {# ===== 2007 THEME: All admin links shown directly ===== #}
-{% if ChatID > 0 %}
 				<div class="actionItem">
-					<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
-					<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter {{ GroupName }}'s chat room</a>
+					<div class="actionItemIcon"><a href="steam://chatroom/{{ GroupID }}/"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction steamLink" href="steam://chatroom/{{ GroupID }}/">Enter chat room</a>
 				</div>
-{% endif %}
 {% if IsGroupAdmin %}
 				<div class="actionItem">
 					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/edit"><img src="{{ BasePath }}/public/images/{{ ActiveTheme }}/iconEdit.gif" width="16" height="16" border="0" /></a></div>
@@ -108,12 +110,10 @@ You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGrou
 
 {% else %}
 {# ===== 2008+ THEME: Compact layout with Admin Options dropdown ===== #}
-{% if ChatID > 0 %}
 				<div class="actionItem">
-					<div class="actionItemIcon"><a href="steam://friends/joinchat/{{ ChatID }}"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
-					<a class="linkAction steamLink" href="steam://friends/joinchat/{{ ChatID }}">Enter Chat room</a>
+					<div class="actionItemIcon"><a href="steam://chatroom/{{ GroupID }}/"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconChat.gif" width="16" height="16" border="0" /></a></div>
+					<a class="linkAction steamLink" href="steam://chatroom/{{ GroupID }}/">Enter chat room</a>
 				</div>
-{% endif %}
 
 {% if IsGroupAdmin %}
 				<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
@@ -131,8 +131,6 @@ You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGrou
 					<a class="linkAction" href="{{ BasePath }}/groups/{{ GroupUrl }}/potwEdit">Choose Player of the Week</a>
 				</div>
 {% endif %}
-
-				<div class="actionBreak"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/actionBlockBreak.gif" width="254" height="2" border="0" /></div>
 
 				<div class="actionItem">
 					<div class="actionItemIcon"><a href="{{ BasePath }}/groups/{{ GroupUrl }}/history"><img src="{{ BasePath }}/public/images/{{ ActiveTheme|default('skin_1') }}/iconHistory.gif" width="16" height="16" border="0" /></a></div>
@@ -201,7 +199,7 @@ You have <a href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ FriendsInGrou
 				<div class="avatarHolder_default"><div class="avatarFull"><img src="{{ AvatarFull }}" /></div></div>
 			</div>
 {% if GroupHeadline != '' %}
-			<h1>"{{ GroupHeadline }}"</h1>
+			<h1>{{ GroupHeadline }}</h1>
 {% endif %}
 			<div class="groupMemberRow"><a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/members">{{ MemberCount }} Member{{ MemberCount != 1 ? 's' : '' }}</a><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersInGame">{{ InGameCount }} In-Game</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="membersOnline">{{ OnlineCount }} Online</span><span class="infoBreak">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="hiliteTextBlue">{% if ChatID > 0 %}<a class="steamLink" href="steam://friends/joinchat/{{ ChatID }}">{{ ChattingCount }} in Chat</a>{% else %}{{ ChattingCount }} in Chat{% endif %}</span></div>
 {% if CreationDate != '' %}

@@ -11,15 +11,16 @@
 {% endblock %}
 
 {% block main %}
-	<div id="mainContents" class="clearfix">
+	<div id="mainContents">
 		<h2>Steam Group</h2>
 		<h1>{{ GroupName }}</h1>
-
-		<div class="announcementsPageHeader">
-			<a class="linkStandard" href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">&lt; Back to Announcements</a>
+		<br />
+		<div id="options" style="margin-top: 10px;">
+			<a href="{{ BasePath }}/groups/{{ GroupUrl }}/announcements">&lt; Back to announcements</a>
 		</div>
+		<br clear="all" />
 
-		<div class="mainSectionHeader">Post Announcement <span class="underscoreColor">_</span></div>
+		<div class="mainSectionHeader">Create Announcement <span class="underscoreColor">_</span></div>
 
 		<div class="createFormContainer">
 {% if Errors|length > 0 %}

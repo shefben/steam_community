@@ -44,15 +44,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Get all members
 $memberList = array();
 $currentPOTW = isset($groupData['player_otw']) ? intval($groupData['player_otw']) : 0;
+$showFriendsOnly = (isset($_GET['friends']) && $_GET['friends'] == 1);
 
 try {
-	$stmt = $pdo->prepare("
-		SELECT fgm.friendRegistryID, fgm.relation, fr.nickname, fr.status, fr.currently_playing, fr.last_login, fr.last_logoff
-		FROM friends_group_members fgm
-		LEFT JOIN friends_registry fr ON fgm.friendRegistryID = fr.accountID
-		WHERE fgm.GroupID = :gid AND (fgm.relation = 1 OR fgm.relation = 3)
-		ORDER BY fr.status DESC, fr.nickname ASC
-	");
+	if ($showFriendsOnly) {
+		$stmt = $pdo->prepare("
+			SELECT fgm.friendRegistryID, fgm.relation, fr.nickname, fr.status, fr.currently_playing, fr.last_login, fr.last_logoff
+			FROM friends_group_members fgm
+			LEFT JOIN friends_registry fr ON fgm.friendRegistryID = fr.accountID
+			JOIN friends_friendslist ff ON ff.friendsaccountID = fgm.friendRegistryID AND ff.friendRegistryID = :myid AND ff.relationship = 3
+			WHERE fgm.GroupID = :gid AND (fgm.relation = 1 OR fgm.relation = 3)
+			ORDER BY fr.status DESC, fr.nickname ASC
+		");
+		$stmt->bindParam(':myid', $_SESSION['my_userid'], PDO::PARAM_INT);
+	} else {
+		$stmt = $pdo->prepare("
+			SELECT fgm.friendRegistryID, fgm.relation, fr.nickname, fr.status, fr.currently_playing, fr.last_login, fr.last_logoff
+			FROM friends_group_members fgm
+			LEFT JOIN friends_registry fr ON fgm.friendRegistryID = fr.accountID
+			WHERE fgm.GroupID = :gid AND (fgm.relation = 1 OR fgm.relation = 3)
+			ORDER BY fr.status DESC, fr.nickname ASC
+		");
+	}
 	$stmt->bindParam(':gid', $groupID, PDO::PARAM_INT);
 	$stmt->execute();
 	$rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -96,6 +109,8 @@ $PageVariables['MemberList'] = $memberList;
 $PageVariables['TotalMembers'] = $totalMembers;
 $PageVariables['CurrentPOTW'] = $currentPOTW;
 $PageVariables['ActiveTab'] = 'potw';
+$PageVariables['ShowFriendsOnly'] = $showFriendsOnly;
 
 echo $twig->render('group_potwedit.html.twig', $PageVariables);
 ?>
+
